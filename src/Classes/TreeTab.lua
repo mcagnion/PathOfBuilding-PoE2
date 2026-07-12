@@ -16,6 +16,7 @@ local m_min = math.min
 local m_floor = math.floor
 local m_abs = math.abs
 local s_format = string.format
+local WeightedScore = LoadModule("Modules/WeightedScore")
 local s_gsub = string.gsub
 local s_byte = string.byte
 local dkjson = require "dkjson"
@@ -246,7 +247,16 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 
 	-- Control for selecting the power stat to sort by (Defense, DPS, etc)
 	self.controls.treeHeatMapStatSelect = new("DropDownControl", { "LEFT", self.controls.nodePowerMaxDepthSelect, "RIGHT" }, { 8, 0, 150, 20 }, nil, function(index, value)
-		self:SetPowerCalc(value)
+		if value.isAction then
+			value.action()
+			if self.build.calcsTab.powerStat then
+				self.controls.treeHeatMapStatSelect:SelByValue(self.build.calcsTab.powerStat.stat, "stat")
+			else
+				self.controls.treeHeatMapStatSelect:SetSel(1, true)
+			end
+		else
+			self:SetPowerCalc(value)
+		end
 	end)
 	self.controls.treeHeatMap.tooltipText = function()
 		local offCol, defCol = main.nodePowerTheme:match("(%a+)/(%a+)")
@@ -259,6 +269,12 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 			t_insert(self.powerStatList, stat)
 		end
 	end
+	WeightedScore.appendEditWeightsAction(self.powerStatList, function()
+		local tq = self.build.itemsTab.tradeQuery
+		if tq then
+			tq:SetStatWeights(nil, function() self:SetPowerCalc(self.build.calcsTab.powerStat) end)
+		end
+	end)
 
 	-- Show/Hide Power Report Button
 	self.controls.powerReport = new("ButtonControl", { "LEFT", self.controls.treeHeatMapStatSelect, "RIGHT" }, { 8, 0, 150, 20 },
@@ -1686,28 +1702,38 @@ function TreeTabClass:FindTimelessJewel()
 	local function generateFallbackWeights(nodes, selection)
 		local calcFunc, calcBase = self.build.calcsTab:GetMiscCalculator(self.build)
 		local newList = { }
-		local baseOutput = calcFunc()
+		local useFullDPS = selection.stat == "FullDPS" or (selection.isWeightedScore and WeightedScore.weightsNeedFullDPS(WeightedScore.getWeights(self.build)))
+		local baseRawOutput = calcFunc(nil, useFullDPS)
+		local baseOutput = baseRawOutput
 		if baseOutput.Minion then
 			baseOutput = baseOutput.Minion
 		end
-		local baseValue = baseOutput[selection.stat] or 1
-		if selection.transform then
-			baseValue = selection.transform(baseValue)
+		local function getSelectionValue(rawOutput, scopedOutput)
+			if selection.getValue then
+				return selection.getValue(rawOutput, self.build, calcBase)
+			end
+			local value = scopedOutput[selection.stat] or 0
+			if selection.transform then
+				value = selection.transform(value)
+			end
+			return value
+		end
+		local baseValue = getSelectionValue(baseRawOutput, baseOutput)
+		if baseValue == 0 then
+			baseValue = 1
 		end
 		for _, newNode in ipairs(nodes) do
-			local output = nil
+			local rawOutput = nil
 			if newNode.calcMultiple then
-				output = calcFunc({ addNodes = { [newNode.node[1]] = true } })
+				rawOutput = calcFunc({ addNodes = { [newNode.node[1]] = true } }, useFullDPS)
 			else
-				output = calcFunc({ addNodes = { [newNode] = true } })
+				rawOutput = calcFunc({ addNodes = { [newNode] = true } }, useFullDPS)
 			end
+			local output = rawOutput
 			if output.Minion then
 				output = output.Minion
 			end
-			local outputValue = output[selection.stat] or 0
-			if selection.transform then
-				outputValue = selection.transform(outputValue)
-			end
+			local outputValue = getSelectionValue(rawOutput, output)
 			outputValue = outputValue / baseValue
 			if outputValue ~= outputValue then
 				outputValue = 1
@@ -1717,14 +1743,12 @@ function TreeTabClass:FindTimelessJewel()
 				weight1 = (outputValue - 1) / (newNode.divisor or 1)
 			})
 			if newNode.calcMultiple then
-				output = calcFunc({ addNodes = { [newNode.node[2]] = true } })
+				rawOutput = calcFunc({ addNodes = { [newNode.node[2]] = true } }, useFullDPS)
+				output = rawOutput
 				if output.Minion then
 					output = output.Minion
 				end
-				outputValue = output[selection.stat] or 0
-				if selection.transform then
-					outputValue = selection.transform(outputValue)
-				end
+				outputValue = getSelectionValue(rawOutput, output)
 				outputValue = outputValue / baseValue
 				if outputValue ~= outputValue then
 					outputValue = 1
@@ -1856,6 +1880,8 @@ function TreeTabClass:FindTimelessJewel()
 				label = "Sort by " .. stat.label,
 				stat = stat.stat,
 				transform = stat.transform,
+				getValue = stat.getValue,
+				isWeightedScore = stat.isWeightedScore,
 			})
 		end
 	end

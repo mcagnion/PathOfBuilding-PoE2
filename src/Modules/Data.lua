@@ -6,6 +6,7 @@
 
 LoadModule("Data/Global")
 
+local WeightedScore = LoadModule("Modules/WeightedScore")
 local m_min = math.min
 local m_max = math.max
 local m_floor = math.floor
@@ -221,7 +222,7 @@ local minionNonApplicableStats = {
 }
 for i = 1, #data.powerStatList do
 	local statEntry = data.powerStatList[i]
-	if (not statEntry.stat) or statEntry.stat:match("DPS") or minionNonApplicableStats[statEntry.stat] then
+	if (not statEntry.stat) or statEntry.isWeightedScore or statEntry.stat:match("DPS") or minionNonApplicableStats[statEntry.stat] then
 		goto statContinue
 	end
 	local minionStat = copyTable(statEntry)
@@ -230,6 +231,19 @@ for i = 1, #data.powerStatList do
 	t_insert(data.powerStatList, minionStat)
 	::statContinue::
 end
+t_insert(data.powerStatList, {
+	stat="WeightedScore",
+	label="Weighted Score",
+	isWeightedScore=true,
+	getValue=function(output, build, calcBase)
+		local buildBase = calcBase
+		if not buildBase and build and build.calcsTab then
+			local _, cachedBuildBase = build.calcsTab:GetMiscCalculator()
+			buildBase = cachedBuildBase
+		end
+		return WeightedScore.computeRatioScore(buildBase or output, output, WeightedScore.getWeights(build)) * 1000
+	end
+})
 data.misc = { -- magic numbers
 	ServerTickTime = 0.033,
 	ServerTickRate = 1 / 0.033,

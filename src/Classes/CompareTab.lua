@@ -15,6 +15,7 @@ local buySimilar = LoadModule("Classes/CompareBuySimilar")
 local calcsHelpers = LoadModule("Classes/CompareCalcsHelpers")
 local buildListHelpers = LoadModule("Modules/BuildListHelpers")
 local itemSlotHelper = LoadModule("Modules/ItemSlotHelper")
+local WeightedScore = LoadModule("Modules/WeightedScore")
 
 -- Node IDs below this value are normal passive tree nodes; IDs at or above are cluster jewel nodes
 local CLUSTER_NODE_OFFSET = 65536
@@ -1020,8 +1021,24 @@ function CompareTabClass:InitControls()
 			t_insert(powerStatList, entry)
 		end
 	end
+	WeightedScore.appendEditWeightsAction(powerStatList, function()
+		local tq = self.primaryBuild.itemsTab and self.primaryBuild.itemsTab.tradeQuery
+		if tq then
+			tq:SetStatWeights(nil, function()
+				self.comparePowerDirty = true
+				self.comparePowerListSynced = false
+			end)
+		end
+	end)
 	self.controls.comparePowerStatSelect = new("DropDownControl", nil, {0, 0, 200, 20}, powerStatList, function(index, value)
-		if value and value.stat and value ~= self.comparePowerStat then
+		if value and value.isAction then
+			value.action()
+			if self.comparePowerStat then
+				self.controls.comparePowerStatSelect:SelByValue(self.comparePowerStat.stat, "stat")
+			else
+				self.controls.comparePowerStatSelect:SetSel(1, true)
+			end
+		elseif value and value.stat and value ~= self.comparePowerStat then
 			self.comparePowerStat = value
 			self.comparePowerDirty = true
 		elseif value and not value.stat then
@@ -2555,7 +2572,9 @@ end
 -- Coroutine: calculate power of compared build elements against primary build
 function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories)
 	local results = {}
+	local weightedScoreWeights = powerStat.isWeightedScore and WeightedScore.getWeights(self.primaryBuild)
 	local useFullDPS = powerStat.stat == "FullDPS"
+		or (weightedScoreWeights and WeightedScore.weightsNeedFullDPS(weightedScoreWeights))
 
 	-- Get calculator for primary build
 	local calcFunc, calcBase = self.calcs.getMiscCalculator(self.primaryBuild)
@@ -2657,7 +2676,12 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 	end
 
 	-- Get baseline stat value for percentage calculation
-	local baseStatValue = data.powerStatList.GetFromOutput(calcBase, powerStat)
+	local baseStatValue
+	if powerStat.isWeightedScore then
+		baseStatValue = WeightedScore.computeRatioScore(calcBase, calcBase, weightedScoreWeights) * 1000
+	else
+		baseStatValue = data.powerStatList.GetFromOutput(calcBase, powerStat)
+	end
 
 	-- Helper to format an impact value and compute percentage
 	local function formatImpact(impact)

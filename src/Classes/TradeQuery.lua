@@ -619,8 +619,12 @@ Highest Weight - Displays the order retrieved from trade]]
 end
 
 -- Popup to set stat weight multipliers for sorting
-function TradeQueryClass:SetStatWeights(previousSelectionList)
+function TradeQueryClass:SetStatWeights(previousSelectionList, onSave)
 	previousSelectionList = previousSelectionList or {}
+	if not self.statSortSelectionList or (#self.statSortSelectionList) == 0 then
+		self.statSortSelectionList = { }
+		initStatSortSelectionList(self.statSortSelectionList)
+	end
 	local controls = { }
 	local statList = { }
 	local sliderController = { index = 1 }
@@ -634,7 +638,7 @@ function TradeQueryClass:SetStatWeights(previousSelectionList)
 		{ -410, 45, 400, listHeight }, statList, sliderController)
 
 	for _, stat in ipairs(data.powerStatList) do
-		if not stat.ignoreForItems and stat.label ~= "Name" then
+		if not stat.ignoreForItems and stat.label ~= "Name" and not stat.isWeightedScore then
 			t_insert(statList, {
 				label = "0      :  "..stat.label,
 				stat = {
@@ -699,8 +703,12 @@ function TradeQueryClass:SetStatWeights(previousSelectionList)
 			--THIS SHOULD REALLY GIVE A WARNING NOT JUST USE PREVIOUS
 			self.statSortSelectionList = statSortSelectionList
 		end
+		self.itemsTab.modFlag = true
 		for row_idx in pairs(self.resultTbl) do
 			self:UpdateControlsWithItems(row_idx)
+		end
+		if onSave then
+			onSave()
 		end
     end)
 	controls.cancel = new("ButtonControl", { "BOTTOM", nil, "BOTTOM" }, { 0, -10, 80, 20 }, "Cancel", function()
@@ -719,7 +727,7 @@ function TradeQueryClass:SetStatWeights(previousSelectionList)
 		self.statSortSelectionList = { }
 		initStatSortSelectionList(self.statSortSelectionList)
 		main:ClosePopup()
-		self:SetStatWeights(previousSelection)
+		self:SetStatWeights(previousSelection, onSave)
 	end)
 	main:OpenPopup(420, popupHeight, "Stat Weight Multipliers", controls)
 end
