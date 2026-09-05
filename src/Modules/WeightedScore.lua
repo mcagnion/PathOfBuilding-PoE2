@@ -44,6 +44,14 @@ function WeightedScore.getWeights(build)
 	return WeightedScore.defaultWeights()
 end
 
+-- Saving invalidates derived scores; cancelling keeps the current ranking.
+function WeightedScore.editWeights(build, onSave)
+	local tradeQuery = build and build.itemsTab and build.itemsTab.tradeQuery
+	if tradeQuery then
+		tradeQuery:SetStatWeights(nil, onSave)
+	end
+end
+
 -- Returns true when any active weight targets FullDPS, so callers can route
 -- through the FullDPS-aware calculation path.
 function WeightedScore.weightsNeedFullDPS(weights)
@@ -123,6 +131,25 @@ function WeightedScore.appendEditWeightsAction(sortDropList, openEditor)
 		isAction = true,
 		action = openEditor,
 	})
+end
+
+function WeightedScore.createSortHandler(sortDropList, controls, build, applySort, clearSortValues)
+	local activeSort = sortDropList[1]
+	WeightedScore.appendEditWeightsAction(sortDropList, function()
+		controls.sort:SelByValue(activeSort.stat, "stat")
+		WeightedScore.editWeights(build, function()
+			clearSortValues()
+			applySort(activeSort, true)
+		end)
+	end)
+	return function(index, value)
+		if value.isAction then
+			value.action()
+		else
+			activeSort = value
+			applySort(value, true)
+		end
+	end
 end
 
 return WeightedScore

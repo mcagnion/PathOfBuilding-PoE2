@@ -127,12 +127,14 @@ end
 ---@field ignoreForItems? boolean
 ---@field reverseSort? boolean
 ---@field itemField string?
+---@field getValue? fun(output: table, build: table, calcBase: table): number
+---@field requiresFullDPS? boolean|fun(build: table): boolean
 
 ---@type PowerStat[]
 data.powerStatList = {
 	{ stat=nil, label="Offence/Defence", combinedOffDef=true, ignoreForItems=true },
 	{ stat=nil, label="Name", itemField="Name", ignoreForNodes=true, reverseSort=true, transform=function(value) return value:gsub("^The ","") end},
-	{ stat="FullDPS", label="Full DPS" },
+	{ stat="FullDPS", label="Full DPS", requiresFullDPS=true },
 	{ stat="CombinedDPS", label="Combined DPS" },
 	{ stat="TotalDPS", label="Hit DPS" },
 	{ stat="WithImpaleDPS", label="Impale + Hit DPS" },
@@ -215,6 +217,22 @@ function data.powerStatList.GetFromOutput(output, statTable, skipTransform)
 	end
 	return getEntry()
 end
+
+-- Contextual stats compare a candidate with a baseline owned by the same build.
+function data.powerStatList.GetValue(output, statTable, build, calcBase)
+	if statTable.getValue then
+		return statTable.getValue(output, build, calcBase)
+	end
+	return data.powerStatList.GetFromOutput(output, statTable)
+end
+
+function data.powerStatList.RequiresFullDPS(statTable, build)
+	if type(statTable.requiresFullDPS) == "function" then
+		return statTable.requiresFullDPS(build)
+	end
+	return statTable.requiresFullDPS == true
+end
+
 -- these stats don't exist on minions or generally don't exist on both player and minion
 local minionNonApplicableStats = {
 	AverageDamage = true,
@@ -241,11 +259,14 @@ t_insert(data.powerStatList, {
 	stat="WeightedScore",
 	label="Weighted Score",
 	isWeightedScore=true,
+	requiresFullDPS=function(build)
+		return WeightedScore.weightsNeedFullDPS(WeightedScore.getWeights(build))
+	end,
 	getValue=function(output, build, calcBase)
 		local buildBase = calcBase
 		if not buildBase and build and build.calcsTab then
-			local _, cachedBuildBase = build.calcsTab:GetMiscCalculator()
-			buildBase = cachedBuildBase
+			local calcFunc, cachedBuildBase = build.calcsTab:GetMiscCalculator()
+			buildBase = WeightedScore.weightsNeedFullDPS(WeightedScore.getWeights(build)) and calcFunc(nil, true) or cachedBuildBase
 		end
 		return WeightedScore.computeRatioScore(buildBase or output, output, WeightedScore.getWeights(build)) * 1000
 	end

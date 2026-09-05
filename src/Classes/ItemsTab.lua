@@ -4,6 +4,7 @@
 -- Items tab for the current build.
 --
 local pairs = pairs
+local WeightedScore = LoadModule("Modules/WeightedScore")
 local ipairs = ipairs
 local next = next
 local t_insert = table.insert
@@ -85,7 +86,7 @@ end
 local function buildModSortList()
 	local sortList = { { label = "Default", stat = nil } }
 	for _, entry in ipairs(data.powerStatList) do
-		if entry.stat and not entry.ignoreForItems and not entry.isWeightedScore then
+		if entry.stat and not entry.ignoreForItems then
 			t_insert(sortList, entry)
 		end
 	end
@@ -100,20 +101,26 @@ local function setDefaultSortOrder(modList)
 	end
 end
 
-local function getSortedModValue(item, listMod, sortOption, calcFunc, slotName, addModToItem)
+local function getModSortCalculator(itemsTab, item, sortOption)
+	local slotName = itemsTab:GetComparisonSlotNameForItem(item)
+	local useFullDPS = data.powerStatList.RequiresFullDPS(sortOption, itemsTab.build)
+	local calcFunc = itemsTab.build.calcsTab:GetMiscCalculator()
+	local calcBase = sortOption.getValue and calcFunc({ repSlotName = slotName, repItem = item }, useFullDPS)
 	local stat = sortOption.stat
-	listMod.sortValues = listMod.sortValues or { }
-	if listMod.sortValues[stat] ~= nil then
-		return listMod.sortValues[stat]
+	return function(listMod, addModToItem)
+		listMod.sortValues = listMod.sortValues or { }
+		if listMod.sortValues[stat] ~= nil then
+			return listMod.sortValues[stat]
+		end
+		local testItem = new("Item"):Item(item:BuildRaw())
+		testItem.id = item.id
+		addModToItem(testItem, listMod)
+		testItem:BuildAndParseRaw()
+		local output = calcFunc({ repSlotName = slotName, repItem = testItem }, useFullDPS)
+		local value = data.powerStatList.GetValue(output, sortOption, itemsTab.build, calcBase)
+		listMod.sortValues[stat] = value
+		return value
 	end
-	local testItem = new("Item"):Item(item:BuildRaw())
-	testItem.id = item.id
-	addModToItem(testItem, listMod)
-	testItem:BuildAndParseRaw()
-	local output = calcFunc({ repSlotName = slotName, repItem = testItem }, stat == "FullDPS")
-	local value = data.powerStatList.GetFromOutput(output, sortOption)
-	listMod.sortValues[stat] = value
-	return value
 end
 
 local function sortModList(modList, stat, getSortValue)
@@ -828,6 +835,11 @@ holding Shift will put it in the second.]])
 
 	-- Section: Crafting modifier sorting
 	local sortList = buildModSortList()
+	local activeCraftingSort = sortList[1]
+	WeightedScore.appendEditWeightsAction(sortList, function()
+		self.controls.craftingSorting:SelByValue(activeCraftingSort.stat, "stat")
+		WeightedScore.editWeights(self.build)
+	end)
 	local function craftingSortingShown()
 		return self.displayItem and self.displayItem.crafted and not self.displayItem.clusterJewel
 	end
@@ -836,8 +848,13 @@ holding Shift will put it in the second.]])
 	end })
 	self.controls.craftingSortingLabel = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.displayItemSectionCraftingSort, "TOPLEFT" }, { 0, 6, 0, 16 }, "^7Modifier sorting:")
 	self.controls.craftingSortingLabel.shown = craftingSortingShown
-	self.controls.craftingSorting = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.craftingSortingLabel, "RIGHT" }, { 4, 0, 200, 20 }, sortList, function()
-		self:UpdateAffixControls()
+	self.controls.craftingSorting = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.craftingSortingLabel, "RIGHT" }, { 4, 0, 200, 20 }, sortList, function(index, value)
+		if value.isAction then
+			value.action()
+		else
+			activeCraftingSort = value
+			self:UpdateAffixControls()
+		end
 	end)
 	self.controls.craftingSorting.shown = craftingSortingShown
 
@@ -2434,8 +2451,7 @@ function ItemsTabClass:UpdateAffixControl(control, item, affixType, outputTable,
 			t_insert(modList, control.list[index])
 		end
 		setDefaultSortOrder(modList)
-		local calcFunc = self.build.calcsTab:GetMiscCalculator()
-		local slotName = self:GetComparisonSlotNameForItem(item)
+		local getSortValue = getModSortCalculator(self, item, sortOption)
 		local controlPowerCache = selAffix ~= "None" and { } or powerCache or { }
 		sortModList(modList, sortOption.stat, function(listMod)
 			local modId = listMod.modList[1 + round((#listMod.modList - 1) * main.defaultItemAffixQuality)]
@@ -2444,7 +2460,7 @@ function ItemsTabClass:UpdateAffixControl(control, item, affixType, outputTable,
 				cacheEntry = { modId = modId }
 				controlPowerCache[modId] = cacheEntry
 			end
-			return getSortedModValue(item, cacheEntry, sortOption, calcFunc, slotName, function(testItem, sortedMod)
+			return getSortValue(cacheEntry, function(testItem, sortedMod)
 				testItem[outputTable][outputIndex] = { modId = sortedMod.modId, range = main.defaultItemAffixQuality }
 				testItem:Craft()
 			end)
@@ -3113,10 +3129,9 @@ function ItemsTabClass:CorruptDisplayItem() -- todo implement vaal orb new outco
 	end
 	local function sortEnchantList(sortOption)
 		if sortOption.stat then
-			local slotName = self:GetComparisonSlotNameForItem(self.displayItem)
-			local calcFunc = self.build.calcsTab:GetMiscCalculator()
+			local getSortValue = getModSortCalculator(self, self.displayItem, sortOption)
 			sortModList(enchantList[currentModType], sortOption.stat, function(listMod)
-				return getSortedModValue(self.displayItem, listMod, sortOption, calcFunc, slotName, function(item, sortedMod)
+				return getSortValue(listMod, function(item, sortedMod)
 					applyCorruptionMods(item, { sortedMod.mod })
 				end)
 			end)
@@ -3276,10 +3291,15 @@ function ItemsTabClass:CorruptDisplayItem() -- todo implement vaal orb new outco
 	end)
 	controls.source:SelByValue(currentModType == "SpecialCorrupted" and "Glimpse of Chaos" or "Corrupted")
 	controls.sortLabel = new("LabelControl"):LabelControl({ "TOPRIGHT", nil, "TOPLEFT" }, { 350, 30, 0, 16 }, "^7Sort by:")
-	controls.sort = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 355, 30, 240, 18 }, sortList, function(index, value)
-		sortEnchantList(value)
-		rebuildEnchantControls()
-	end)
+	controls.sort = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 355, 30, 240, 18 }, sortList,
+		WeightedScore.createSortHandler(sortList, controls, self.build, function(sortOption)
+			sortEnchantList(sortOption)
+			rebuildEnchantControls()
+		end, function()
+			for _, list in pairs(enchantList) do
+				for _, listMod in ipairs(list) do listMod.sortValues = nil end
+			end
+		end))
 	for i = 1, 8 do
 		if i == 1 then
 			controls.enchant1Label = new("LabelControl"):LabelControl({ "TOPRIGHT", nil, "TOPLEFT" }, { 95, 55, 0, 16 }, function()
@@ -3332,10 +3352,9 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 		end
 		local selected = not selectFirst and modList[controls.modSelect.selIndex] or nil
 		if sortOption.stat then
-			local slotName = self:GetComparisonSlotNameForItem(self.displayItem)
-			local calcFunc = self.build.calcsTab:GetMiscCalculator()
+			local getSortValue = getModSortCalculator(self, self.displayItem, sortOption)
 			sortModList(modList, sortOption.stat, function(listMod)
-				return getSortedModValue(self.displayItem, listMod, sortOption, calcFunc, slotName, function(item, sortedMod)
+				return getSortValue(listMod, function(item, sortedMod)
 					for _, line in ipairs(sortedMod.mod) do
 						t_insert(item.explicitModLines, { line = checkLineForAllocates(line, self.build.spec.nodes), modTags = sortedMod.mod.modTags, [sortedMod.type] = true })
 					end
@@ -3551,9 +3570,10 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 	controls.sortLabel.shown = function()
 		return sourceList[controls.source.selIndex].sourceId ~= "CUSTOM"
 	end
-	controls.sort = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 355, 20, 240, 18 }, sortList, function(index, value)
-		applySort(value, true)
-	end)
+	controls.sort = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 355, 20, 240, 18 }, sortList,
+		WeightedScore.createSortHandler(sortList, controls, self.build, applySort, function()
+			for _, listMod in ipairs(modList) do listMod.sortValues = nil end
+		end))
 	controls.sort.shown = function()
 		return sourceList[controls.source.selIndex].sourceId ~= "CUSTOM"
 	end

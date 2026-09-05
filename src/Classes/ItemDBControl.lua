@@ -265,6 +265,9 @@ function ItemDBClass:ListBuilder()
 		local useFullDPS = WeightedScore.weightsNeedFullDPS(weights)
 		local start = GetTime()
 		local calcFunc, calcBase = self.itemsTab.build.calcsTab:GetMiscCalculator(self.build)
+		if useFullDPS then
+			calcBase = calcFunc(nil, true)
+		end
 		local baseScore = WeightedScore.computeRatioScore(calcBase, calcBase, weights)
 		for itemIndex, item in ipairs(list) do
 			item.measuredPower = nil

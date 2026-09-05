@@ -780,6 +780,14 @@ function TradeQueryClass:SetStatWeights(previousSelectionList, onSave)
 			self.statSortSelectionList = statSortSelectionList
 		end
 		self.itemsTab.modFlag = true
+		-- Weights are shared by the build, including reports calculated in other tabs.
+		self.itemsTab.controls.uniqueDB.listBuildFlag = true
+		self.itemsTab.build.calcsTab.powerBuildFlag = true
+		self.itemsTab.build.compareTab.comparePowerDirty = true
+		self.itemsTab.build.compareTab.comparePowerListSynced = false
+		if self.itemsTab.displayItem and self.itemsTab.displayItem.crafted then
+			self.itemsTab:UpdateAffixControls()
+		end
 		for row_idx in pairs(self.resultTbl) do
 			self:UpdateControlsWithItems(row_idx)
 		end

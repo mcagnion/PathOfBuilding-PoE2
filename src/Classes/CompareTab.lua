@@ -2587,12 +2587,17 @@ end
 -- Coroutine: calculate power of compared build elements against primary build
 function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories)
 	local results = {}
-	local weightedScoreWeights = powerStat.isWeightedScore and WeightedScore.getWeights(self.primaryBuild)
-	local useFullDPS = powerStat.stat == "FullDPS"
-		or (weightedScoreWeights and WeightedScore.weightsNeedFullDPS(weightedScoreWeights))
+	local useFullDPS = data.powerStatList.RequiresFullDPS(powerStat, self.primaryBuild)
 
 	-- Get calculator for primary build
-	local calcFunc, calcBase = self.calcs.getMiscCalculator(self.primaryBuild)
+	local function getPowerCalculator()
+		local calcFunc, calcBase = self.calcs.getMiscCalculator(self.primaryBuild)
+		if useFullDPS then
+			calcBase = calcFunc(nil, true)
+		end
+		return calcFunc, calcBase
+	end
+	local calcFunc, calcBase = getPowerCalculator()
 
 	-- Find display stat for formatting
 	local displayStat = nil
@@ -2691,12 +2696,7 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 	end
 
 	-- Get baseline stat value for percentage calculation
-	local baseStatValue
-	if powerStat.isWeightedScore then
-		baseStatValue = WeightedScore.computeRatioScore(calcBase, calcBase, weightedScoreWeights) * 1000
-	else
-		baseStatValue = data.powerStatList.GetFromOutput(calcBase, powerStat)
-	end
+	local baseStatValue = data.powerStatList.GetValue(calcBase, powerStat, self.primaryBuild, calcBase)
 
 	-- Helper to format an impact value and compute percentage
 	local function formatImpact(impact)
@@ -2943,7 +2943,7 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 
 				-- Get a fresh calculator with the added group (pcall to guarantee cleanup)
 				local ok, gemCalcFunc, gemCalcBase = pcall(function()
-					return self.calcs.getMiscCalculator(self.primaryBuild)
+					return getPowerCalculator()
 				end)
 
 				-- Always remove the temporarily added group
@@ -3025,7 +3025,7 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 						self.primaryBuild.buildFlag = true
 
 						local ok, sgCalcFunc, sgCalcBase = pcall(function()
-							return self.calcs.getMiscCalculator(self.primaryBuild)
+							return getPowerCalculator()
 						end)
 
 						-- Always remove the temporarily added gem
@@ -3094,7 +3094,7 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 					local ok, cfgCalcFunc, cfgCalcBase = pcall(function()
 						self.primaryBuild.configTab:BuildModList()
 						self.primaryBuild.buildFlag = true
-						return self.calcs.getMiscCalculator(self.primaryBuild)
+						return getPowerCalculator()
 					end)
 
 					-- Always restore original value
