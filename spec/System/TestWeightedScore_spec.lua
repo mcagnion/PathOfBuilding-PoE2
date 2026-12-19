@@ -110,7 +110,7 @@ Implicits: 0
 		return table.concat(lines, "\n")
 	end
 
-	it("shows the Trader breakdown for each pasted ring replacement only in the preview", function()
+	it("shows the Trader breakdown for each pasted ring replacement and skips unrelated tooltips", function()
 		local tab = build.itemsTab
 		tab.tradeQuery.statSortSelectionList[2].weightMult = 0.5
 		build.calcsTab.GetMiscCalculator = function()
@@ -138,6 +138,41 @@ Item Level: 10
 		local hover = new("Tooltip"):Tooltip()
 		tab:AddItemTooltip(hover, tab.displayItem)
 		assert.is_nil(tooltipText(hover):find("Score Breakdown:", 1, true))
+	end)
+
+	it("scores replacement and removal with the current build weights", function()
+		local tab = build.itemsTab
+		local trade = tab.tradeQuery
+		local lifeWeights = { { stat = "Life", label = "Life", weightMult = 1 } }
+		trade.statSortSelectionList = lifeWeights
+		local scores = { }
+		function trade:AddScoreBreakdown(tooltip, evaluation)
+			table.insert(scores, self:GetResultScorePercent(evaluation))
+		end
+		tab:CreateDisplayItemFromRaw("Rarity: MAGIC\nIron Ring\nImplicits: 0\n+20 to maximum Life", true)
+		local ring = tab.displayItem
+		local gain = scores[1]
+		assert.is_true(gain > 0)
+
+		tab:AddDisplayItem(true)
+		scores = { }
+		local hover = new("Tooltip"):Tooltip()
+		tab.controls.itemList:AddValueTooltip(hover, 1, ring.id)
+		assert.are.equal(gain, scores[1])
+		trade.statSortSelectionList = { { stat = "Mana", label = "Mana", weightMult = 1 } }
+		scores = { }
+		tab.controls.itemList:AddValueTooltip(hover, 1, ring.id)
+		assert.are.equal(0, scores[1])
+
+		local slot = tab.slots["Ring 1"]
+		slot:SetSelItemId(ring.id)
+		tab:PopulateSlots()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		trade.statSortSelectionList = lifeWeights
+		scores = { }
+		slot.tooltipFunc(new("Tooltip"):Tooltip(), "IN", slot.selIndex)
+		assert.is_true(scores[1] < 0)
 	end)
 
 	it("updates a visible preview after saving weights or hiding comparisons", function()

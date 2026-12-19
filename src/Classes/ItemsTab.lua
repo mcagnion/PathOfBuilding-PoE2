@@ -4152,7 +4152,8 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 		return
 	end
 	local calcFunc, calcBase = self.build.calcsTab:GetMiscCalculator()
-	local weights = tooltip == self.displayItemTooltip and WeightedScore.getWeights(self.build)
+	local showScore = tooltip == self.displayItemTooltip or self.items[item.id] == item
+	local weights = showScore and WeightedScore.getWeights(self.build)
 	local function addComparison(output, header)
 		local changes = self.build:AddStatComparesToTooltip(tooltip, calcBase, output, header)
 		if weights then
