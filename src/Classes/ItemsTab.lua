@@ -1442,6 +1442,9 @@ function ItemsTabClass:Draw(viewPort, inputEvents)
 		local maxY = select(2, self.lastSlot:GetPos()) + 24
 		local maxX = self.anchorDisplayItem:GetPos() + 462
 		if self.displayItem then
+			if self.displayItemRevision ~= self.build.outputRevision then
+				self:UpdateDisplayItemTooltip()
+			end
 			local x, y = self.controls.displayItemTooltipAnchor:GetPos()
 			local ttW, ttH = self.displayItemTooltip:GetDynamicSize(viewPort)
 			maxY = m_max(maxY, y + ttH + 4)
@@ -2148,6 +2151,7 @@ function ItemsTabClass:UpdateDisplayItemTooltip()
 	self.displayItemTooltip:Clear()
 	self:AddItemTooltip(self.displayItemTooltip, self.displayItem)
 	self.displayItemTooltip.center = true
+	self.displayItemRevision = self.build.outputRevision
 end
 
 function ItemsTabClass:ToggleDisplayItemModLine(modLine)
@@ -4148,6 +4152,19 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 		return
 	end
 	local calcFunc, calcBase = self.build.calcsTab:GetMiscCalculator()
+	local weights = tooltip == self.displayItemTooltip and WeightedScore.getWeights(self.build)
+	local function addComparison(output, header)
+		local changes = self.build:AddStatComparesToTooltip(tooltip, calcBase, output, header)
+		if weights then
+			tooltip:AddSeparator(10)
+			if changes == 0 then
+				tooltip:AddLine(16, header)
+			end
+			self.tradeQuery:AddScoreBreakdown(tooltip, {
+				statDetails = self.tradeQuery:ComputeStatDetails(calcBase, output, weights),
+			})
+		end
+	end
 	if base.flask then
 		-- Special handling for flasks
 		local stats = { }
@@ -4338,7 +4355,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 		else
 			header = "^7Activating this flask will give you:"
 		end
-		self.build:AddStatComparesToTooltip(tooltip, calcBase, output, header)
+		addComparison(output, header)
 	elseif base.charm then
 		-- Special handling for charms
 		local stats = { }
@@ -4373,7 +4390,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 		else
 			header = "^7Activating this charm will give you:"
 		end
-		self.build:AddStatComparesToTooltip(tooltip, calcBase, output, header)
+		addComparison(output, header)
 	else
 		self:UpdateSockets()
 		-- Build sorted list of slots to compare with
@@ -4403,7 +4420,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 					compareSlot.label or compareSlot.slotName,
 					selItem and "\n(replacing " .. colorCodes[selItem.rarity] .. selItem.name .. "^7)" or "")
 			end
-			self.build:AddStatComparesToTooltip(tooltip, calcBase, output, header)
+			addComparison(output, header)
 		end
 
 		-- if we have a specific slot to compare to, and the user has "Show

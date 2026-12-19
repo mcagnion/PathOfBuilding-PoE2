@@ -102,6 +102,66 @@ Implicits: 0
 		assert.are.equal("WeightedScore", control:GetSelValue().stat)
 	end
 
+	local function tooltipText(tooltip)
+		local lines = { }
+		for _, line in ipairs(tooltip.lines) do
+			table.insert(lines, line.text)
+		end
+		return table.concat(lines, "\n")
+	end
+
+	it("shows the Trader breakdown for each pasted ring replacement only in the preview", function()
+		local tab = build.itemsTab
+		tab.tradeQuery.statSortSelectionList[2].weightMult = 0.5
+		build.calcsTab.GetMiscCalculator = function()
+			return function(params)
+				return { FullDPS = params.repSlotName == "Ring 1" and 120 or 80, TotalEHP = 90 }
+			end, { FullDPS = 100, TotalEHP = 100 }
+		end
+		tab:CreateDisplayItemFromRaw([[
+Item Class: Rings
+Rarity: Rare
+Test Band
+Iron Ring
+--------
+Item Level: 10
+--------
++10 to maximum Life
+]], true)
+		local text = tooltipText(tab.displayItemTooltip)
+		assert.is_truthy(text:find("Score Breakdown:", 1, true))
+		assert.is_truthy(text:find("Full DPS: +20.0%^7 (weight: 1.00)", 1, true))
+		assert.is_truthy(text:find("Effective Hit Pool: -10.0%^7 (weight: 0.50)", 1, true))
+		assert.is_truthy(text:find("Overall: +10.0%", 1, true))
+		assert.is_truthy(text:find("Overall: -16.7%", 1, true))
+
+		local hover = new("Tooltip"):Tooltip()
+		tab:AddItemTooltip(hover, tab.displayItem)
+		assert.is_nil(tooltipText(hover):find("Score Breakdown:", 1, true))
+	end)
+
+	it("updates a visible preview after saving weights or hiding comparisons", function()
+		local tab = build.itemsTab
+		build.viewMode = "ITEMS"
+		createItem(false)
+		local control = tab.controls.craftingSorting
+		local index = selectWeighted(control)
+		local function hasEHPWeight()
+			return tooltipText(tab.displayItemTooltip):find("Effective Hit Pool:", 1, true) ~= nil
+		end
+		editWeights(control, index, false)
+		runCallback("OnFrame")
+		assert.is_true(hasEHPWeight())
+		editWeights(control, index, true)
+		runCallback("OnFrame")
+		assert.is_false(hasEHPWeight())
+		assert.is_truthy(tooltipText(tab.displayItemTooltip):find("Overall:", 1, true))
+		tab.showStatDifferences = false
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_nil(tooltipText(tab.displayItemTooltip):find("Score Breakdown:", 1, true))
+	end)
+
 	it("evaluates contextual power stats and Full DPS requirements", function()
 		local weighted
 		for _, stat in ipairs(data.powerStatList) do
