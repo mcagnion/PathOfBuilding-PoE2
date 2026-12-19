@@ -129,19 +129,18 @@ function calcs.doActorLifeManaSpirit(actor, skipBreakdown)
 end
 
 
--- Calculate Darkness and Darkness Reservation
+-- Calculate Nightguard and Nightguard Reservation
 ---@param actor table
-function calcs.doActorDarkness(actor)
+function calcs.doActorNightguard(actor)
 	local modDB = actor.modDB
 	local output = actor.output
-	local condList = modDB.conditions
-	local inc = modDB:Sum("INC", nil, "Darkness")
-	local base = modDB:Sum("BASE", nil, "Darkness")
-	output.Darkness = base * (1+inc/100)
+	local inc = modDB:Sum("INC", nil, "Nightguard")
+	local base = modDB:Sum("BASE", nil, "Nightguard")
+	output.Nightguard = base * (1+inc/100)
 
-	local reserved = modDB:Sum("BASE", nil, "ReservedDarkness")
-	output.ReservedDarkness = m_min(reserved, output.Darkness)
-	output.UnreservedDarkness = output.Darkness - output.ReservedDarkness
+	local reserved = modDB:Sum("BASE", nil, "ReservedNightguard")
+	output.ReservedNightguard = m_min(reserved, output.Nightguard)
+	output.UnreservedNightguard = output.Nightguard - output.ReservedNightguard
 end
 
 -- Return the gem count of the specified skill and it's enabled status
@@ -195,8 +194,9 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 		breakdown.SpiritReserved = { reservations = { } }
 	end
 	for _, activeSkill in ipairs(actor.activeSkillList) do
+		local activeInWeaponSet = activeSkill.actor == actor or activeSkill.skillData.reservesInAllWeaponSets
 		local isTotemAndAncestralBond = activeSkill.skillTypes[SkillType.SummonsTotem] and modDB:Flag(nil, "AncestralBond")
-		if (activeSkill.skillTypes[SkillType.HasReservation] or activeSkill.skillData.SupportedByAutoexertion) and not activeSkill.skillTypes[SkillType.ReservationBecomesCost] or isTotemAndAncestralBond then
+		if activeInWeaponSet and ((activeSkill.skillTypes[SkillType.HasReservation] or activeSkill.skillData.SupportedByAutoexertion) and not activeSkill.skillTypes[SkillType.ReservationBecomesCost] or isTotemAndAncestralBond) then
 			local skillModList = activeSkill.skillModList
 			local skillCfg = activeSkill.skillCfg
 			local mult = floor(skillModList:More(skillCfg, "ReservationMultiplier"), 4)
@@ -787,6 +787,7 @@ local function calcRecoup(output, breakdown, modDB, recoup, recoupType, damageTy
 end
 -- Performs all ingame and related defensive calculations
 function calcs.defence(env, actor)
+	---@type ModDB
 	local modDB = actor.modDB
 	local enemyDB = actor.enemy.modDB
 	---@class Output
@@ -1038,7 +1039,7 @@ function calcs.defence(env, actor)
 	if modDB:Flag(nil, "SpellBlockChanceMaxIsBlockChanceMax") then
 		output.SpellBlockChanceMax = output.BlockChanceMax
 	else
-		output.SpellBlockChanceMax = m_min(modDB:Override(nil, "BlockChanceMax") or (modDB:Sum("BASE", nil, "BaseSpellBlockChanceMax") + modDB:Sum("BASE", nil, "SpellBlockChanceMax")), data.misc.BlockChanceCap)
+		output.SpellBlockChanceMax = m_min(modDB:Override(nil, "BlockChanceMax") or (modDB:Sum("BASE", nil, "BaseSpellBlockChanceMax") + modDB:Sum("BASE", nil, "SpellBlockChanceMax") + modDB:Sum("BASE", nil, "BlockChanceMax")), data.misc.BlockChanceCap)
 	end
 	if modDB:Flag(nil, "MaxSpellBlockIfNotBlockedRecently") then
 		output.SpellBlockChance = output.SpellBlockChanceMax
@@ -1050,7 +1051,7 @@ function calcs.defence(env, actor)
 	else
 		local inc = modDB:Sum("INC", nil, "BlockChance")
 		local more = modDB:More(nil, "BlockChance")
-		local totalSpellBlockChance = round(modDB:Sum("BASE", nil, "SpellBlockChance") * (1 + inc/100) * more)
+		local totalSpellBlockChance = round(output.BlockChance + modDB:Sum("BASE", nil, "SpellBlockChance") * (1 + inc/100) * more)
 		output.SpellBlockChance = m_min(totalSpellBlockChance, output.SpellBlockChanceMax)
 		output.SpellBlockChanceOverCap = m_max(0, totalSpellBlockChance - output.SpellBlockChanceMax)
 		local spellProjectileBlockChance = m_min(output.SpellBlockChance + modDB:Sum("BASE", nil, "ProjectileSpellBlockChance") * calcLib.mod(modDB, nil, "SpellBlockChance"), output.SpellBlockChanceMax)
@@ -1111,7 +1112,13 @@ function calcs.defence(env, actor)
 			modDB:NewMod("EnergyShieldRecharge", "INC", m_floor(mod.value * multiplier), mod.source, mod.flags, mod.keywordFlags, unpack(modifiers))
 		end
 	end
-
+	if modDB:Flag(nil, "MovementSpeedAppliesToEnergyShieldRecharge") then
+		-- Jiquani's Thesis boots conversion
+		for i, value in ipairs(modDB:Tabulate("INC", {}, "MovementSpeed")) do
+			local mod = value.mod
+			modDB:NewMod("EnergyShieldRecharge", "INC", mod.value, mod.source, mod.flags, mod.keywordFlags, unpack(mod))
+		end
+	end
 	if modDB:Flag(nil, "ManaRegenAppliesToEnergyShieldRecharge") then
 		-- Mana Regen conversion from Waveshaper
 		for i, value in ipairs(modDB:Tabulate("INC",  { }, "ManaRegen")) do
@@ -1119,7 +1126,13 @@ function calcs.defence(env, actor)
 			modDB:NewMod("EnergyShieldRecharge", "INC", mod.value, mod.source, mod.flags, mod.keywordFlags, unpack(mod))
 		end
 	end
-
+	if modDB:Flag(nil, "LifeRegenAppliesToManaRegen") then
+		-- Life Regen conversion from Kurgal's Gaze
+		for i, value in ipairs(modDB:Tabulate("INC", {}, "LifeRegen")) do
+			local mod = value.mod
+			modDB:NewMod("ManaRegen", "INC", mod.value, mod.source, mod.flags, mod.keywordFlags, unpack(mod))
+		end
+	end
 	if modDB:Flag(nil, "EnergyShieldIncreasedByOvercappedColdRes") then
 		for i, value in ipairs(modDB:Tabulate("FLAG", nil, "EnergyShieldIncreasedByOvercappedColdRes")) do
 			local mod = value.mod
@@ -1351,7 +1364,8 @@ function calcs.defence(env, actor)
 			output[source.name] = (output[source.name] or 0)
 			local totalConversion = 0
 			for _, target in ipairs(resourceList) do
-				source.conversionRate[target.name] = m_min(modDB:Sum("BASE", nil, source.name.."ConvertTo"..target.name), 100)
+				local conversionRate = modDB:Flag(nil, source.name .. "CannotBeConverted") and 0 or modDB:Sum("BASE", nil, source.name .. "ConvertTo" .. target.name)
+				source.conversionRate[target.name] = m_min(conversionRate, 100)
 				totalConversion = totalConversion + source.conversionRate[target.name]
 			end
 			if totalConversion > 100 then
@@ -1614,6 +1628,8 @@ function calcs.defence(env, actor)
 	output.AttackDodgeChanceOverCap = m_max(0, totalAttackDodgeChance - attackDodgeChanceMax)
 	output.SpellDodgeChanceOverCap = m_max(0, totalSpellDodgeChance - spellDodgeChanceMax)
 
+	output.enemySkillTime = (env.configInput.enemySpeed or env.configPlaceholder.enemySpeed or 700) / (1 + enemyDB:Sum("INC", nil, "Speed") / 100) / 1000 / calcs.actionSpeedMod(actor.enemy)
+
 	if breakdown then
 		breakdown.AttackDodgeChance = {
 			"Base: "..totalAttackDodgeChance.."%",
@@ -1633,8 +1649,8 @@ function calcs.defence(env, actor)
 	-- Calculate life and mana reservations
 	calcs.doActorLifeManaSpiritReservation(actor)
 
-	-- Calculate darkness and darkness reservation
-	calcs.doActorDarkness(actor)
+	-- Calculate nightguard and nightguard reservation
+	calcs.doActorNightguard(actor)
 
 	-- Stormweaver's Force of Will adds effect per max mana. Needs to happen before mana regen is calculated
 	if modDB.conditions["AffectedByArcaneSurge"] or modDB:Flag(nil, "Condition:ArcaneSurge") then
@@ -1657,41 +1673,6 @@ function calcs.defence(env, actor)
 	end
 	output.ManaRecoveryRateMod = calcLib.mod(modDB, nil, "ManaRecoveryRate")
 	output.EnergyShieldRecoveryRateMod = calcLib.mod(modDB, nil, "EnergyShieldRecoveryRate")
-
-	-- Leech caps
-	output.MaxLifeLeechInstance = output.Life * calcLib.val(modDB, "MaxLifeLeechInstance") / 100
-	output.MaxLifeLeechRatePercent = calcLib.val(modDB, "MaxLifeLeechRate")
-	if modDB:Flag(nil, "MaximumLifeLeechIsEqualToParent") then
-		output.MaxLifeLeechRatePercent = actor.parent.output.MaxLifeLeechRatePercent
-	elseif modDB:Flag(nil, "MaximumLifeLeechIsEqualToPartyMember") then
-		output.MaxLifeLeechRatePercent = actor.partyMembers.output.MaxLifeLeechRatePercent
-	end
-	output.MaxLifeLeechRate = output.Life * output.MaxLifeLeechRatePercent / 100
-	if breakdown then
-		breakdown.MaxLifeLeechRate = {
-			s_format("%d ^8(maximum life)", output.Life),
-			s_format("x %d%% ^8(percentage of life to maximum leech rate)", output.MaxLifeLeechRatePercent),
-			s_format("= %.1f", output.MaxLifeLeechRate)
-		}
-	end
-	output.MaxEnergyShieldLeechInstance = output.EnergyShield * calcLib.val(modDB, "MaxEnergyShieldLeechInstance") / 100
-	output.MaxEnergyShieldLeechRate = output.EnergyShield * calcLib.val(modDB, "MaxEnergyShieldLeechRate") / 100
-	if breakdown then
-		breakdown.MaxEnergyShieldLeechRate = {
-			s_format("%d ^8(maximum energy shield)", output.EnergyShield),
-			s_format("x %d%% ^8(percentage of energy shield to maximum leech rate)", calcLib.val(modDB, "MaxEnergyShieldLeechRate")),
-			s_format("= %.1f", output.MaxEnergyShieldLeechRate)
-		}
-	end
-	output.MaxManaLeechInstance = output.Mana * calcLib.val(modDB, "MaxManaLeechInstance") / 100
-	output.MaxManaLeechRate = output.Mana * calcLib.val(modDB, "MaxManaLeechRate") / 100
-	if breakdown then
-		breakdown.MaxManaLeechRate = {
-			s_format("%d ^8(maximum mana)", output.Mana),
-			s_format("x %d%% ^8(percentage of mana to maximum leech rate)", calcLib.val(modDB, "MaxManaLeechRate")),
-			s_format("= %.1f", output.MaxManaLeechRate)
-		}
-	end
 
 	-- Regeneration
 	local resources = {"Mana", "Life", "Energy Shield", "Rage", "Ward"}
@@ -1775,7 +1756,7 @@ function calcs.defence(env, actor)
 
 	-- Energy Shield Recharge
 	output.EnergyShieldRechargeAppliesToLife = modDB:Flag(nil, "EnergyShieldRechargeAppliesToLife") and not modDB:Flag(nil, "CannotRecoverLifeOutsideLeech")
-	output.EnergyShieldRechargeAppliesToEnergyShield = not (modDB:Flag(nil, "NoEnergyShieldRecharge") or modDB:Flag(nil, "CannotGainEnergyShield") or output.EnergyShieldRechargeAppliesToLife)
+	output.EnergyShieldRechargeAppliesToEnergyShield = not (modDB:Flag(nil, "NoEnergyShieldRecharge") or modDB:Flag(nil, "CannotGainEnergyShield"))
 
 	if output.EnergyShieldRechargeAppliesToLife or output.EnergyShieldRechargeAppliesToEnergyShield then
 		local inc = modDB:Sum("INC", nil, "EnergyShieldRecharge")
@@ -1799,7 +1780,8 @@ function calcs.defence(env, actor)
 					total = s_format("= %.1f ^8per second", output.LifeRecharge),
 				})
 			end
-		else
+		end
+		if output.EnergyShieldRechargeAppliesToEnergyShield then
 			local recharge = output.EnergyShield * data.misc.EnergyShieldRechargeBase * (1 + inc/100) * more
 			output.EnergyShieldRecharge = round(recharge * output.EnergyShieldRecoveryRateMod, 1)
 			if breakdown then
@@ -2751,7 +2733,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			stunThresholdSource = stunThresholdSource.." and "..ESMult.."% of Energy Shield"
 		end
 		local StunThresholdInc = 1 + modDB:Sum("INC", nil, "StunThreshold") / 100
-		local StunThresholdMore = modDB:More("INC", nil, "StunThreshold")
+		local StunThresholdMore = modDB:More(nil, "StunThreshold")
 		local StunThresholdModBase = modDB:Sum("BASE", nil, "StunThreshold")
 		output.StunThreshold = (stunThresholdBase + StunThresholdModBase) * StunThresholdInc * StunThresholdMore
 
@@ -2825,7 +2807,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			effectiveEnemyDamage = effectiveEnemyDamage * data.misc.PhysicalStunMult
 		end
 		local baseStunChance = m_min(data.misc.StunBaseMult * effectiveEnemyDamage / output.StunThreshold, 100)
-		output.SelfStunChance = (baseStunChance > data.misc.MinStunChanceNeeded and baseStunChance or 0) * notAvoidChance / 100
+		output.SelfStunChance = (baseStunChance >= data.misc.MinStunChanceNeeded and baseStunChance or 0) * notAvoidChance / 100
 		if breakdown then
 			breakdown.SelfStunChance = {
 				s_format("%d%% ^8(stun multiplier)", data.misc.StunBaseMult),
@@ -2834,7 +2816,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			}
 			if baseStunChance < data.misc.MinStunChanceNeeded then
 				t_insert(breakdown.SelfStunChance, s_format("= %.2f%%", baseStunChance))
-				t_insert(breakdown.SelfStunChance, s_format("Stun Chance has to be more than %d%% to stun.", data.misc.MinStunChanceNeeded))
+				t_insert(breakdown.SelfStunChance, s_format("Stun Chance has to be at least %d%% to stun.", data.misc.MinStunChanceNeeded))
 			else
 				if notAvoidChance ~= 100 then
 					t_insert(breakdown.SelfStunChance, s_format("* %.2f ^8(1 - chance to avoid stun)", notAvoidChance / 100))
@@ -3027,9 +3009,18 @@ function calcs.buildDefenceEstimations(env, actor)
 	output["sharedGuardAbsorbRate"] = m_min(modDB:Sum("BASE", nil, "GuardAbsorbRate"), 100)
 	if output["sharedGuardAbsorbRate"] > 0 then
 		output.OnlySharedGuard = true
-		output["sharedGuardAbsorb"] = calcLib.val(modDB, "GuardAbsorbLimit")
+		local guardLimit = modDB:Max(nil, "GuardAbsorbLimit") or 0
+		local guardCapFromEnergyShield = modDB:Flag(nil, "GuardMaximumBasedOnEnergyShield")
+		local guardCap = 2 * (guardCapFromEnergyShield and output.EnergyShield or output.Life)
+		output["sharedGuardAbsorb"] = m_min(guardLimit, guardCap)
 		local lifeProtected = output["sharedGuardAbsorb"] / (output["sharedGuardAbsorbRate"] / 100) * (1 - output["sharedGuardAbsorbRate"] / 100)
-		if breakdown then
+		if breakdown and output["sharedGuardAbsorbRate"] >= 100 then
+			breakdown["sharedGuardAbsorb"] = {
+				s_format("%d ^8(guard)", guardLimit),
+				s_format("%d ^8(maximum guard: 200%% of maximum %s)", guardCap, guardCapFromEnergyShield and "energy shield" or "life"),
+				s_format("= %d", output["sharedGuardAbsorb"]),
+			}
+		elseif breakdown then
 			breakdown["sharedGuardAbsorb"] = {
 				s_format("Total life protected:"),
 				s_format("%d ^8(guard limit)", output["sharedGuardAbsorb"]),
@@ -3409,9 +3400,6 @@ function calcs.buildDefenceEstimations(env, actor)
 
 		-- survival time
 		do
-			output.enemySkillTime = (env.configInput.enemySpeed or env.configPlaceholder.enemySpeed or 700) / (1 + enemyDB:Sum("INC", nil, "Speed") / 100)
-			local enemyActionSpeed = calcs.actionSpeedMod(actor.enemy)
-			output.enemySkillTime = output.enemySkillTime / 1000 / enemyActionSpeed
 			output["EHPSurvivalTime"] = output["TotalNumberOfHits"] * output.enemySkillTime
 			if breakdown then
 				breakdown["EHPSurvivalTime"] = {

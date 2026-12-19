@@ -18,6 +18,31 @@ local m_modf = math.modf
 local buySimilar = LoadModule("Classes/CompareBuySimilar")
 
 local gemTooltip = LoadModule("Classes/GemTooltip")
+
+local itemTypeIcons = { }
+for itemType, file in pairs({
+	["Weapon"] = "icon_weapon",
+	["Wand"] = "icon_weapon",
+	["Sceptre"] = "icon_weapon",
+	["Bow"] = "icon_bow",
+	["Quiver"] = "icon_quiver",
+	["Shield"] = "icon_shield",
+	["Focus"] = "icon_shield",
+	["Helmet"] = "icon_helmet",
+	["Body Armour"] = "icon_body_armour",
+	["Gloves"] = "icon_gloves",
+	["Boots"] = "icon_boots",
+	["Amulet"] = "icon_amulet",
+	["Ring"] = "icon_ring_left",
+	["Belt"] = "icon_belt",
+	["Flask"] = "icon_flask",
+	["Charm"] = "icon_flask",
+	["Jewel"] = "icon_jewel",
+}) do
+	itemTypeIcons[itemType] = NewImageHandle()
+	itemTypeIcons[itemType]:Load("Assets/"..file..".png")
+end
+
 local rarityDropList = {
 	{ label = colorCodes.NORMAL.."Normal", rarity = "NORMAL" },
 	{ label = colorCodes.MAGIC.."Magic", rarity = "MAGIC" },
@@ -30,7 +55,7 @@ local socketDropList = {
 	{ label = colorCodes.SCION.."S", color = "W" }
 }
 
-local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Ring 3","Belt", "Charm 1", "Charm 2", "Charm 3", "Flask 1", "Flask 2", "Arm 1", "Arm 2", "Leg 1", "Leg 2" }
+local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Ring 3","Belt", "Charm 1", "Charm 2", "Charm 3", "Flask 1", "Flask 2", "Arm 1", "Arm 2", "Leg 1", "Leg 2", "Prospero's Coin 1", "Prospero's Coin 2" }
 
 local characterRuneSlotList = {
 	{ "Helmet Rune #1", "helmet", "Helmet Rune 1" },
@@ -83,6 +108,9 @@ local function canHaveAugmentSockets(item)
 	return item and ((item.base.socketLimit and item.base.socketLimit > 0) or item.socketedAugmentTypeOverride ~= nil or hasAugmentSockets(item))
 end
 
+local function loadWeaponSet(attrib)
+	return tonumber(attrib.weaponSet) or attrib.useSecondWeaponSet == "true" and 2 or 1
+end
 local function buildModSortList()
 	local sortList = { { label = "Default", stat = nil } }
 	for _, entry in ipairs(data.powerStatList) do
@@ -163,7 +191,7 @@ function ItemsTabClass:ItemsTab(build)
 
 	-- x offset for all of the left side item tab controls since they are
 	-- anchored to one another from top to bottom
-	local selectorsXOffset = 109
+	local selectorsXOffset = 129
 	-- Set selector
 	self.controls.setSelect = new("DropDownControl"):DropDownControl({ "TOPLEFT", self, "TOPLEFT" }, { selectorsXOffset, 8, 216, 20 }, nil, function(index, value)
 		self:SetActiveItemSet(self.itemSetOrderList[index])
@@ -236,33 +264,36 @@ function ItemsTabClass:ItemsTab(build)
 	for index, slotName in ipairs(baseSlots) do
 		local slot = new("ItemSlotControl"):ItemSlotControl({ "TOPLEFT", prevSlot, "BOTTOMLEFT" }, 0, 2, self, slotName)
 		addSlot(slot)
-		local swapSlot
+		local weaponSetSlots
 		if slotName:match("Weapon") then
-			-- Add alternate weapon slot
-			slot.weaponSet = 1
-			slot.shown = function()
-				return not self.activeItemSet.useSecondWeaponSet
+			-- Add alternate weapon slots
+			weaponSetSlots = { slot }
+			for set = 2, 3 do
+				local setSlot = new("ItemSlotControl"):ItemSlotControl({ "TOPLEFT", prevSlot, "BOTTOMLEFT" }, 0, 2, self, weaponSetSlotName(slotName, set), slotName)
+				addSlot(setSlot)
+				weaponSetSlots[set] = setSlot
 			end
-			swapSlot = new("ItemSlotControl"):ItemSlotControl({ "TOPLEFT", prevSlot, "BOTTOMLEFT" }, 0, 2, self, slotName .. " Swap", slotName)
-			addSlot(swapSlot)
-			swapSlot.weaponSet = 2
-			swapSlot.shown = function()
-				return self.activeItemSet.useSecondWeaponSet
+			for set, setSlot in ipairs(weaponSetSlots) do
+				setSlot.weaponSet = set
+				setSlot.shown = function()
+					return self.activeItemSet.weaponSet == set
+				end
 			end
 		elseif slotName == "Ring 3" then
 			slot.shown = function()
 				return self.build.calcsTab.mainEnv.modDB:Flag(nil, "AdditionalRingSlot")
 			end
+		elseif slotName:match("Prospero's Coin") then
+			slot.shown = function()
+				return self.build.calcsTab.mainEnv.modDB:Flag(nil, "EnableProsperosCoins")
+			end
 		end
 		if slotName == "Weapon 1" or slotName == "Weapon 2" or slotName == "Helmet" or slotName == "Gloves" or slotName == "Body Armour" or slotName == "Boots" or slotName == "Belt" or slotName == "Ring 1" or slotName == "Ring 2" or slotName == "Ring 3" then
 			-- Add Jewel Socket slots
-			if slotName:match("Weapon") then
-				addJewelSockets(slot, function()
-					return not self.activeItemSet.useSecondWeaponSet
-				end)
-				addJewelSockets(swapSlot, function()
-					return self.activeItemSet.useSecondWeaponSet
-				end)
+			if weaponSetSlots then
+				for _, setSlot in ipairs(weaponSetSlots) do
+					addJewelSockets(setSlot, setSlot.shown)
+				end
 			else
 				addJewelSockets(slot, function()
 					return slot.shown()
@@ -351,45 +382,25 @@ function ItemsTabClass:ItemsTab(build)
 		addSlot(socketControl)
 	end
 	self.controls.slotHeader = new("LabelControl"):LabelControl({ "BOTTOMLEFT", self.slotAnchor, "TOPLEFT" }, { 0, -4, 0, 16 }, "^7Equipped items:")
-	self.controls.weaponSwap1 = new("ButtonControl"):ButtonControl({ "BOTTOMRIGHT", self.slotAnchor, "TOPRIGHT" }, { -20, -2, 18, 18 }, "I", function()
-		if self.activeItemSet.useSecondWeaponSet then
-			self.activeItemSet.useSecondWeaponSet = false
-			self:AddUndoState()
-			self.build.buildFlag = true
-			local mainSocketGroup = self.build.skillsTab.socketGroupList[self.build.mainSocketGroup]
-			if mainSocketGroup and mainSocketGroup.slot and self.slots[mainSocketGroup.slot].weaponSet == 2 then
-				for index, socketGroup in ipairs(self.build.skillsTab.socketGroupList) do
-					if socketGroup.slot and self.slots[socketGroup.slot].weaponSet == 1 then
-						self.build.mainSocketGroup = index
-						break
-					end
-				end
+	-- Built right to left so that the other buttons collapse into set III's place while it is hidden
+	local weaponSwapAnchor, weaponSwapRect = { "BOTTOMRIGHT", self.slotAnchor, "TOPRIGHT" }, { 0, -2, 18, 18 }
+	for set = 3, 1, -1 do
+		local button = new("ButtonControl"):ButtonControl(weaponSwapAnchor, weaponSwapRect, string.rep("I", set), function()
+			if self.activeItemSet.weaponSet ~= set then
+				self.activeItemSet.weaponSet = set
+				self:AddUndoState()
+				self.build.buildFlag = true
 			end
+		end)
+		button.overSizeText = 3
+		button.locked = function()
+			return self.activeItemSet.weaponSet == set
 		end
-	end)
-	self.controls.weaponSwap1.overSizeText = 3
-	self.controls.weaponSwap1.locked = function()
-		return not self.activeItemSet.useSecondWeaponSet
+		self.controls["weaponSwap" .. set] = button
+		weaponSwapAnchor, weaponSwapRect = { "RIGHT", button, "LEFT", true }, { -2, 0, 18, 18 }
 	end
-	self.controls.weaponSwap2 = new("ButtonControl"):ButtonControl({ "BOTTOMRIGHT", self.slotAnchor, "TOPRIGHT" }, { 0, -2, 18, 18 }, "II", function()
-		if not self.activeItemSet.useSecondWeaponSet then
-			self.activeItemSet.useSecondWeaponSet = true
-			self:AddUndoState()
-			self.build.buildFlag = true
-			local mainSocketGroup = self.build.skillsTab.socketGroupList[self.build.mainSocketGroup]
-			if mainSocketGroup and mainSocketGroup.slot and self.slots[mainSocketGroup.slot].weaponSet == 1 then
-				for index, socketGroup in ipairs(self.build.skillsTab.socketGroupList) do
-					if socketGroup.slot and self.slots[socketGroup.slot].weaponSet == 2 then
-						self.build.mainSocketGroup = index
-						break
-					end
-				end
-			end
-		end
-	end)
-	self.controls.weaponSwap2.overSizeText = 3
-	self.controls.weaponSwap2.locked = function()
-		return self.activeItemSet.useSecondWeaponSet
+	self.controls.weaponSwap3.shown = function()
+		return self:GetWeaponSetCount() == 3
 	end
 	self.controls.weaponSwapLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.weaponSwap1, "LEFT" }, { -4, 0, 0, 14 }, "^7Weapon Set:")
 
@@ -498,6 +509,9 @@ holding Shift will put it in the second.]])
 		end
 		if self.displayItem:UsesVersionedOrGroupedVariants() then
 			local rows = self.displayItem.versionList and #self.displayItem.versionList > 1 and 1 or 0
+			if self.displayItem.baseList and #self.displayItem.baseList then
+				rows += 1
+			end
 			if self.displayItem:HasIndependentVariants() then
 				rows = rows + (#self.displayItem.variantList > 1 and 1 or 0)
 			else
@@ -511,15 +525,17 @@ holding Shift will put it in the second.]])
 			end
 			return rows > 0 and rows * 24 + 4 or 0
 		end
-		if not self.controls.displayItemVariant:IsShown() then
+		if not self.controls.displayItemVariant:IsShown() and not self.controls.displayItemBaseVariant:IsShown() then
 			return 0
 		end
-		return (28 +
-		(self.displayItem.hasAltVariant and 24 or 0) +
-		(self.displayItem.hasAltVariant2 and 24 or 0) +
-		(self.displayItem.hasAltVariant3 and 24 or 0) +
-		(self.displayItem.hasAltVariant4 and 24 or 0) +
-		(self.displayItem.hasAltVariant5 and 24 or 0))
+		return (4 +
+			(self.displayItem.variantList and 24 or 0) +
+			(self.displayItem.baseList and 24 or 0) +
+			(self.displayItem.hasAltVariant and 24 or 0) +
+			(self.displayItem.hasAltVariant2 and 24 or 0) +
+			(self.displayItem.hasAltVariant3 and 24 or 0) +
+			(self.displayItem.hasAltVariant4 and 24 or 0) +
+			(self.displayItem.hasAltVariant5 and 24 or 0))
 	end})
 	self.controls.displayItemVersion = new("DropDownControl"):DropDownControl({ "TOPLEFT", self.controls.displayItemSectionVariant, "TOPLEFT" }, { 0, 0, 300, 20 }, nil, function(index, value)
 		self.displayItem.selectedVersion = index
@@ -535,11 +551,30 @@ holding Shift will put it in the second.]])
 		return self.displayItem and self.displayItem:UsesVersionedOrGroupedVariants()
 			and self.displayItem.versionList and #self.displayItem.versionList > 1
 	end
+	self.controls.displayItemBaseVariant = new("DropDownControl"):DropDownControl({ "TOPLEFT", self.controls.displayItemSectionVariant, "TOPLEFT" }, { 0, 0, 300, 20 }, nil, function(index, value)
+		self.displayItem.selectedBase = index
+		self.displayItem:NormaliseVariantSelections()
+		self.displayItem:BuildAndParseRaw()
+		self:UpdateDisplayItemVariantControls()
+		self:UpdateRuneControls()
+		self:UpdateDisplayItemTooltip()
+		self:UpdateDisplayItemRangeLines()
+	end)
+	self.controls.displayItemBaseVariant.y = function()
+		return self.controls.displayItemVersion:IsShown() and 24 or 0
+	end
+	self.controls.displayItemBaseVariant.maxDroppedWidth = 1000
+	self.controls.displayItemBaseVariant.shown = function()
+		return self.displayItem.baseList and #self.displayItem.baseList > 1
+	end
 	self.controls.displayItemVariant = new("DropDownControl"):DropDownControl({ "TOPLEFT", self.controls.displayItemSectionVariant, "TOPLEFT" }, { 0, 0, 300, 20 }, nil, function(index, value)
 		self:SelectDisplayItemVariant(index, value, "variant", self.controls.displayItemVariant)
 	end)
 	self.controls.displayItemVariant.y = function()
-		return self.controls.displayItemVersion:IsShown() and 24 or 0
+		local y = 0
+		y += self.controls.displayItemBaseVariant:IsShown() and 24 or 0
+		y += self.controls.displayItemVersion:IsShown() and 24 or 0
+		return y
 	end
 	self.controls.displayItemVariant.maxDroppedWidth = 1000
 	self.controls.displayItemVariant.shown = function()
@@ -621,6 +656,9 @@ holding Shift will put it in the second.]])
 		self.displayItem:UpdateRunes()
 		self.displayItem:BuildAndParseRaw()
 		self:UpdateRuneControls()
+		if self.displayItem.crafted then
+			self:UpdateAffixControls()
+		end
 		self:UpdateDisplayItemTooltip()
 	end)
 	self.controls.displayItemSocketRuneEdit.shown = self.controls.displayItemSocketRune
@@ -735,7 +773,7 @@ holding Shift will put it in the second.]])
 			self:UpdateDisplayItemTooltip()
 		end)
 	self.controls.displayItemCatalyst.shown = function()
-		return self.displayItem and (self.displayItem.crafted or self.displayItem.hasModTags) and (self.displayItem.base.type == "Amulet" or self.displayItem.base.type == "Ring")
+		return self.displayItem and (self.displayItem.crafted or self.displayItem.hasModTags) and (self.displayItem.canHaveCatalyst or self.displayItem.base.type == "Amulet" or self.displayItem.base.type == "Ring" or self.displayItem.base.type == "Jewel")
 	end
 	self.controls.displayItemCatalystQualityEdit = new("EditControl"):EditControl({ "LEFT", self.controls.displayItemCatalyst, "RIGHT" }, { 2, 0, 60, 20 }, nil, nil, "%D", 2, function(buf)
 		self.displayItem.catalystQuality = tonumber(buf)
@@ -804,7 +842,7 @@ holding Shift will put it in the second.]])
 		end
 		drop.tooltipFunc = function(tooltip, mode, index, value)
 			tooltip:Clear()
-			if value.lines and value.lines[1] ~= "None" then
+			if value and value.lines and value.lines[1] ~= "None" then
 				tooltip:AddLine(16, "^7" .. value.name)
 
 				if value.limit then
@@ -814,8 +852,29 @@ holding Shift will put it in the second.]])
 				if value.req > 1 then
 					tooltip:AddLine(14, "^7" .. s_format("Requires: Level %d", value.req))
 				end
-				for _, line in ipairs(value.lines) do
-					tooltip:AddLine(14, colorCodes.MAGIC .. line)
+				local lineIndex = 1
+				while lineIndex <= #value.modLines do
+					-- Match item parsing: retry unsupported text with its continuation line.
+					local modLine = value.modLines[lineIndex]
+					local line = modLine.line:match("^%s*(.-)%s*$")
+					local modList, extra = modLib.parseMod(line)
+					local lineCount = 1
+					local nextModLine = value.modLines[lineIndex + 1]
+					if (not modList or extra) and nextModLine then
+						if modLine.bonded == nextModLine.bonded then
+							local nextLine = nextModLine.line:match("^%s*(.-)%s*$")
+							local combinedMods, combinedExtra = modLib.parseMod(line .. " " .. nextLine, true)
+							if combinedMods and not combinedExtra then
+								modList, extra = combinedMods, combinedExtra
+								lineCount = 2
+							end
+						end
+					end
+					local colour = (modList and not extra) and colorCodes.MAGIC or colorCodes.UNSUPPORTED
+					for index = lineIndex, lineIndex + lineCount - 1 do
+						tooltip:AddLine(14, colour .. value.lines[index])
+					end
+					lineIndex = lineIndex + lineCount
 				end
 				-- Adding Comparison
 				local compLines = { type = "Rune" }
@@ -859,7 +918,7 @@ holding Shift will put it in the second.]])
 	self.controls.craftingSorting.shown = craftingSortingShown
 
 	-- Section: Affix Selection
-	local maxModCount = 9
+	local maxModCount = 12
 	self.controls.displayItemSectionAffix = new("Control"):Control({ "TOPLEFT", self.controls.displayItemSectionCraftingSort, "BOTTOMLEFT" }, { 0, 0, 0, function()
 		if not self.displayItem or not self.displayItem.crafted then
 			return 0
@@ -1247,7 +1306,7 @@ function ItemsTabClass:Load(xml, dbFileName)
 					-- 'ModRange' elements are legacy though, so is this actually needed? :<
 					-- Maybe it is? Maybe it isn't? Maybe up is down? Maybe good is bad? AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 					-- Sorry, cluster jewels are making me crazy(-ier)
-					for _, list in ipairs{item.buffModLines, item.enchantModLines, item.implicitModLines, item.explicitModLines } do
+					for _, list in ipairs{ item.buffModLines, item.enchantModLines, item.runeModLines, item.implicitModLines, item.explicitModLines } do
 						if id <= #list then
 							list[id].range = range
 							break
@@ -1282,7 +1341,7 @@ function ItemsTabClass:Load(xml, dbFileName)
 			end
 		elseif node.elem == "ItemSet" then
 			local itemSet = self:CreateItemSet(tonumber(node.attrib.id), node.attrib.title or "Default")
-			itemSet.useSecondWeaponSet = node.attrib.useSecondWeaponSet == "true"
+			itemSet.weaponSet = loadWeaponSet(node.attrib)
 			for _, child in ipairs(node) do
 				if child.elem == "Slot" then
 					local slotName = child.attrib.name or ""
@@ -1326,7 +1385,7 @@ function ItemsTabClass:Load(xml, dbFileName)
 	end
 	if not self.itemSetOrderList[1] then
 		self.activeItemSet = self:CreateItemSet(1, "Default")
-		self.activeItemSet.useSecondWeaponSet = xml.attrib.useSecondWeaponSet == "true"
+		self.activeItemSet.weaponSet = loadWeaponSet(xml.attrib)
 		self.itemSetOrderList[1] = 1
 	end
 	self:SetActiveItemSet(tonumber(xml.attrib.activeItemSet) or 1)
@@ -1339,7 +1398,7 @@ end
 function ItemsTabClass:Save(xml)
 	xml.attrib = {
 		activeItemSet = tostring(self.activeItemSetId),
-		useSecondWeaponSet = tostring(self.activeItemSet.useSecondWeaponSet),
+		weaponSet = tostring(self.activeItemSet.weaponSet),
 		showStatDifferences = tostring(self.showStatDifferences),
 	}
 	for _, id in ipairs(self.itemOrderList) do
@@ -1387,8 +1446,9 @@ function ItemsTabClass:Save(xml)
 	end
 	for _, itemSetId in ipairs(self.itemSetOrderList) do
 		local itemSet = self.itemSets[itemSetId]
-		local child = { elem = "ItemSet", attrib = { id = tostring(itemSetId), title = itemSet.title, useSecondWeaponSet = tostring(itemSet.useSecondWeaponSet) } }
-		for slotName, slot in pairs(self.slots) do
+		local child = { elem = "ItemSet", attrib = { id = tostring(itemSetId), title = itemSet.title, weaponSet = tostring(itemSet.weaponSet) } }
+		for _, slot in ipairs(self.orderedSlots) do
+			local slotName = slot.slotName
 			if not slot.parentSlot or itemSet[slotName].selItemId ~= 0 then
 				if not slot.nodeId then
 					t_insert(child, { elem = "Slot", attrib = { name = slotName, itemId = tostring(itemSet[slotName].selItemId), itemPbURL = itemSet[slotName].pbURL or "", active = itemSet[slotName].active and "true", note = itemSet[slotName].note }})
@@ -1399,7 +1459,7 @@ function ItemsTabClass:Save(xml)
 				end
 			end
 		end
-		for slotName, _ in pairs(self.runeSlots) do
+		for _, slotName in ipairs(self.runeSlotOrder) do
 			local runeName = (itemSet[slotName] and itemSet[slotName].runeName) or "None"
 			local node = { elem = "RuneSlot", attrib = { slotName = slotName, runeName = runeName } }
 			t_insert(child, node)
@@ -1567,6 +1627,7 @@ function ItemsTabClass:Draw(viewPort, inputEvents)
 	-- Update weapon slots in case we got Giant's Blood from somewhere
 	self.slots["Weapon 2"]:Populate()
 	self.slots["Weapon 2 Swap"]:Populate()
+	self.slots["Weapon 2 Set 3"]:Populate()
 
 	if main.portraitMode then
 		self.controls.itemList:SetAnchor("TOPRIGHT", self.lastSlot, "BOTTOMRIGHT", 0, 40)
@@ -1587,9 +1648,15 @@ function ItemsTabClass:Draw(viewPort, inputEvents)
 	self.controls.specSelect:SetList(self.build.treeTab:GetSpecList())
 end
 
+-- The third weapon set is only available with "Gain an additional Weapon Set"
+function ItemsTabClass:GetWeaponSetCount(modDB)
+	local mainEnv = self.build.calcsTab and self.build.calcsTab.mainEnv
+	modDB = modDB or mainEnv and mainEnv.modDB
+	return (self.activeItemSet and self.activeItemSet.weaponSet == 3 or modDB and modDB:Flag(nil, "AdditionalWeaponSet")) and 3 or 2
+end
 -- Creates a new item set
 function ItemsTabClass:CreateItemSet(itemSetId, name)
-	local itemSet = { id = itemSetId, title = name }
+	local itemSet = { id = itemSetId, title = name, weaponSet = 1 }
 	if not itemSetId then
 		itemSet.id = 1
 		while self.itemSets[itemSet.id] do
@@ -1693,9 +1760,9 @@ end
 function ItemsTabClass:EquipItemInSet(item, itemSetId)
 	local itemSet = self.itemSets[itemSetId]
 	local slotName = item:GetPrimarySlot()
-	if self.slots[slotName].weaponSet == 1 and itemSet.useSecondWeaponSet then
-		-- Redirect to second weapon set
-		slotName = slotName .. " Swap"
+	if self.slots[slotName].weaponSet then
+		-- Redirect to weapon set
+		slotName = weaponSetSlotName(slotName, itemSet.weaponSet)
 	end
 	if not item.id or not self.items[item.id] then
 		item = new("Item"):Item(item.raw)
@@ -2084,6 +2151,7 @@ function ItemsTabClass:UpdateDisplayItemVariantControls()
 end
 
 -- Sets the display item to the given item
+---@param item Item
 function ItemsTabClass:SetDisplayItem(item)
 	self.displayItem = item
 	if item then
@@ -2099,6 +2167,9 @@ function ItemsTabClass:SetDisplayItem(item)
 			self.controls.displayItemVariant.selIndex = item.variant
 			self.controls.displayItemVariant:CheckDroppedWidth(true)
 		end
+		self.controls.displayItemBaseVariant.list = item.baseList or {}
+		self.controls.displayItemBaseVariant.selIndex = item.selectedBase or 1
+		self.controls.displayItemBaseVariant:CheckDroppedWidth(true)
 		if not usesVersionedOrGroupedVariants and item.hasAltVariant then
 			self.controls.displayItemAltVariant.list = item.variantList
 			self.controls.displayItemAltVariant.selIndex = item.variantAlt
@@ -2234,18 +2305,21 @@ function ItemsTabClass:UpdateAffixControls()
 	self:UpdateCustomControls()
 end
 
-runeModLines = { { name = "None", label = "None", lines = { "None" }, mods = { }, req = 1, order = -1, slot = "None", group = -1, isSocketBound = false } }
+runeModLines = { { name = "None", label = "None", lines = { "None" }, modLines = { }, mods = { }, req = 1, order = -1, slot = "None", group = -1, isSocketBound = false } }
 for name, runeMods in pairs(data.itemMods.Runes) do
 	-- Some runes have multiple mod lines; insert each as separate entry
 	for slotType, runeMod in pairs(runeMods) do
 		-- Bonded stats are stored separately for calculation, but remain part of the
 		-- visible rune description and are prefixed only at this presentation boundary.
 		local lines = { }
+		local modLines = { }
 		for _, line in ipairs(runeMod) do
 			t_insert(lines, line)
+			t_insert(modLines, { line = line, bonded = false })
 		end
 		for _, line in ipairs(runeMod.bonded or { }) do
 			t_insert(lines, "Bonded: " .. line)
+			t_insert(modLines, { line = line, bonded = true })
 		end
 		local mods = { }
 		for _, line in ipairs(runeMod) do
@@ -2255,7 +2329,7 @@ for name, runeMods in pairs(data.itemMods.Runes) do
 			end
 		end
 		local order = (runeMod.statOrder and runeMod.statOrder[1]) or (runeMod.bonded and runeMod.bonded.statOrder and runeMod.bonded.statOrder[1]) or 0
-		t_insert(runeModLines, { name = name, label = runeMod[1], lines = lines, mods = mods, req = runeMod.levelReq, order = order, slot = slotType, type = runeMod.type, group = #lines, isSocketBound = runeMod.isSocketBound, localMod = runeMod.localMod, limit = runeMod.limit, canSocketInChakraSlots = runeMod.canSocketInChakraSlots, canSocketInUniqueItems = runeMod.canSocketInUniqueItems, canSocketInJewellery = runeMod.canSocketInJewellery })
+		t_insert(runeModLines, { name = name, label = runeMod[1], lines = lines, modLines = modLines, mods = mods, req = runeMod.levelReq, order = order, slot = slotType, type = runeMod.type, group = #lines, isSocketBound = runeMod.isSocketBound, localMod = runeMod.localMod, limit = runeMod.limit, canSocketInChakraSlots = runeMod.canSocketInChakraSlots, canSocketInUniqueItems = runeMod.canSocketInUniqueItems, canSocketInJewellery = runeMod.canSocketInJewellery })
 	end
 end
 table.sort(runeModLines, function(a, b)
@@ -2291,12 +2365,14 @@ function ItemsTabClass:GetValidRunesForItem(item)
 			if not addedRune then
 				addedRune = copyTable(rune, true)
 				addedRune.lines = { }
+				addedRune.modLines = { }
 				t_insert(runes, addedRune)
 				addedRunes[rune.name] = addedRune
 			end
 			addedRune.label = addedRune.label or rune.label
-			for _, line in ipairs(rune.lines) do
+			for index, line in ipairs(rune.lines) do
 				t_insert(addedRune.lines, line)
+				t_insert(addedRune.modLines, rune.modLines[index])
 			end
 		end
 	end
@@ -2586,6 +2662,11 @@ function ItemsTabClass:AddModComparisonTooltip(tooltip, mod)
 	self.build:AddStatComparesToTooltip(tooltip, outputBase, outputNew, "\nAdding this mod will give: ")
 end
 
+-- Returns the slot icon matching the item's type, if there is one
+function ItemsTabClass:GetItemIcon(item)
+	return itemTypeIcons[item.type] or (item.base and item.base.weapon and itemTypeIcons["Weapon"])
+end
+
 -- Returns the first slot in which the given item is equipped
 function ItemsTabClass:GetEquippedSlotForItem(item)
 	for _, slot in ipairs(self.orderedSlots) do
@@ -2622,7 +2703,7 @@ end
 -- For example, a shield is not valid for Weapon 2 if Weapon 1 is a staff, and a wand is not valid for Weapon 2 if Weapon 1 is a dagger
 function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 	itemSet = itemSet or self.activeItemSet
-	local slotType, slotId = slotName:match("^([%a ]+) (%d+)$")
+	local slotType, slotId = slotName:match("^([%a' ]+) (%d+)$")
 	if not slotType then
 		slotType = slotName
 	end
@@ -2676,24 +2757,26 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 		if slotItem and (not slotItem.canSocketJewelBase or (slotItem.canSocketJewelBase and slotItem.canSocketJewelBase[item.baseName])) then
 			return true
 		end
-	elseif slotName == "Weapon 1" or slotName == "Weapon 1 Swap" or slotName == "Weapon" then
+	elseif slotName == "Weapon" or baseWeaponSlotName(slotName) == "Weapon 1" then
 		return item.base.tags.onehand or item.base.tags.twohand
-	elseif slotName == "Weapon 2" or slotName == "Weapon 2 Swap" then
-		local weapon1Sel = itemSet[slotName == "Weapon 2" and "Weapon 1" or "Weapon 1 Swap"].selItemId or 0
+	elseif baseWeaponSlotName(slotName) == "Weapon 2" then
+		local weapon1Sel = itemSet[weaponSetSlotName("Weapon 1", self.slots[slotName].weaponSet)].selItemId or 0
 		local weapon1Base = self.items[weapon1Sel] and self.items[weapon1Sel].base or "Unarmed"
 		-- Calcs tab isn't loaded yet when the items tab gets loaded, so assume we have Giant's Blood until proven wrong
-		local giantsBlood, instrumentsOfPower, lordOfTheWilds = true, true, true
+		local giantsBlood, instrumentsOfPower, lordOfTheWilds, arcaneArchery = true, true, true, true
 		if flagState then
 			giantsBlood = flagState.giantsBlood
 			instrumentsOfPower = flagState.instrumentsOfPower
 			lordOfTheWilds = flagState.lordOfTheWilds
+			arcaneArchery = flagState.arcaneArchery
 		elseif self.build.calcsTab and self.build.calcsTab.mainEnv then
 			giantsBlood = self.build.calcsTab.mainEnv.modDB:Flag(nil, "GiantsBlood")
 			instrumentsOfPower = self.build.calcsTab.mainEnv.modDB:Flag(nil, "InstrumentsOfPower")
 			lordOfTheWilds = self.build.calcsTab.mainEnv.modDB:Flag(nil, "LordOfTheWilds")
+			arcaneArchery = self.build.calcsTab.mainEnv.modDB:Flag(nil, "ArcaneArchery")
 		end
 		if weapon1Base.type == "Bow" then
-			return item.type == "Quiver"
+			return item.type == "Quiver" or (arcaneArchery and item.type == "Wand")
 		elseif weapon1Base.type == "Talisman" and lordOfTheWilds then
 			return item.type == "Sceptre" and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC"
 		elseif weapon1Base.type == "Staff" and instrumentsOfPower then
@@ -2711,7 +2794,7 @@ function ItemsTabClass:ValidateWeaponSlots(flagState)
 	local activeSetChanged = false
 	local itemSet = self.activeItemSet
 	if itemSet then
-		local slotName = itemSet.useSecondWeaponSet and "Weapon 2 Swap" or "Weapon 2"
+		local slotName = weaponSetSlotName("Weapon 2", itemSet.weaponSet)
 		local slotData = itemSet[slotName]
 		if slotData and slotData.selItemId and slotData.selItemId ~= 0 then
 			local item = self.items[slotData.selItemId]
@@ -2775,7 +2858,7 @@ function ItemsTabClass:CraftItem()
 		local raritySel = controls.rarity.selIndex
 		if base.base.flask
 				or (base.base.type == "Jewel" and base.base.subType == "Charm")
-		 		or base.base.type == "Charm"
+		 		or base.base.type == "Charm" or base.base.type == "Prospero's Coin"
 		then
 			if raritySel == 3 then
 				raritySel = 2
@@ -2812,21 +2895,24 @@ function ItemsTabClass:CraftItem()
 		return item
 	end
 	controls.rarityLabel = new("LabelControl"):LabelControl({ "TOPRIGHT", nil, "TOPLEFT" }, { 50, 20, 0, 16 }, "^7Rarity:")
-	controls.rarity = new("DropDownControl"):DropDownControl(nil, { -80, 20, 100, 18 }, rarityDropList)
+	controls.rarity = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 55, 20, 100, 18 }, rarityDropList)
 	controls.rarity.selIndex = self.lastCraftRaritySel or 3
-	controls.title = new("EditControl"):EditControl(nil, { 70, 20, 190, 18 }, "", "Name")
+	controls.title = new("EditControl"):EditControl({ "TOPLEFT", nil, "TOPLEFT" }, { 160, 20, 320, 18 }, "", "Name")
 	controls.title.shown = function()
 		return controls.rarity.selIndex >= 3
 	end
 	controls.typeLabel = new("LabelControl"):LabelControl({ "TOPRIGHT", nil, "TOPLEFT" }, { 50, 45, 0, 16 }, "^7Type:")
-	controls.type = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 55, 45, 295, 18 }, self.build.data.itemBaseTypeList, function(index, value)
+	controls.type = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 55, 45, 425, 18 }, self.build.data.itemBaseTypeList, function(index, value)
 		controls.base.list = self.build.data.itemBaseLists[self.build.data.itemBaseTypeList[index]]
 		controls.base.selIndex = 1
+		controls.base:CheckDroppedWidth(true)
 	end)
 	controls.type.selIndex = self.lastCraftTypeSel or 1
-	controls.baseLabel = new("LabelControl"):LabelControl({ "TOPRIGHT", nil, "TOPLEFT" }, { 50, 70, 0, 16 }, "Base:")
-	controls.base = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 55, 70, 200, 18 }, self.build.data.itemBaseLists[self.build.data.itemBaseTypeList[controls.type.selIndex]])
+	controls.baseLabel = new("LabelControl"):LabelControl({ "TOPRIGHT", nil, "TOPLEFT" }, { 50, 70, 0, 16 }, "^7Base:")
+	controls.base = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 55, 70, 425, 18 }, self.build.data.itemBaseLists[self.build.data.itemBaseTypeList[controls.type.selIndex]])
 	controls.base.selIndex = self.lastCraftBaseSel or 1
+	controls.base.maxDroppedWidth = 700
+	controls.base:CheckDroppedWidth(true)
 	controls.base.tooltipFunc = function(tooltip, mode, index, value)
 		tooltip:Clear()
 		if mode ~= "OUT" then
@@ -2847,7 +2933,7 @@ function ItemsTabClass:CraftItem()
 	controls.cancel = new("ButtonControl"):ButtonControl(nil, { 45, 100, 80, 20 }, "Cancel", function()
 		main:ClosePopup()
 	end)
-	main:OpenPopup(370, 130, "Craft Item", controls)
+	main:OpenPopup(500, 130, "Craft Item", controls)
 end
 
 -- Opens the item text editor popup
@@ -3379,6 +3465,39 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 			controls.modSelect:SetSel(1, true)
 		end
 	end
+	local function modHasSpawnTag(mod, tag)
+		local idx = 1
+		while mod.weightKey[idx] do
+			if (mod.weightKey[idx] == tag) and (mod.weightVal[idx] > 0) then
+				return true
+			end
+			idx = idx + 1
+		end
+		return false
+	end
+	local function desecratedSortFunc(a, b)
+		local modA = a.mod
+		local modB = b.mod
+
+		-- Desecrated specific mods always come first
+		if a.desecratedSpecific ~= b.desecratedSpecific then
+			return a.desecratedSpecific == true
+		end
+
+		for i = 1, m_max(#modA.statOrder or 0, #modB.statOrder or 0) do
+			local statA = modA.statOrder and modA.statOrder[i]
+			local statB = modB.statOrder and modB.statOrder[i]
+
+			if not statA then
+				return true
+			elseif not statB then
+				return false
+			elseif statA ~= statB then
+				return statA < statB
+			end
+		end
+		return (modA.level or 0) > (modB.level or 0)
+	end
 	---Mutates modList to contain mods from the specified source
 	---@param sourceId string @The crafting source id to build the list of mods for
 	local function buildMods(sourceId)
@@ -3464,6 +3583,21 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 					end
 				end)
 			end
+		elseif sourceId == "RUNEINFLUENCED" then
+			local baseType, specificType = self.displayItem:GetSocketedAugmentTypes()
+			local tags = data.runeInfluences[specificType] or data.runeInfluences[baseType] or {}
+			for _, tag in ipairs(tags) do
+				for _, mod in pairsSortByKey(self.displayItem.affixes) do
+					if modHasSpawnTag(mod, tag) and self.displayItem:GetModSpawnWeight(mod, { [tag] = true }) > 0 then
+						t_insert(modList, {
+							label = mod.affix .. "   ^8[" .. table.concat(mod, "/") .. "]",
+							mod = mod,
+							type = "custom",
+						})
+					end
+				end
+			end
+			table.sort(modList, desecratedSortFunc)
 		elseif sourceId == "DESECRATED" then
 			local function isDesecratedMod(mod)
 				for _, tag in ipairs(mod.modTags or { }) do
@@ -3491,29 +3625,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 					})
 				end
 			end
-			table.sort(modList, function(a, b)
-				local modA = a.mod
-				local modB = b.mod
-
-				-- Desecrated specific mods always come first
-				if a.desecratedSpecific ~= b.desecratedSpecific then
-					return a.desecratedSpecific == true
-				end
-
-				for i = 1, m_max(#modA.statOrder or 0, #modB.statOrder or 0) do
-					local statA = modA.statOrder and modA.statOrder[i]
-					local statB = modB.statOrder and modB.statOrder[i]
-
-					if not statA then
-						return true
-					elseif not statB then
-						return false
-					elseif statA ~= statB then
-						return statA < statB
-					end
-				end
-				return (modA.level or 0) > (modB.level or 0)
-			end)
+			table.sort(modList, desecratedSortFunc)
 		end
 		setDefaultSortOrder(modList)
 	end
@@ -3523,6 +3635,8 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 	end
 	buildMods("DESECRATED")
 	local hasDesecratedMods = #modList > 0
+	buildMods("RUNEINFLUENCED")
+	local hasRuneInfluencedMods = #modList > 0
 	buildMods("ESSENCE") 	-- This is technically a waste if there aren't any essence mods,
 									-- but it makes it so we don't have to maintain a list of applicable essence-able base types
 	if #modList > 0 then
@@ -3530,6 +3644,9 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 	end
 	if hasDesecratedMods then
 		t_insert(sourceList, { label = "Desecrated", sourceId = "DESECRATED" })
+	end
+	if hasRuneInfluencedMods then
+		t_insert(sourceList, { label = "Rune-Influenced", sourceId = "RUNEINFLUENCED" })
 	end
 	if self.displayItem.base.type == "Jewel" then
 		buildMods("EMOTION")
@@ -3921,7 +4038,16 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 			tooltip:AddLine(fontSizeBig, "^x7F7F7FRequires Class "..(self.build.spec.curClassName == item.classRestriction and colorCodes.POSITIVE or colorCodes.NEGATIVE)..item.classRestriction, "FONTIN SC")
 		end
 		if item.jewelRadiusLabel then
-			tooltip:AddLine(fontSizeBig, "^x7F7F7FRadius: ^7"..item.jewelRadiusLabel, "FONTIN SC")
+			local radiusLine = "^x7F7F7FRadius: ^7"..item.jewelRadiusLabel
+			if item.base and item.base.subType == "Radius"
+				and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC"
+				and self.build.calcsTab and self.build.calcsTab.mainEnv and self.build.calcsTab.mainEnv.modDB then
+				local upgradePct = self.build.calcsTab.mainEnv.modDB:Sum("INC", nil, "NonUniqueTimeLostJewelRadius")
+				if upgradePct > 0 then
+					radiusLine = radiusLine .. " ^x7F7F7F(+"..upgradePct.."% from tree)"
+				end
+			end
+			tooltip:AddLine(fontSizeBig, radiusLine, "FONTIN SC")
 		end
 		if item.jewelRadiusData and slot and item.jewelRadiusData[slot.nodeId] then
 			local radiusData = item.jewelRadiusData[slot.nodeId]
@@ -4027,6 +4153,24 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 						tooltip:AddLine(fontSizeBig, formattedModLine, "FONTIN SC", bg, modLine)
 					end
 
+					if modLine.modList[1] and modLine.modList[1].name == "WildwoodEmpowermentsFromCharms" then
+						local mainEnv = self.build.calcsTab and self.build.calcsTab.mainEnv
+						local charmNames = { }
+						for key, name in pairs(mainEnv and mainEnv.charmEmpowerments or { }) do
+							if data.charmEmpowerments[key] then
+								t_insert(charmNames, name)
+							end
+						end
+						table.sort(charmNames)
+						tooltip:AddLine(fontSizeSmall, "^x7F7F7F" .. (charmNames[1] and "From your Charms:" or "No equipped Charms grant Empowerment"), "FONTIN SC")
+						for _, name in ipairs(charmNames) do
+							for _, line in ipairs(data.charmEmpowerments[name:lower()]) do
+								local _, extra = modLib.parseMod(line)
+								tooltip:AddLine(fontSizeSmall, (extra and colorCodes.UNSUPPORTED or colorCodes.MAGIC) .. name .. ": " .. line, "FONTIN SC")
+							end
+						end
+					end
+
 					-- Show mods from granted passives
 					if modLine.modList[1] and modLine.modList[1].name == "GrantedPassive" then
 						for _, node in ipairs(self.build.spec:ResolveGrantedPassiveNodes(modLine.modList[1].value)) do
@@ -4083,7 +4227,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 			tooltip:AddSeparator(10)
 		end
 		if item.mirrored then
-			tooltip:AddLine(fontSizeBig, colorCodes.NEGATIVE.."Mirrored", "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.MAGIC.."Mirrored", "FONTIN SC")
 		end
 		if item.sanctified then
 			tooltip:AddLine(fontSizeBig, colorCodes.FRACTURED.."Sanctified", "FONTIN SC")
@@ -4396,8 +4540,9 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 		self:UpdateSockets()
 		-- Build sorted list of slots to compare with
 		local compareSlots = { }
+		local weaponSet = self.build.calcsTab.mainEnv and self.build.calcsTab.mainEnv.weaponSet or self.activeItemSet.weaponSet
 		for slotName, slot in pairs(self.slots) do
-			if self:IsItemValidForSlot(item, slotName) and not slot.inactive and (not slot.weaponSet or slot.weaponSet == (self.activeItemSet.useSecondWeaponSet and 2 or 1)) and slot.shown() then
+			if self:IsItemValidForSlot(item, slotName) and not slot.inactive and (not slot.weaponSet or slot.weaponSet == weaponSet) and (slot.weaponSet or slot.shown()) then
 				t_insert(compareSlots, slot)
 			end
 		end
@@ -4429,6 +4574,9 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 		-- one slot
 		if main.slotOnlyTooltips and slot then
 			slot = type(slot) ~= "string" and slot or self.slots[slot]
+			if slot and slot.weaponSet then
+				slot = self.slots[weaponSetSlotName(slot.slotName, weaponSet)]
+			end
 			if slot then addCompareForSlot(slot) end
 			return
 		end

@@ -445,4 +445,334 @@ describe("Versioned item variants", function()
 			assert.equals(10, restored.baseModList:Sum("BASE", nil, "Life"))
 		end)
 	end)
+
+	describe("Base Variant selection (separate from mod variants)", function()
+		it("requires both base and ordinary mod variant selections to match", function()
+			local item = new("Item"):Item([[
+				Rarity: Unique
+				Combined Tag Test
+				{base:1}Gold Ring
+				{base:2}Iron Ring
+				Base Variant: Gold
+				Base Variant: Iron
+				Selected Base Variant: 1
+				Variant: Life
+				Variant: Mana
+				Selected Variant: 2
+				Implicits: 0
+				{base:1}{variant:1}+10 to maximum Life
+				{base:1}{variant:2}+20 to maximum Mana
+			]])
+			assert.equals(0, item.baseModList:Sum("BASE", nil, "Life"))
+			assert.equals(20, item.baseModList:Sum("BASE", nil, "Mana"))
+
+			item.variant = 1
+			item:BuildAndParseRaw()
+			assert.equals(10, item.baseModList:Sum("BASE", nil, "Life"))
+			assert.equals(0, item.baseModList:Sum("BASE", nil, "Mana"))
+
+			item.selectedBase = 2
+			item:BuildAndParseRaw()
+			assert.equals(0, item.baseModList:Sum("BASE", nil, "Life"))
+			assert.equals(0, item.baseModList:Sum("BASE", nil, "Mana"))
+		end)
+
+		it("selects a base independently from an independent variant", function()
+			local item = new("Item"):Item([[
+				Rarity: Unique
+				Base Variant Independent Test
+				{base:1}Gold Ring
+				{base:2}Iron Ring
+				Base Variant: Gold
+				Base Variant: Iron
+				Selected Base Variant: 2
+				Variant: Life
+				Variant: Mana
+				Selected Variant: 2
+				Implicits: 0
+				{variant:1}+10 to maximum Life
+				{variant:2}+20 to maximum Mana
+			]])
+			assert.equals("Iron Ring", item.baseName)
+			assert.equals(0, item.baseModList:Sum("BASE", nil, "Life"))
+			assert.equals(20, item.baseModList:Sum("BASE", nil, "Mana"))
+
+			-- Changing the mod variant does not affect the selected base
+			item.variant = 1
+			item:BuildAndParseRaw()
+			assert.equals("Iron Ring", item.baseName)
+			assert.equals(10, item.baseModList:Sum("BASE", nil, "Life"))
+
+			-- Changing the base variant does not affect the selected mod variant
+			item.selectedBase = 1
+			item:BuildAndParseRaw()
+			assert.equals("Gold Ring", item.baseName)
+			assert.equals(10, item.baseModList:Sum("BASE", nil, "Life"))
+
+			assert.matches("Base Variant: Gold", item.raw, 1, true)
+			assert.matches("Base Variant: Iron", item.raw, 1, true)
+			assert.matches("Selected Base Variant: 1", item.raw, 1, true)
+			assert.matches("{base:1}Gold Ring", item.raw, 1, true)
+			assert.matches("{base:2}Iron Ring", item.raw, 1, true)
+
+			local restored = new("Item"):Item(item.raw)
+			assert.equals("Gold Ring", restored.baseName)
+			assert.equals(1, restored.variant)
+		end)
+
+		it("selects a base independently from the selected version", function()
+			local item = new("Item"):Item([[
+				Rarity: Unique
+				Versioned Base Variant Test
+				{version:1}{base:1}Gold Ring
+				{version:1}{base:2}Iron Ring
+				{version:2}Ruby Ring
+				Version: Legacy
+				Version: Current
+				Selected Version: 1
+				Base Variant: Gold
+				Base Variant: Iron
+				Selected Base Variant: 2
+				Implicits: 0
+				{version:1}+10 to maximum Life
+				{version:2}+20 to maximum Life
+			]])
+			assert.equals("Iron Ring", item.baseName)
+			assert.equals(10, item.baseModList:Sum("BASE", nil, "Life"))
+
+			-- Changing the base variant does not affect the selected version's mods
+			item.selectedBase = 1
+			item:BuildAndParseRaw()
+			assert.equals("Gold Ring", item.baseName)
+			assert.equals(10, item.baseModList:Sum("BASE", nil, "Life"))
+
+			-- A version without per-base lines falls back to its one base regardless of the base variant selection
+			item.selectedVersion = 2
+			item:BuildAndParseRaw()
+			assert.equals("Ruby Ring", item.baseName)
+			assert.equals(20, item.baseModList:Sum("BASE", nil, "Life"))
+
+			item.selectedVersion = 1
+			item:BuildAndParseRaw()
+			assert.matches("{base:1}{version:1}Gold Ring", item.raw, 1, true)
+			assert.matches("Selected Base Variant: 1", item.raw, 1, true)
+
+			local restored = new("Item"):Item(item.raw)
+			assert.equals("Gold Ring", restored.baseName)
+			assert.equals(1, restored.selectedVersion)
+		end)
+
+		it("selects a base independently from grouped variants", function()
+			local item = new("Item"):Item([[
+				Rarity: Unique
+				Grouped Base Variant Test
+				{base:1}Gold Ring
+				{base:2}Iron Ring
+				Base Variant: Gold
+				Base Variant: Iron
+				Selected Base Variant: 2
+				Variant: Life
+				Variant: Mana
+				Implicits: 0
+				{variant:1}{group:1}+10 to maximum Life
+				{variant:2}{group:1}+20 to maximum Mana
+			]])
+			assert.equals("Iron Ring", item.baseName)
+			assert.same({ 1 }, item.variantGroupSelections)
+			assert.equals(10, item.baseModList:Sum("BASE", nil, "Life"))
+
+			-- Changing the variant group selection does not affect the selected base
+			item.variantGroupSelections[1] = 2
+			item:BuildAndParseRaw()
+			assert.equals("Iron Ring", item.baseName)
+			assert.equals(20, item.baseModList:Sum("BASE", nil, "Mana"))
+
+			-- Changing the base variant does not affect the variant group selection
+			item.selectedBase = 1
+			item:BuildAndParseRaw()
+			assert.equals("Gold Ring", item.baseName)
+			assert.equals(20, item.baseModList:Sum("BASE", nil, "Mana"))
+
+			assert.matches("{base:1}Gold Ring", item.raw, 1, true)
+			assert.matches("Selected Base Variant: 1", item.raw, 1, true)
+
+			local restored = new("Item"):Item(item.raw)
+			assert.equals("Gold Ring", restored.baseName)
+			assert.same({ 2 }, restored.variantGroupSelections)
+		end)
+	end)
+	describe("unique database runeforging bases", function()
+		local function dbItem(key)
+			while main.uniqueDB.loading do
+				runCallback("OnFrame")
+			end
+			local entry = main.uniqueDB.list[key]
+			assert.is_not_nil(entry)
+			return new("Item"):Item(entry.raw)
+		end
+
+		it("adds a base variant for each runeforging craft of the item's base", function()
+			local item = dbItem("Apron of Emiran, Hermit Garb")
+			assert.same({ "Regular Base", "Runeforged", "Runemastered" }, item.baseList)
+			assert.equals(1, item.selectedBase)
+			assert.equals("Hermit Garb", item.baseName)
+
+			item.selectedBase = 2
+			item:BuildAndParseRaw()
+			assert.equals("Runeforged Hermit Garb", item.baseName)
+
+			item.selectedBase = 3
+			item:BuildAndParseRaw()
+			assert.equals("Runemastered Hermit Garb", item.baseName)
+		end)
+
+		it("takes the craft base names from the craft data instead of prefixing the original base", function()
+			local item = dbItem("Voll's Protector, Plated Vestments")
+			assert.same({ "Regular Base", "Runeforged", "Runemastered" }, item.baseList)
+
+			item.selectedBase = 3
+			item:BuildAndParseRaw()
+			assert.equals("Runemastered Ironclad Vestments", item.baseName)
+		end)
+
+		it("offers each same-named craft base and resolves the selected one", function()
+			-- Serle's Grit, Duality and Twisted Empyrean have crafts that share implicits and only differ in weapon stats
+			for _, key in ipairs({ "Headhunter, Heavy Belt", "Serle's Grit, Kalguuran Forgehammer", "Duality, Warding Quarterstaff", "Twisted Empyrean, Aberrant Sledge" }) do
+				local item = dbItem(key)
+				local expectedIds = { }
+				local seen = { [item.base.id] = true }
+				for _, craft in ipairs(data.runeforgingCrafts[item.baseName]) do
+					if data.itemBases[craft.baseTypeId] and not seen[craft.baseTypeId] then
+						seen[craft.baseTypeId] = true
+						table.insert(expectedIds, craft.baseTypeId)
+					end
+				end
+				assert.equals(#expectedIds + 1, #item.baseList)
+				for index, expectedId in ipairs(expectedIds) do
+					item.selectedBase = index + 1
+					item:BuildAndParseRaw()
+					assert.equals(expectedId, item.base.id)
+					assert.equals(expectedId, new("Item"):Item(item.raw).base.id)
+				end
+			end
+		end)
+
+		it("leaves bases without runeforging crafts alone", function()
+			assert.is_nil(data.runeforgingCrafts["Gold Ring"])
+			local item = dbItem("Andvarius, Gold Ring")
+			assert.is_nil(item.baseList)
+			assert.is_nil(item.selectedBase)
+			assert.equals("Gold Ring", item.baseName)
+		end)
+
+		it("preserves legacy bases when switching versions and crafting choices", function()
+			for _, case in ipairs({
+				{ "The Surrender, Vaal Tower Shield", "Stone Tower Shield", "Vaal Tower Shield" },
+				{ "Voll's Protector, Plated Vestments", "Ironclad Vestments", "Plated Vestments" },
+			}) do
+				local item = dbItem(case[1])
+				item.variant = 1
+				item:BuildAndParseRaw()
+				assert.equals(case[2], item.baseName)
+				item.selectedBase = 3
+				item:BuildAndParseRaw()
+				assert.matches("Runemastered", item.baseName, 1, true)
+				item.selectedBase = 1
+				item:BuildAndParseRaw()
+				assert.equals(case[2], item.baseName)
+				item.variant = #item.variantList
+				item:BuildAndParseRaw()
+				assert.equals(case[3], item.baseName)
+				item.selectedBase = 3
+				item:BuildAndParseRaw()
+				item.selectedBase = 1
+				item:BuildAndParseRaw()
+				assert.equals(case[3], item.baseName)
+				assert.equals(case[3], new("Item"):Item(item.raw).baseName)
+			end
+		end)
+
+		it("adds and removes crafted implicits when changing base choices", function()
+			local item = dbItem("Wanderlust, Wrapped Sandals")
+			for _, baseId in ipairs({ 1, 3, 2, 3, 1 }) do
+				item.selectedBase = baseId
+				item:BuildAndParseRaw()
+				local expectedSpeed = baseId == 3 and 25 or 20
+				assert.equals(expectedSpeed, item.baseModList:Sum("INC", nil, "MovementSpeed"))
+				assert.equals(expectedSpeed, new("Item"):Item(item.raw).baseModList:Sum("INC", nil, "MovementSpeed"))
+			end
+		end)
+
+		it("preserves shared base implicits and unique implicits across crafting choices", function()
+			local item = new("Item"):Item([[
+				Rarity: Unique
+				Craft Implicit Test
+				Warpick
+				Implicits: 2
+				+(5-10)% to Critical Damage Bonus
+				+17 to maximum Life
+			]])
+			item.implicitModLines[1].range = 0.2
+			itemLib.addRuneforgingBaseVariants(item)
+			for _, baseId in ipairs({ 1, 2, 1 }) do
+				item.selectedBase = baseId
+				item:BuildAndParseRaw()
+				assert.equals(17, item.baseModList:Sum("BASE", nil, "Life"))
+				local active = { }
+				for _, modLine in ipairs(item.implicitModLines) do
+					if item:CheckModLineVariant(modLine) then
+						active[modLine.line] = true
+					end
+					if modLine.line == "+(5-10)% to Critical Damage Bonus" then
+						assert.equals(0.2, modLine.range)
+					end
+				end
+				assert.is_true(active["+(5-10)% to Critical Damage Bonus"])
+				assert.equals(baseId == 2 or nil, active["(30-40)% increased effect of Fully Broken Armour"])
+			end
+		end)
+
+		it("replaces changed base implicits while preserving unique implicits", function()
+			local item = new("Item"):Item([[
+				Rarity: Unique
+				Craft Implicit Test
+				Adorned Coat
+				Implicits: 2
+				You are Immune to Bleeding
+				+17 to maximum Life
+			]])
+			itemLib.addRuneforgingBaseVariants(item)
+			for _, baseId in ipairs({ 1, 3, 1 }) do
+				item.selectedBase = baseId
+				item:BuildAndParseRaw()
+				assert.equals(17, item.baseModList:Sum("BASE", nil, "Life"))
+				local active = { }
+				for _, modLine in ipairs(item.implicitModLines) do
+					if item:CheckModLineVariant(modLine) then
+						active[modLine.line] = true
+					end
+				end
+				assert.equals(baseId == 1 or nil, active["You are Immune to Bleeding"])
+				assert.equals(baseId == 3 or nil, active["(30-40)% increased Elemental Ailment Threshold"])
+			end
+		end)
+
+		it("does not duplicate shared implicits or augment an item twice", function()
+			local item = dbItem("The Surrender, Vaal Tower Shield")
+			for _, baseId in ipairs({ 1, 2, 3 }) do
+				item.selectedBase = baseId
+				item:BuildAndParseRaw()
+				local count = 0
+				for _, modLine in ipairs(item.implicitModLines) do
+					if modLine.line == "Grants Skill: Raise Shield" and item:CheckModLineVariant(modLine) then
+						count += 1
+					end
+				end
+				assert.equals(1, count)
+			end
+			local raw = item.raw
+			itemLib.addRuneforgingBaseVariants(item)
+			assert.equals(raw, item.raw)
+		end)
+	end)
 end)

@@ -10,23 +10,6 @@ local t_remove = table.remove
 local m_min = math.min
 local m_max = math.max
 
-local groupSlotDropList = {
-	{ label = "None" },
-	{ label = "Weapon 1", slotName = "Weapon 1" },
-	{ label = "Weapon 2", slotName = "Weapon 2" },
-	{ label = "Weapon 1 (Swap)", slotName = "Weapon 1 Swap" },
-	{ label = "Weapon 2 (Swap)", slotName = "Weapon 2 Swap" },
-	{ label = "Helmet", slotName = "Helmet" },
-	{ label = "Body Armour", slotName = "Body Armour" },
-	{ label = "Gloves", slotName = "Gloves" },
-	{ label = "Boots", slotName = "Boots" },
-	{ label = "Amulet", slotName = "Amulet" },
-	{ label = "Ring 1", slotName = "Ring 1" },
-	{ label = "Ring 2", slotName = "Ring 2" },
-	{ label = "Ring 3", slotName = "Ring 3" },
-	{ label = "Belt", slotName = "Belt" },
-}
-
 local defaultGemLevelList = {
 	{
 		label = "Normal Maximum",
@@ -171,31 +154,65 @@ function SkillsTabClass:SkillsTab(build)
 		self:AddUndoState()
 		self.build.buildFlag = true
 	end)
-	self.controls.groupSlotLabel = new("LabelControl"):LabelControl({ "TOPLEFT", self.anchorGroupDetail, "TOPLEFT" }, { 0, 30, 0, 16 }, "^7Socketed in:")
-	self.controls.groupSlot = new("DropDownControl"):DropDownControl({ "TOPLEFT", self.anchorGroupDetail, "TOPLEFT" }, { 85, 28, 130, 20 }, groupSlotDropList, function(index, value)
-		self.displayGroup.slot = value.slotName
+	local function updateWeaponSet(set, state)
+		if not state then
+			local otherSetEnabled = false
+			for otherSet = 1, self.build.itemsTab:GetWeaponSetCount() do
+				otherSetEnabled = otherSetEnabled or otherSet ~= set and self.displayGroup["set" .. otherSet] ~= false
+			end
+			if not otherSetEnabled then
+				self.controls["set" .. set .. "Enabled"].state = true
+				return
+			end
+		end
+		self.displayGroup["set" .. set] = state
 		self:AddUndoState()
 		self.build.buildFlag = true
-	end)
-	self.controls.groupSlot.tooltipFunc = function(tooltip, mode, index, value)
-		tooltip:Clear()
-		if mode == "OUT" or index == 1 then
-			tooltip:AddLine(16, "Select the item in which this skill is socketed.")
-			tooltip:AddLine(16, "This will allow the skill to benefit from modifiers on the item that affect socketed gems.")
-		else
-			local slot = self.build.itemsTab.slots[value.slotName]
-			local ttItem = self.build.itemsTab.items[slot.selItemId]
-			if ttItem then
-				self.build.itemsTab:AddItemTooltip(tooltip, ttItem, slot)
-			else
-				tooltip:AddLine(16, "No item is equipped in this slot.")
+	end
+	local prevSetControl = self.anchorGroupDetail
+	for set = 1, 3 do
+		local anchor = set == 1 and { "TOPLEFT", prevSetControl, "TOPLEFT" } or { "LEFT", prevSetControl, "RIGHT" }
+		local control = new("CheckBoxControl"):CheckBoxControl(anchor, set == 1 and { 42, 30, 20 } or { 50, 0, 20 }, "Set " .. set .. ":", function(state)
+			updateWeaponSet(set, state)
+		end)
+		self.controls["set" .. set .. "Enabled"] = control
+		prevSetControl = control
+		control.label = function()
+			local valid = true
+			if self.displayGroup then
+				if self:IsSocketGroupWeaponSetLocked(self.displayGroup) then
+					valid = self.displayGroup["set" .. set]
+				elseif not self.displayGroup.forcedBoth then
+					valid = self:IsSocketGroupWeaponSetValid(self.displayGroup, set)
+				end
+			end
+			return (valid and "" or colorCodes.NEGATIVE) .. "Set " .. set .. ":"
+		end
+		control.enabled = function()
+			return self.displayGroup and not self:IsSocketGroupWeaponSetLocked(self.displayGroup) and not self.displayGroup.forcedBoth and self:IsSocketGroupWeaponSetValid(self.displayGroup, set)
+		end
+		control.tooltipFunc = function(tooltip)
+			if self.displayGroup and self.displayGroup.forcedBoth then
+				tooltip:Clear()
+				tooltip:AddLine(16, "This skill reserves Spirit in all weapon sets and must be enabled in all sets.")
+			elseif self.displayGroup and self:IsSocketGroupWeaponSetLocked(self.displayGroup) then
+				tooltip:Clear()
+				tooltip:AddLine(16, self.displayGroup.source == "Default Attack"
+					and "Default attack skills can only be used in the weapon set that grants them."
+					or "Skills granted by items in weapon slots can only be used in that item's weapon set.")
+			elseif self.displayGroup and not self:IsSocketGroupWeaponSetValid(self.displayGroup, set) then
+				tooltip:Clear()
+				tooltip:AddLine(16, colorCodes.NEGATIVE .. "This skill cannot be used with the weapons equipped in Set " .. set .. ".")
 			end
 		end
 	end
-	self.controls.groupSlot.enabled = function()
-		return self.displayGroup.source == nil
+	self.controls.set3Enabled.shown = function()
+		return self.build.itemsTab:GetWeaponSetCount() == 3
 	end
-	self.controls.groupEnabled = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.groupSlot, "RIGHT" }, { 70, 0, 20 }, "Enabled:", function(state)
+	local function groupEnabledX()
+		return self.controls.set3Enabled:IsShown() and 140 or 70
+	end
+	self.controls.groupEnabled = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.set2Enabled, "RIGHT" }, { groupEnabledX, 0, 20 }, "Enabled:", function(state)
 		self.displayGroup.enabled = state
 		self:AddUndoState()
 		self.build.buildFlag = true
@@ -230,9 +247,9 @@ function SkillsTabClass:SkillsTab(build)
 	self.controls.groupCount.shown = function()
 		return self.displayGroup.source ~= nil
 	end
-	self.controls.sourceNote = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.groupSlotLabel, "TOPLEFT" }, { 0, 30, 0, 16 })
+	self.controls.sourceNote = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.groupLabel, "TOPLEFT" }, { 0, 58, 0, 16 })
 	self.controls.sourceNote.shown = function()
-		return self.displayGroup.source ~= nil
+		return self.displayGroup.explodeSources ~= nil
 	end
 	self.controls.sourceNote.label = function()
 		local label
@@ -243,25 +260,6 @@ which comes from the following sources:]]
 				label = label .. "\n\t" .. colorCodes[source.rarity or "NORMAL"] .. (source.name or source.dn or "???")
 			end
 			label = label .. "^7\nYou cannot delete this group, but it will disappear if you lose the above sources."
-		else
-			local activeGem = self.displayGroup.gemList[1]
-			local sourceName
-			if self.displayGroup.sourceItem then
-				sourceName = "'" .. colorCodes[self.displayGroup.sourceItem.rarity] .. self.displayGroup.sourceItem.name
-			elseif self.displayGroup.sourceNode then
-				sourceName = "'" .. colorCodes["NORMAL"] .. self.displayGroup.sourceNode.name
-			else
-				sourceName = "'" .. colorCodes["NORMAL"] .. "?"
-			end
-			sourceName = sourceName .. "^7'"
-			label = [[^7This is a special group created for the ']] .. activeGem.color .. (activeGem.grantedEffect and activeGem.grantedEffect.name or activeGem.nameSpec) .. [[^7' skill,
-which is being provided by ]] .. sourceName .. [[.
-You cannot delete this group, but it will disappear if you ]] .. (self.displayGroup.sourceNode and [[un-allocate the node.]] or [[un-equip the item.]])
-			if not self.displayGroup.noSupports then
-				label = label .. "\n\n" .. [[You cannot add support gems to this group, but support gems in
-any other group socketed into ]] .. sourceName .. [[
-will automatically apply to the skill.]]
-			end
 		end
 		return label
 	end
@@ -310,8 +308,18 @@ function SkillsTabClass:LoadSkill(node, skillSetId)
 	socketGroup.includeInFullDPS = node.attrib.includeInFullDPS and node.attrib.includeInFullDPS == "true"
 	socketGroup.groupCount = tonumber(node.attrib.groupCount)
 	socketGroup.label = node.attrib.label
-	socketGroup.slot = node.attrib.slot
 	socketGroup.source = node.attrib.source
+	-- Ordinary groups no longer expose a slot selector, but retain legacy slot data
+	-- until CalcSetup migrates old same-slot supports into generated source groups.
+	socketGroup.slot = node.attrib.slot
+	socketGroup.set1 = node.attrib.set1 and node.attrib.set1 == "true"
+	socketGroup.set2 = node.attrib.set2 and node.attrib.set2 == "true"
+	if node.attrib.set3 then
+		socketGroup.set3 = node.attrib.set3 == "true"
+	elseif socketGroup.set1 == false or socketGroup.set2 == false then
+		-- Saved before set 3 existed: enable set 3 if both previous sets were enabled
+		socketGroup.set3 = false
+	end
 	socketGroup.mainActiveSkill = tonumber(node.attrib.mainActiveSkill) or 1
 	socketGroup.mainActiveSkillCalcs = tonumber(node.attrib.mainActiveSkillCalcs) or 1
 	socketGroup.gemList = { }
@@ -401,7 +409,12 @@ function SkillsTabClass:LoadSkill(node, skillSetId)
 		socketGroup.gemList[1].skillPart = tonumber(node.attrib.skillPart)
 	end
 	self:ProcessSocketGroup(socketGroup)
-	t_insert(self.skillSets[skillSetId].socketGroupList, socketGroup)
+	if node.attrib.removed == "true" then
+		local key = (node.attrib.removedSource or "") .. "\0" .. (node.attrib.removedSlot or "") .. "\0" .. (node.attrib.removedSkillId or "")
+		self.skillSets[skillSetId].removedSocketGroupList[key] = socketGroup
+	else
+		t_insert(self.skillSets[skillSetId].socketGroupList, socketGroup)
+	end
 end
 
 function SkillsTabClass:Load(xml, fileName)
@@ -469,7 +482,21 @@ function SkillsTabClass:Save(xml)
 		local child = { elem = "SkillSet", attrib = { id = tostring(skillSetId), title = skillSet.title } }
 		t_insert(xml, child)
 
+		local socketGroups = { }
 		for _, socketGroup in ipairs(skillSet.socketGroupList) do
+			t_insert(socketGroups, { group = socketGroup })
+		end
+		local removedKeys = { }
+		for key in pairs(skillSet.removedSocketGroupList or { }) do
+			t_insert(removedKeys, key)
+		end
+		table.sort(removedKeys)
+		for _, key in ipairs(removedKeys) do
+			local source, slot, skillId = key:match("^(.-)%z(.-)%z(.*)$")
+			t_insert(socketGroups, { group = skillSet.removedSocketGroupList[key], removed = true, source = source, slot = slot, skillId = skillId })
+		end
+		for _, entry in ipairs(socketGroups) do
+			local socketGroup = entry.group
 			local node = { elem = "Skill", attrib = {
 				enabled = tostring(socketGroup.enabled),
 				includeInFullDPS = tostring(socketGroup.includeInFullDPS),
@@ -477,8 +504,15 @@ function SkillsTabClass:Save(xml)
 				label = socketGroup.label,
 				slot = socketGroup.slot,
 				source = socketGroup.source,
+				set1 = tostring(socketGroup.set1 ~= false),
+				set2 = tostring(socketGroup.set2 ~= false),
+				set3 = tostring(socketGroup.set3 ~= false),
 				mainActiveSkill = tostring(socketGroup.mainActiveSkill),
 				mainActiveSkillCalcs = tostring(socketGroup.mainActiveSkillCalcs),
+				removed = entry.removed and "true" or nil,
+				removedSource = entry.source,
+				removedSlot = entry.slot,
+				removedSkillId = entry.skillId,
 			} }
 			for _, gemInstance in ipairs(socketGroup.gemList) do
 				local gemInfo =  { elem = "Gem", attrib = {
@@ -552,6 +586,14 @@ function SkillsTabClass:Save(xml)
 end
 
 function SkillsTabClass:Draw(viewPort, inputEvents)
+	local validity = self.weaponSetValidityCache and self.weaponSetValidityCache[self.displayGroup]
+	local needsReconcile = self.weaponSetValidityRevision ~= self.build.outputRevision
+		or self.displayGroup and not self:IsSocketGroupWeaponSetLocked(self.displayGroup) and not self.displayGroup.forcedBoth
+		and not self:HasWeaponSetValidity(validity)
+	if needsReconcile and self.displayGroup and self.build.calcsTab and self.build.calcsTab.mainEnv
+		and self:ReconcileSocketGroupWeaponSets(self.build.calcsTab.mainEnv, self.displayGroup) then
+		self.build.buildFlag = true
+	end
 	self.x = viewPort.x
 	self.y = viewPort.y
 	self.width = viewPort.width
@@ -619,9 +661,7 @@ function SkillsTabClass:CopySocketGroup(socketGroup)
 	if socketGroup.label and socketGroup.label:match("%S") then
 		skillText = skillText .. "Label: " .. socketGroup.label .. "\r\n"
 	end
-	if socketGroup.slot then
-		skillText = skillText .. "Slot: " .. socketGroup.slot .. "\r\n"
-	end
+	skillText = skillText .. "Weapon Set: " .. self:GetSocketGroupWeaponSetLabel(socketGroup) .. "\r\n"
 	for _, gemInstance in ipairs(socketGroup.gemList) do
 		skillText = skillText .. string.format(
 			"%s %d/%d %s %s%s\r\n",
@@ -663,6 +703,12 @@ function SkillsTabClass:PasteSocketGroup(testInput)
 		if slot then
 			newGroup.slot = slot
 		end
+		local weaponSets = skillText:match("Weapon Set: Sets? ([%d, ]+)")
+		if weaponSets then
+			for set = 1, 3 do
+				newGroup["set" .. set] = weaponSets:match(tostring(set)) ~= nil
+			end
+		end
 		for line in skillText:gmatch("([^\r\n]+)") do
 			local currentLine = line -- reassignment to local var to avoid modifying iter var
 			
@@ -673,7 +719,7 @@ function SkillsTabClass:PasteSocketGroup(testInput)
 			end
 
 			local nameSpec, level, quality, state, count, cFlag, cLevel =
-				currentLine:match("^([ %a':]+) (%d+)/(%d+)%s*(%u*)%s+([%d%.]+)%s*(C?)([+%-]?%d*)%s*$")
+				currentLine:match("^([ %a':%-]+) (%d+)/(%d+)%s*(%u*)%s+([%d%.]+)%s*(C?)([+%-]?%d*)%s*$")
 
 			-- Ignore invalid or mismatched skillId
 			if skillId and not (self.build.data.skills[skillId] and self.build.data.skills[skillId].baseTypeName == nameSpec) then
@@ -726,6 +772,21 @@ function SkillsTabClass:PasteSocketGroup(testInput)
 			end
 		end
 		if #newGroup.gemList > 0 then
+			-- Copied groups only store names. Item skills are excluded from normal gem search.
+			local first = newGroup.gemList[1]
+			if not first.skillId then
+				local set = self:GetSocketGroupWeaponSet(newGroup)
+				for _, group in ipairs(self.socketGroupList) do
+					local gem = group.gemList[1]
+					if group.source == "Default Attack" and group["set" .. set] and gem and gem.nameSpec == first.nameSpec then
+						if first.skillId then
+							first.skillId = nil -- Ambiguous within this set.
+							break
+						end
+						first.skillId = gem.skillId
+					end
+				end
+			end
 			t_insert(self.socketGroupList, newGroup)
 			self.controls.groupList.selIndex = #self.socketGroupList
 			self.controls.groupList.selValue = newGroup
@@ -734,6 +795,10 @@ function SkillsTabClass:PasteSocketGroup(testInput)
 			self.build.buildFlag = true
 		end
 	end
+end
+
+local function isGeneratedSourceGem(socketGroup, index)
+	return index == 1 and socketGroup and (socketGroup.source or socketGroup.sourceItem or socketGroup.sourceNode)
 end
 
 -- Create the controls for editing the gem at a given index
@@ -771,9 +836,12 @@ function SkillsTabClass:CreateGemSlot(index)
 		end)
 	end
 	slot.delete.shown = function()
-		return index <= #self.displayGroup.gemList + 1 and self.displayGroup.source == nil
+		return index <= #self.displayGroup.gemList + 1 and self.displayGroup.explodeSources == nil
 	end
 	slot.delete.enabled = function()
+		if isGeneratedSourceGem(self.displayGroup, index) then
+			return false
+		end
 		return index <= #self.displayGroup.gemList
 	end
 	slot.delete.tooltipText = "Remove this gem."
@@ -841,6 +909,9 @@ function SkillsTabClass:CreateGemSlot(index)
 			self.build.buildFlag = true
 		end
 	end, true)
+	slot.nameSpec.enabled = function()
+		return not isGeneratedSourceGem(self.displayGroup, index)
+	end
 	slot.nameSpec:AddToTabGroup(self.controls.groupLabel)
 	self.controls["gemSlot"..index.."Name"] = slot.nameSpec
 
@@ -863,6 +934,9 @@ function SkillsTabClass:CreateGemSlot(index)
 	end)
 	slot.level:AddToTabGroup(self.controls.groupLabel)
 	slot.level.enabled = function()
+		if isGeneratedSourceGem(self.displayGroup, index) then
+			return false
+		end
 		return index <= #self.displayGroup.gemList
 	end
 	self.controls["gemSlot"..index.."Level"] = slot.level
@@ -978,6 +1052,9 @@ function SkillsTabClass:CreateGemSlot(index)
 	end
 	slot.quality:AddToTabGroup(self.controls.groupLabel)
 	slot.quality.enabled = function()
+		if isGeneratedSourceGem(self.displayGroup, index) then
+			return false
+		end
 		return index <= #self.displayGroup.gemList
 	end
 	self.controls["gemSlot"..index.."Quality"] = slot.quality
@@ -1018,6 +1095,9 @@ function SkillsTabClass:CreateGemSlot(index)
 		end
 	end
 	slot.enabled.enabled = function()
+		if isGeneratedSourceGem(self.displayGroup, index) then
+			return false
+		end
 		return index <= #self.displayGroup.gemList
 	end
 	self.controls["gemSlot"..index.."Enable"] = slot.enabled
@@ -1040,6 +1120,9 @@ function SkillsTabClass:CreateGemSlot(index)
 		self.build.buildFlag = true
 	end)
 	slot.count.shown = function()
+		if isGeneratedSourceGem(self.displayGroup, index) then
+			return false
+		end
 		local gemInstance = self.displayGroup and self.displayGroup.gemList[index]
 		if gemInstance then
 			local grantedEffectList = gemInstance.gemData and gemInstance.gemData.grantedEffectList or { gemInstance.grantedEffect }
@@ -1059,6 +1142,9 @@ function SkillsTabClass:CreateGemSlot(index)
 		end
 	end
 	slot.count.enabled = function()
+		if isGeneratedSourceGem(self.displayGroup, index) then
+			return false
+		end
 		return index <= #self.displayGroup.gemList
 	end
 	self.controls["gemSlot"..index.."Count"] = slot.count
@@ -1155,6 +1241,7 @@ function SkillsTabClass:UpdateGemSlots()
 	if not self.displayGroup then
 		return
 	end
+	self:EnsureSocketGroupDisplaySkills(self.displayGroup)
 	for slotIndex = 1, #self.displayGroup.gemList + 1 do
 		if not self.gemSlots[slotIndex] then
 			self:CreateGemSlot(slotIndex)
@@ -1168,7 +1255,11 @@ function SkillsTabClass:UpdateGemSlots()
 			slot.count:SetText(1)
 			slot.corruptLevel.selIndex = 1
 		else
-			slot.nameSpec.inactiveCol = self.displayGroup.gemList[slotIndex].color
+			local gemInstance = self.displayGroup.gemList[slotIndex]
+			slot.nameSpec.inactiveCol = gemInstance.color
+			if isGeneratedSourceGem(self.displayGroup, slotIndex) and tonumber(slot.level.buf) ~= gemInstance.level then
+				slot.level:SetText(gemInstance.level)
+			end
 		end
 	end
 	self:UpdateGlobalGemCountAssignments()
@@ -1187,7 +1278,7 @@ function SkillsTabClass:FindSkillGem(nameSpec)
 	for i, pattern in ipairs(patternList) do
 		local foundGemData
 		for gemId, gemData in pairs(self.build.data.gems) do
-			if (" "..gemData.name):match(pattern) then
+			if not gemData.uniqueTriggered and not gemData.grantedEffect.fromItem and not gemData.grantedEffect.fromTree and (" "..gemData.name):match(pattern) then
 				if foundGemData then
 					return "Ambiguous gem name '" .. nameSpec .. "': matches '" .. foundGemData.name .. "', '" .. gemData.name .. "'"
 				end
@@ -1262,13 +1353,15 @@ function SkillsTabClass:ProcessSocketGroup(socketGroup)
 			end
 		elseif gemInstance.skillId then
 			-- Specified by skill ID
-			-- Used for skills granted by items
+			-- Used for skills granted by items and passive tree nodes
 			gemInstance.errMsg = nil
-			local gemId = data.gemForSkill[gemInstance.skillId]
+			local grantedEffect = data.skills[gemInstance.skillId]
+			local gemId = data.gemForSkill[grantedEffect]
 			if gemId then
 				gemInstance.gemData = data.gems[gemId]
+				gemInstance.nameSpec = gemInstance.gemData.name
 			else
-				gemInstance.grantedEffect = data.skills[gemInstance.skillId]
+				gemInstance.grantedEffect = grantedEffect
 			end
 			if gemInstance.triggered and gemInstance.grantedEffect then
 				if gemInstance.grantedEffect.levels[gemInstance.level] then
@@ -1319,6 +1412,212 @@ function SkillsTabClass:ProcessSocketGroup(socketGroup)
 			end
 		end
 	end
+	local sourceSlot = (socketGroup.sourceItem or socketGroup.source == "Default Attack") and socketGroup.slot and self.build.itemsTab.slots[socketGroup.slot]
+	local anyEnabled = false
+	for set = 1, 3 do
+		local key = "set" .. set
+		if sourceSlot and sourceSlot.weaponSet then
+			socketGroup[key] = sourceSlot.weaponSet == set
+			anyEnabled = true
+		else
+			socketGroup[key] = socketGroup.forcedBoth or socketGroup[key] ~= false
+			anyEnabled = anyEnabled or socketGroup[key]
+		end
+	end
+	if not anyEnabled then
+		for set = 1, 3 do
+			socketGroup["set" .. set] = true
+		end
+	end
+end
+
+function SkillsTabClass:IsSocketGroupWeaponSetLocked(socketGroup)
+	local sourceSlot = socketGroup and (socketGroup.sourceItem or socketGroup.source == "Default Attack") and socketGroup.slot and self.build.itemsTab.slots[socketGroup.slot]
+	return sourceSlot and sourceSlot.weaponSet ~= nil
+end
+
+-- The active weapon set if the group can be used in it, otherwise the first set it can be used in
+function SkillsTabClass:GetSocketGroupWeaponSet(socketGroup)
+	local activeSet = self.build.itemsTab.activeItemSet.weaponSet
+	if not socketGroup or socketGroup["set" .. activeSet] ~= false then
+		return activeSet
+	end
+	for set = 1, 3 do
+		if socketGroup["set" .. set] ~= false then
+			return set
+		end
+	end
+	return activeSet
+end
+
+function SkillsTabClass:IsSocketGroupInAllWeaponSets(socketGroup)
+	for set = 1, self.build.itemsTab:GetWeaponSetCount() do
+		if socketGroup["set" .. set] == false then
+			return false
+		end
+	end
+	return true
+end
+
+function SkillsTabClass:GetSocketGroupWeaponSetLabel(socketGroup)
+	local count = self.build.itemsTab:GetWeaponSetCount()
+	if not socketGroup or self:IsSocketGroupInAllWeaponSets(socketGroup) then
+		return count == 3 and "All" or "Both"
+	end
+	local sets = {}
+	-- Fall back to unavailable sets so a group locked to one is still labelled
+	for _, limit in ipairs({ count, 3 }) do
+		for set = 1, limit do
+			if socketGroup["set" .. set] ~= false then
+				t_insert(sets, set)
+			end
+		end
+		if #sets > 0 then
+			break
+		end
+	end
+	return (#sets == 1 and "Set " or "Sets ") .. table.concat(sets, ", ")
+end
+
+-- True once validity is known for every available weapon set
+function SkillsTabClass:HasWeaponSetValidity(validity)
+	if not validity then
+		return false
+	end
+	for set = 1, self.build.itemsTab:GetWeaponSetCount() do
+		if validity[set] == nil then
+			return false
+		end
+	end
+	return true
+end
+
+local function cacheWeaponSetContext(skillsTab, context)
+	if not context then
+		return
+	end
+	local groupSkillIndex = { }
+	for _, activeSkill in ipairs(context.weaponSetValidationSkillList or context.player.activeSkillList) do
+		local socketGroup = activeSkill.socketGroup
+		if socketGroup then
+			if activeSkill.skillData.reservesInAllWeaponSets then
+				socketGroup.forcedBoth = true
+			end
+			groupSkillIndex[socketGroup] = (groupSkillIndex[socketGroup] or 0) + 1
+			local selectedIndex = context.mode == "CALCS" and socketGroup.mainActiveSkillCalcs or socketGroup.mainActiveSkill
+			if groupSkillIndex[socketGroup] == (selectedIndex or 1) then
+				local flags = context.mode == "CALCS" and activeSkill.activeEffect.statSetCalcs and activeSkill.activeEffect.statSetCalcs.skillFlags
+					or activeSkill.activeEffect.statSet and activeSkill.activeEffect.statSet.skillFlags
+				skillsTab.weaponSetValidityCache[socketGroup] = skillsTab.weaponSetValidityCache[socketGroup] or { }
+				skillsTab.weaponSetValidityCache[socketGroup][context.weaponSet] = not (flags and flags.disable)
+			end
+		end
+	end
+end
+
+function SkillsTabClass:CacheSocketGroupWeaponSetValidity(env)
+	if not self.weaponSetValidityCache or self.weaponSetValidityRevision ~= self.build.outputRevision then
+		self.weaponSetValidityRevision = self.build.outputRevision
+		self.weaponSetValidityCache = { }
+		for _, socketGroup in ipairs(self.socketGroupList) do
+			socketGroup.forcedBoth = false
+		end
+	end
+	if not env or env.outputRevision ~= self.build.outputRevision then
+		return
+	end
+	cacheWeaponSetContext(self, env)
+	if env.weaponSetEnvs then
+		for _, context in pairs(env.weaponSetEnvs) do
+			cacheWeaponSetContext(self, context)
+		end
+	end
+end
+
+-- Disables the sets the group cannot be used in. Valid sets keep their state, unless that would leave none enabled.
+function SkillsTabClass:ApplySocketGroupWeaponSetValidity(socketGroup, validity)
+	local count = self.build.itemsTab:GetWeaponSetCount()
+	local anyValid, anyValidEnabled = false, false
+	for set = 1, count do
+		anyValid = anyValid or validity[set]
+		anyValidEnabled = anyValidEnabled or validity[set] and socketGroup["set" .. set]
+	end
+	local changed = false
+	for set = 1, count do
+		local key = "set" .. set
+		local state = not anyValid or validity[set] and (socketGroup[key] or not anyValidEnabled)
+		changed = changed or socketGroup[key] ~= state
+		socketGroup[key] = state
+	end
+	return changed
+end
+
+function SkillsTabClass:ReconcileSocketGroupWeaponSets(env, validateSocketGroup)
+	self:CacheSocketGroupWeaponSetValidity(env)
+	local count = self.build.itemsTab:GetWeaponSetCount()
+	local changed = false
+	for _, socketGroup in ipairs(self.socketGroupList) do
+		if socketGroup.enabled and not self:IsSocketGroupWeaponSetLocked(socketGroup) then
+			if socketGroup.forcedBoth then
+				for set = 1, count do
+					changed = not socketGroup["set" .. set] or changed
+					socketGroup["set" .. set] = true
+				end
+			else
+				local validity = self.weaponSetValidityCache and self.weaponSetValidityCache[socketGroup]
+				if validateSocketGroup == true or socketGroup == validateSocketGroup
+					or validity and validity[env.weaponSet] == false then
+					for set = 1, count do
+						self:IsSocketGroupWeaponSetValid(socketGroup, set)
+					end
+					validity = self.weaponSetValidityCache[socketGroup]
+				end
+				if self:HasWeaponSetValidity(validity) then
+					changed = self:ApplySocketGroupWeaponSetValidity(socketGroup, validity) or changed
+				end
+			end
+		end
+	end
+	if changed then
+		self:AddUndoState()
+		if self.displayGroup then
+			for set = 1, 3 do
+				self.controls["set" .. set .. "Enabled"].state = self.displayGroup["set" .. set]
+			end
+		end
+	end
+	return changed
+end
+
+function SkillsTabClass:IsSocketGroupWeaponSetValid(socketGroup, weaponSet)
+	if not socketGroup or not self.build.calcsTab or self.weaponSetValidityInProgress then
+		return true
+	end
+	self:CacheSocketGroupWeaponSetValidity(self.build.calcsTab.mainEnv)
+	self.weaponSetValidityCache[socketGroup] = self.weaponSetValidityCache[socketGroup] or { }
+	if self.weaponSetValidityCache[socketGroup][weaponSet] ~= nil then
+		return self.weaponSetValidityCache[socketGroup][weaponSet]
+	end
+	local groupIndex = isValueInArray(self.socketGroupList, socketGroup)
+	if not groupIndex then
+		return true
+	end
+	self.weaponSetValidityInProgress = true
+	local valid = true
+	local ok, env = pcall(self.build.calcsTab.calcs.initEnv, self.build, "CALCULATOR", {
+		weaponSet = weaponSet,
+		mainSocketGroup = groupIndex,
+		skipWeaponSetContexts = true,
+	})
+	if ok and env and env.player.mainSkill then
+		self:CacheSocketGroupWeaponSetValidity(env)
+		valid = self.weaponSetValidityCache[socketGroup][weaponSet] ~= false
+	elseif not ok then
+		ConPrintf("Error validating weapon set %d for socket group %d: %s", weaponSet, groupIndex, tostring(env))
+	end
+	self.weaponSetValidityInProgress = false
+	self.weaponSetValidityCache[socketGroup][weaponSet] = valid
+	return valid
 end
 
 -- Set the skill to be displayed/edited
@@ -1329,7 +1628,9 @@ function SkillsTabClass:SetDisplayGroup(socketGroup)
 
 		-- Update the main controls
 		self.controls.groupLabel:SetText(socketGroup.label)
-		self.controls.groupSlot:SelByValue(socketGroup.slot, "slotName")
+		for set = 1, 3 do
+			self.controls["set" .. set .. "Enabled"].state = socketGroup["set" .. set]
+		end
 		self.controls.groupEnabled.state = socketGroup.enabled
 		self.controls.includeInFullDPS.state = socketGroup.includeInFullDPS and socketGroup.enabled
 		self.controls.groupCount:SetText(socketGroup.groupCount or 1)
@@ -1346,18 +1647,33 @@ function SkillsTabClass:SetDisplayGroup(socketGroup)
 			self.gemSlots[index].count:SetText(gemInstance.count or 1)
 			self.gemSlots[index].corruptLevel.selIndex = self:GetCorruptIndex(gemInstance)
 		end
+	else
+		-- UpdateGemSlots returns early without a group, so refresh the counts here
+		-- to drop the ones left over from the previously open build
+		self:UpdateGlobalGemCountAssignments()
+	end
+end
+
+-- Reuse the calculation cache to resolve deferred default attacks only when inspected.
+function SkillsTabClass:EnsureSocketGroupDisplaySkills(socketGroup)
+	local env = self.build.calcsTab.mainEnv
+	if socketGroup.source ~= "Default Attack" or not env or env.outputRevision ~= self.build.outputRevision then
+		return
+	end
+	for _, skill in ipairs(env.player.activeSkillList) do
+		if skill.socketGroup == socketGroup and not GlobalCache.cachedData.MAIN[cacheSkillUUID(skill, env)] then
+			self.build.calcsTab.calcs.buildActiveSkill(env, "MAIN", skill)
+		end
 	end
 end
 
 function SkillsTabClass:AddSocketGroupTooltip(tooltip, socketGroup)
+	self:EnsureSocketGroupDisplaySkills(socketGroup)
 	if socketGroup.explodeSources then
 		for _, source in ipairs(socketGroup.explodeSources) do
 			tooltip:AddLine(18, "^7Source: " .. colorCodes[source.rarity or "NORMAL"] .. (source.name or source.dn or "???"))
 		end
 		return
-	end
-	if socketGroup.enabled and not socketGroup.slotEnabled then
-		tooltip:AddLine(16, "^7Note: this group is disabled because it is socketed in the inactive weapon set.")
 	end
 	local sourceSingle = socketGroup.sourceItem or socketGroup.sourceNode
 	if sourceSingle then
@@ -1372,7 +1688,7 @@ function SkillsTabClass:AddSocketGroupTooltip(tooltip, socketGroup)
 		tooltip:AddLine(16, "^7Active Skill #"..index..":")
 		for _, skillEffect in ipairs(activeSkill.effectList) do
 			tooltip:AddLine(20, string.format("%s%s ^7%d%s/%d%s%s",
-				data.skillColorMap[skillEffect.grantedEffect.color or skillEffect.gemData and skillEffect.gemData.grantedEffect.color],
+				data.skillColorMap[skillEffect.grantedEffect.color or skillEffect.gemData and skillEffect.gemData.grantedEffect.color] or colorCodes.NORMAL,
 				skillEffect.srcInstance.nameSpec or skillEffect.grantedEffect.name,
 				skillEffect.srcInstance and skillEffect.srcInstance.level or skillEffect.level,
 				(skillEffect.srcInstance and skillEffect.level > skillEffect.srcInstance.level) and colorCodes.MAGIC.."+"..(skillEffect.level - skillEffect.srcInstance.level).."^7" or "",
@@ -1414,7 +1730,7 @@ function SkillsTabClass:AddSocketGroupTooltip(tooltip, socketGroup)
 				reason = "(Unsupported)"
 			elseif not gemInstance.enabled then
 				reason = "(Disabled)"
-			elseif not socketGroup.enabled or not socketGroup.slotEnabled then
+			elseif not socketGroup.enabled then
 			elseif grantedEffect.support then
 				if displayEffect.superseded then
 					reason = "(Superseded)"
@@ -1435,21 +1751,31 @@ function SkillsTabClass:AddSocketGroupTooltip(tooltip, socketGroup)
 	end
 end
 
+local function cloneSocketGroup(socketGroup)
+	local clone = copyTable(socketGroup, true)
+	clone.gemList = { }
+	for gemIndex, gem in pairs(socketGroup.gemList) do
+		clone.gemList[gemIndex] = copyTable(gem, true)
+	end
+	return clone
+end
+
+local function cloneSocketGroupList(socketGroupList)
+	local clone = { }
+	for key, socketGroup in pairs(socketGroupList or { }) do
+		clone[key] = cloneSocketGroup(socketGroup)
+	end
+	return clone
+end
+
 function SkillsTabClass:CreateUndoState()
 	local state = { }
 	state.activeSkillSetId = self.activeSkillSetId
 	state.skillSets = { }
 	for skillSetIndex, skillSet in pairs(self.skillSets) do
 		local newSkillSet = copyTable(skillSet, true)
-		newSkillSet.socketGroupList = { }
-		for socketGroupIndex, socketGroup in pairs(skillSet.socketGroupList) do
-			local newGroup = copyTable(socketGroup, true)
-			newGroup.gemList = { }
-			for gemIndex, gem in pairs(socketGroup.gemList) do
-				newGroup.gemList[gemIndex] = copyTable(gem, true)
-			end
-			newSkillSet.socketGroupList[socketGroupIndex] = newGroup
-		end
+		newSkillSet.socketGroupList = cloneSocketGroupList(skillSet.socketGroupList)
+		newSkillSet.removedSocketGroupList = cloneSocketGroupList(skillSet.removedSocketGroupList)
 		state.skillSets[skillSetIndex] = newSkillSet
 	end
 	state.skillSetOrderList = copyTable(self.skillSetOrderList)
@@ -1491,7 +1817,7 @@ end
 
 -- Creates a new skill set without adding to order list
 function SkillsTabClass:CreateSkillSet(skillSetId, title)
-	local skillSet = { id = skillSetId, title = title, socketGroupList = {} }
+	local skillSet = { id = skillSetId, title = title, socketGroupList = { }, removedSocketGroupList = { } }
 	if not skillSetId then
 		skillSet.id = #self.skillSets + 1
 	end
@@ -1511,15 +1837,8 @@ function SkillsTabClass:CopySkillSet(sourceSkillSetId, newSkillSetName)
 	local skillSet = self.skillSets[sourceSkillSetId]
 	local newSkillSet = copyTable(skillSet, true)
 	newSkillSet.title = newSkillSetName or skillSet.title .. " (Copy)"
-	newSkillSet.socketGroupList = {}
-	for socketGroupIndex, socketGroup in pairs(skillSet.socketGroupList) do
-		local newGroup = copyTable(socketGroup, true)
-		newGroup.gemList = {}
-		for gemIndex, gem in pairs(socketGroup.gemList) do
-			newGroup.gemList[gemIndex] = copyTable(gem, true)
-		end
-		t_insert(newSkillSet.socketGroupList, newGroup)
-	end
+	newSkillSet.socketGroupList = cloneSocketGroupList(skillSet.socketGroupList)
+	newSkillSet.removedSocketGroupList = cloneSocketGroupList(skillSet.removedSocketGroupList)
 	newSkillSet.id = #self.skillSets + 1
 	self.skillSets[newSkillSet.id] = newSkillSet
 	t_insert(self.skillSetOrderList, newSkillSet.id)

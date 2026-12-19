@@ -3,6 +3,21 @@ describe("ImportTab", function()
 		newBuild()
 	end)
 
+	it("downloads a pob.codes build link with a query and fragment", function()
+		local controls = build.importTab.controls
+		controls.importCodeIn:SetText("https://pob.codes/b/Build-ID_01?compareShare=example#skills", true)
+		assert.is_not_nil(build.importTab.importCodeSite)
+
+		local downloadedURL
+		local originalDownloadPage = launch.DownloadPage
+		launch.DownloadPage = function(_, url)
+			downloadedURL = url
+		end
+		controls.importCodeGo.onClick()
+		launch.DownloadPage = originalDownloadPage
+		assert.are.equal("https://api.pob.codes/Build-ID_01/raw", downloadedURL)
+	end)
+
 	it("builds character lists for private Ruthless league names without a Ruthless tree", function()
 		local importTab = build.importTab
 		importTab.lastCharList = {
@@ -95,7 +110,84 @@ describe("ImportTab", function()
 		assert.True(importedSpec.nodes[templarStartPassive.id].connectedToStart)
 	end)
 
-	it("imports the Runic Ward item property", function()
+	it("imports multiple-choice variants and preserves them across save and reimport", function()
+		local spec = build.spec
+		local ascendancy = spec.tree.internalAscendNameMap.Monk3
+		spec:SelectClass(ascendancy.classId)
+		spec:SelectAscendClass(ascendancy.ascendClassId)
+		local hashes = { 52395, 2582 }
+		for _, node in ipairs(spec.nodes[52395].path or { }) do
+			table.insert(hashes, node.id)
+		end
+		local function importChoice(name)
+			build.importTab:ImportPassiveTreeAndJewels({
+				name = "Variant Import Test",
+				class = "Monk3",
+				league = "Test",
+				level = 90,
+				jewels = { },
+				passives = {
+					hashes = hashes,
+					specialisations = { },
+					skill_overrides = {
+						["52395"] = { name = name },
+						["2582"] = { name = "Dexterity" },
+					},
+					jewel_data = { },
+					quest_stats = { },
+				},
+			})
+		end
+
+		importChoice("Choice of Power")
+		assert.is_true(spec.nodes[52395].alloc)
+		assert.are.equals(664, spec.hashOverrides[52395].variantEffectId)
+		assert.are.equals("Choice of Power", spec.nodes[52395].dn)
+		assert.are.equals("Dexterity", spec.nodes[2582].dn)
+		assert.is_true(spec.nodes[52395].modList:Flag(nil, "BreachFlameOnlyPurple"))
+		assert.is_false(not not spec.nodes[52395].modList:Flag(nil, "BreachFlameOnlyBlue"))
+		assert.is_false(not not spec.nodes[52395].modList:Flag(nil, "BreachFlameOnlyRed"))
+
+		local xml = { }
+		spec:Save(xml)
+		local restored = new("PassiveSpec"):PassiveSpec(build, latestTreeVersion)
+		restored:Load(xml, "variant-import-test.xml")
+		assert.are.equals(664, restored.hashOverrides[52395].variantEffectId)
+
+		importChoice("Choice of Life")
+		assert.are.equals(56331, spec.hashOverrides[52395].variantEffectId)
+		assert.is_true(spec.nodes[52395].modList:Flag(nil, "BreachFlameOnlyRed"))
+		assert.is_false(not not spec.nodes[52395].modList:Flag(nil, "BreachFlameOnlyPurple"))
+	end)
+
+	it("applies imported variants before pruning variant-dependent allocations", function()
+		local spec = build.spec
+		local ascendancy = spec.tree.internalAscendNameMap.Duelist1
+		spec:SelectClass(ascendancy.classId)
+		spec:SelectAscendClass(ascendancy.ascendClassId)
+		local hashes = { 635, 52449 }
+		for _, node in ipairs(spec.nodes[635].path or { }) do
+			table.insert(hashes, node.id)
+		end
+		build.importTab:ImportPassiveTreeAndJewels({
+			name = "Variant Dependency Test",
+			class = "Duelist1",
+			league = "Test",
+			level = 90,
+			jewels = { },
+			passives = {
+				hashes = hashes,
+				specialisations = { },
+				skill_overrides = { ["635"] = { name = build.spec.tree.nodes[635].options[1].name } },
+				jewel_data = { },
+				quest_stats = { },
+			},
+		})
+		assert.are.equals(19007, build.spec.hashOverrides[635].variantEffectId)
+		assert.is_true(build.spec.nodes[52449].alloc)
+	end)
+
+	it("imports the Runic Ward item property and same-named bases", function()
 		build.importTab:ImportItem({
 			id = "runic-ward-test",
 			frameType = 0,
@@ -108,6 +200,18 @@ describe("ImportTab", function()
 
 		local item = build.itemsTab.items[build.itemsTab.slots["Helmet"].selItemId]
 		assert.is_truthy(item.raw:match("Runic Ward: 180"))
+
+		build.importTab:ImportItem({
+			id = "two-stone-ring-test",
+			frameType = 2,
+			name = "Doom Loop",
+			typeLine = "Two-Stone Ring",
+			inventoryId = "Ring",
+			ilvl = 60,
+			implicitMods = { "+14% to Cold and Lightning Resistances" },
+		})
+		local ring = build.itemsTab.items[build.itemsTab.slots["Ring 1"].selItemId]
+		assert.are.equals("Metadata/Items/Rings/FourRing13c", ring.base.id)
 	end)
 end)
 

@@ -9,10 +9,10 @@ League: Dawn of the Hunt
 Implicits: 1
 Grants Skill: Raise Shield
 (100-150)% increased Armour
+Gain 1% of damage as Fire damage per 1% Chance to Block
 +(30-40)% to Fire Resistance
 +(23-29)% to Chaos Resistance
 +(150-200) to Stun Threshold
-Gain 1% of damage as Fire damage per 1% Chance to Block
 ]],[[
 Dionadair
 Splintered Tower Shield
@@ -25,7 +25,7 @@ Grants Skill: Raise Shield
 {variant:2}(3-5) Life Regeneration per second
 {variant:1}30% increased Stun Threshold
 {variant:2}20% reduced Stun Threshold
-Double Stun Threshold while Shield is Raised
+Stun Threshold is Doubled while Blocking
 ]],[[
 Doomgate
 Braced Tower Shield
@@ -76,11 +76,11 @@ League: Dawn of the Hunt
 Implicits: 1
 Grants Skill: Raise Shield
 {variant:1}(20-30)% increased Block chance
-{variant:2}(10-15)% increased Block chance
-(60-100)% increased Armour
+{variant:2}(20-30)% increased Block chance
+(80-120)% increased Armour
 +(20-30) to Strength
 +(100-150) to Stun Threshold
-Enemies in your Presence count as having double Power
+UniqueEnemiesInPresenceMonsterPower1
 ]],[[
 The Surrender
 {variant:1}Stone Tower Shield
@@ -132,17 +132,20 @@ Grants Skill: Raise Shield
 (60-120)% increased Armour
 +(60-100) to maximum Mana
 +(10-15)% to all Elemental Resistances
-Inflict Elemental Exposure to Enemies 3 metres in front of you
-for 4 seconds, every 0.25 seconds while raised
+Inflict Elemental Exposure to enemies 3 metres in front of you
+for 4 seconds, every 0.25 seconds while Raised
 ]],[[
 Wulfsbane
 Painted Tower Shield
+Version: Pre 0.3.0
+Version: Current
 Implicits: 1
 Grants Skill: Raise Shield
 +(40-60) to maximum Life
 +(10-15) to Strength
 +(60-80) to Stun Threshold
-Permanently Intimidate enemies on Block
+{version:2}Intimidate Enemies on Block for 8 seconds
+{version:1}Permanently Intimidate enemies on Block
 ]],
 -- Shield: Evasion
 [[
@@ -157,8 +160,7 @@ Grants Skill: Parry
 {variant:2}(10-15)% increased Block chance
 +(13-17)% to Chaos Resistance
 (5-10) Life Regeneration per second
-Inflict Corrupted Blood for 5 seconds on Block, dealing 50% of
-your maximum Life as Physical damage per second
+Inflict Corrupted Blood equal to 200% of your maximum Life when you Block
 ]],[[
 Calgyra's Arc
 Ornate Buckler
@@ -223,7 +225,7 @@ Spiked Buckler
 League: Dawn of the Hunt
 Implicits: 1
 Grants Skill: Parry
-(50-80)% increased Evasion Rating
+(60-100)% increased Evasion Rating
 +(10-15)% to all Elemental Resistances
 Parrying applies 10 Stacks of Critical Weakness
 100% increased Parry Damage
@@ -252,21 +254,21 @@ Grants Skill: Parry
 {variant:7}+1 to Level of all Fire Skills
 {variant:8}+1 to Level of all Fire Skills
 {variant:9}+2 to Level of all Fire Skills
-{variant:10}+2 to Level of all Fire Skills
-{variant:11}+3 to Level of all Fire Skills
-{variant:12}+3 to Level of all Fire Skills
-{variant:7}+2 to Level of all Cold Skills
-{variant:8}+3 to Level of all Cold Skills
+{variant:10}+1 to Level of all Fire Skills
+{variant:11}+2 to Level of all Fire Skills
+{variant:12}+1 to Level of all Fire Skills
+{variant:7}+1 to Level of all Cold Skills
+{variant:8}+2 to Level of all Cold Skills
 {variant:9}+1 to Level of all Cold Skills
-{variant:10}+3 to Level of all Cold Skills
+{variant:10}+2 to Level of all Cold Skills
 {variant:11}+1 to Level of all Cold Skills
-{variant:12}+2 to Level of all Cold Skills
-{variant:7}+3 to Level of all Lightning Skills
-{variant:8}+2 to Level of all Lightning Skills
-{variant:9}+3 to Level of all Lightning Skills
+{variant:12}+1 to Level of all Cold Skills
+{variant:7}+2 to Level of all Lightning Skills
+{variant:8}+1 to Level of all Lightning Skills
+{variant:9}+1 to Level of all Lightning Skills
 {variant:10}+1 to Level of all Lightning Skills
-{variant:11}+2 to Level of all Lightning Skills
-{variant:12}+1 to Level of all Lightning Skills
+{variant:11}+1 to Level of all Lightning Skills
+{variant:12}+2 to Level of all Lightning Skills
 {variant:1}+1% to Maximum Fire Resistance
 {variant:2}+1% to Maximum Fire Resistance
 {variant:3}+2% to Maximum Fire Resistance
@@ -295,7 +297,7 @@ Hardwood Targe
 Variant: Pre 0.1.1
 Variant: Current
 Implicits: 1
-Grants Skill: Raise Shield
+Grants Skill: Parry
 {variant:1}(40-60)% increased Block chance
 (60-100)% increased Armour and Evasion
 {variant:2}+(40-60) to maximum Life
@@ -308,11 +310,11 @@ Eyes of the Runefather
 Venerable Defender
 League: Runes of Aldur
 Implicits: 1
-Grants Skill: Raise Shield
+Grants Skill: Parry
 (300-400)% increased Armour and Evasion
 +(40-50)% to Cold Resistance
 Off-hand Hits inflict Runefather's Challenge
-Inflicts Runefather's Challenge on enemies 6 metres in front of you when raised, no more than once every 2 seconds
+Inflicts Runefather's Challenge on enemies 6 metres in front of you when Raised, no more than once every 2 seconds
 Gain 1 Runefather's Boast per Power of targets affected by Runefather's Challenge you kill
 ]],[[
 Feathered Fortress
@@ -320,7 +322,7 @@ Crescent Targe
 Variant: Pre 0.1.1
 Variant: Current
 Implicits: 1
-Grants Skill: Raise Shield
+Grants Skill: Parry
 {variant:1}+(10-20) to Strength
 {variant:2}+(20-30) to Strength
 {variant:1}+(10-20) to Dexterity
@@ -329,14 +331,15 @@ Grants Skill: Raise Shield
 {variant:2}+(20-30)% to Fire Resistance
 {variant:1}+(10-20)% to Cold Resistance
 {variant:2}+(20-30)% to Cold Resistance
-No Movement Speed Penalty while Shield is Raised
+No Movement Speed Penalty from Blocking Skills
 ]],[[
 Merit of Service
 Pelage Targe
+Source: No longer obtainable
 Variant: Pre 0.3.0
 Variant: Current
 Implicits: 1
-Grants Skill: Raise Shield
+Grants Skill: Parry
 {variant:1}(30-50)% increased Block chance
 {variant:2}(20-25)% increased Block chance
 (60-80)% increased Armour and Evasion
@@ -353,7 +356,7 @@ Variant: Current
 Implicits: 1
 Grants Skill: Raise Shield
 {variant:1,2}(30-40)% increased Block chance
-{variant:3}(10-15)% increased Block chance
+{variant:3}(15-20)% increased Block chance
 (30-50)% increased Armour and Energy Shield
 {variant:1}+(15-30) to maximum Mana
 {variant:2,3}+(50-70) to maximum Mana

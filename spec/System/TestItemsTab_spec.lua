@@ -16,6 +16,310 @@ describe("TestItemsTab", function()
 		runCallback("OnFrame")
 	end)
 
+	it("colours complete multiline rune modifiers without joining normal and Bonded lines", function()
+		local firstLine = { line = "Increases and Reductions to Spell Damage also", bonded = false }
+		local continuation = { line = " apply to Attacks", bonded = false }
+		local supported = { line = "+10 to maximum Life", bonded = false }
+		local function bonded(modLine)
+			return { line = modLine.line, bonded = true }
+		end
+		local blue, red = colorCodes.MAGIC, colorCodes.UNSUPPORTED
+		local cases = {
+			{ lines = { firstLine, continuation, supported }, colours = { blue, blue, blue } },
+			{ lines = { firstLine, continuation }, displayLines = { "First display line", "Continuation display line" }, colours = { blue, blue } },
+			{ lines = { bonded(firstLine), bonded(continuation), supported }, colours = { blue, blue, blue } },
+			{ lines = { firstLine, bonded(continuation) }, colours = { red, red } },
+			{ lines = { bonded(firstLine), continuation }, colours = { red, red } },
+			{ lines = { firstLine, supported, bonded(supported), continuation }, colours = { red, blue, blue, red } },
+		}
+		local comparison = stub(build.itemsTab, "AddModComparisonTooltip")
+		for _, case in ipairs(cases) do
+			local tooltip = new("Tooltip"):Tooltip()
+			local value = { name = "Test Rune", req = 1, lines = { }, modLines = case.lines }
+			for _, modLine in ipairs(case.lines) do
+				table.insert(value.lines, (modLine.bonded and "Bonded: " or "") .. modLine.line)
+			end
+			value.lines = case.displayLines or value.lines
+			build.itemsTab.controls.displayItemRune1.tooltipFunc(tooltip, "HOVER", 1, value)
+			assert.are.equal(#case.lines + 1, #tooltip.lines)
+			for index, line in ipairs(value.lines) do
+				assert.are.equal(case.colours[index] .. line, tooltip.lines[index + 1].text)
+			end
+		end
+		comparison:revert()
+	end)
+
+	describe("Crafted affix limits", function()
+		local cannon = [[Rarity: RARE
+Test Cannon
+Trarthan Cannon
+Crafted: true
+Sockets: S S
+]]
+		local serle = "Serle's Triumph"
+		local dexId, dexLine = "Dexterity4", "+20 to Dexterity"
+		local tab, controls
+
+		before_each(function()
+			tab = build.itemsTab
+			controls = tab.controls
+		end)
+
+		local function preview(extra)
+			tab:CreateDisplayItemFromRaw(cannon .. (extra or ""), true)
+			return tab.displayItem
+		end
+
+		local function selectRune(name)
+			local control = controls.displayItemRune2
+			for index, rune in ipairs(control.list) do
+				if rune.name == name then
+					control:SetSel(index)
+					return
+				end
+			end
+			error("Rune not offered: " .. name)
+		end
+
+		local function affixIndex(control, modId)
+			for index, entry in ipairs(control.list) do
+				if type(entry) == "table" and entry.modList and isValueInArray(entry.modList, modId) then
+					return index
+				end
+			end
+		end
+
+		local function selectAffix(control, modId)
+			local index = affixIndex(control, modId)
+			assert.is_not_nil(index)
+			control:SetSel(index)
+		end
+
+		local function explicitLine(item, text)
+			for _, modLine in ipairs(item.explicitModLines) do
+				if modLine.line == text then
+					return modLine
+				end
+			end
+		end
+
+		local function dexterityFrom(item)
+			local calculate = build.calcsTab:GetMiscCalculator()
+			local slot = item:GetPrimarySlot()
+			item:BuildModList()
+			return calculate({ repSlotName = slot, repItem = item }).Dex - calculate({ repSlotName = slot }).Dex
+		end
+
+		local function cannonWithFourthSuffix()
+			local item = preview()
+			selectRune(serle)
+			assert.are.equal(7, item.affixLimit)
+			assert.are.equal(4, item.suffixes.limit)
+			selectAffix(controls.displayItemAffix7, dexId)
+			assert.are.equal(dexId, item.suffixes[4].modId)
+			assert.is_not_nil(explicitLine(item, dexLine))
+			return item
+		end
+
+		local cases = {
+			{
+				name = "removing the rune",
+				shrink = function() selectRune("None") end,
+			},
+			{
+				name = "replacing the rune",
+				shrink = function() selectRune("Perfect Iron Rune") end,
+			},
+			{
+				name = "disabling the rune modifier",
+				shrink = function(item) tab:ToggleDisplayItemModLine(item.runeModLines[1]) end,
+				restore = function(item) tab:ToggleDisplayItemModLine(item.runeModLines[1]) end,
+			},
+			{
+				name = "reducing the socket count",
+				shrink = function() controls.displayItemSocketRuneEdit:SetText(1, true) end,
+				restore = function()
+					controls.displayItemSocketRuneEdit:SetText(2, true)
+					selectRune(serle)
+				end,
+			},
+		}
+		for _, case in ipairs(cases) do
+			it("trims the fourth suffix after " .. case.name, function()
+				local item = cannonWithFourthSuffix()
+				assert.are.equal(20, dexterityFrom(item))
+				for index = 4, 6 do
+					assert.is_nil(affixIndex(controls["displayItemAffix" .. index], dexId))
+				end
+
+				case.shrink(item)
+				assert.are.equal(6, item.affixLimit)
+				assert.is_nil(item.suffixes[4])
+				assert.is_false(controls.displayItemAffix7:IsShown())
+				assert.is_nil(explicitLine(item, dexLine))
+				assert.are.equal(0, dexterityFrom(item))
+				for index = 4, 6 do
+					assert.is_not_nil(affixIndex(controls["displayItemAffix" .. index], dexId))
+				end
+
+				selectAffix(controls.displayItemAffix4, dexId)
+				if case.restore then
+					case.restore(item)
+				else
+					selectRune(serle)
+				end
+				assert.are.equal(7, item.affixLimit)
+				assert.are.equal(dexId, item.suffixes[1].modId)
+				assert.are.equal("None", item.suffixes[4].modId)
+				assert.are.equal("None", controls.displayItemAffix7:GetSelValue())
+				item:Craft()
+				assert.are.equal(20, dexterityFrom(item))
+			end)
+		end
+
+		it("round-trips the fourth suffix in build XML only while it fits", function()
+			local function reload(item)
+				tab:AddDisplayItem(true)
+				local xml = assert(build:SaveDB("Crafted affix limits"))
+				loadBuildFromXML(xml)
+				tab = build.itemsTab
+				controls = tab.controls
+				local saved = assert(tab.items[item.id])
+				tab:SetDisplayItem(saved)
+				return saved, xml
+			end
+
+			local item = cannonWithFourthSuffix()
+			local roll = item.suffixes[4].range
+			item = reload(item)
+			assert.are.equal(7, item.affixLimit)
+			assert.are.equal(dexId, item.suffixes[4].modId)
+			assert.are.equal(roll, item.suffixes[4].range)
+			assert.is_not_nil(explicitLine(item, dexLine))
+
+			selectRune("None")
+			local saved, xml = reload(item)
+			assert.is_nil(xml:find(dexId, 1, true))
+			assert.is_nil(xml:find(dexLine, 1, true))
+			assert.are.equal(6, saved.affixLimit)
+			assert.is_nil(saved.suffixes[4])
+			assert.is_nil(explicitLine(saved, dexLine))
+			assert.are.equal(0, dexterityFrom(saved))
+			selectRune(serle)
+			assert.are.equal("None", controls.displayItemAffix7:GetSelValue())
+			assert.are.equal(0, dexterityFrom(saved))
+		end)
+
+		it("trims the fourth prefix when its capacity modifier is disabled", function()
+			local item = preview("Implicits: 1\n+1 Prefix Modifier allowed")
+			assert.are.equal(7, item.affixLimit)
+			assert.are.equal(4, item.prefixes.limit)
+			selectAffix(controls.displayItemAffix4, "LocalIncreasedPhysicalDamagePercent4")
+			local affix = item.prefixes[4]
+			local text = itemLib.applyRange(item.affixes[affix.modId][1], affix.range)
+			assert.is_not_nil(explicitLine(item, text))
+
+			tab:ToggleDisplayItemModLine(item.implicitModLines[1])
+			assert.are.equal(6, item.affixLimit)
+			assert.is_nil(item.prefixes[4])
+			assert.is_nil(explicitLine(item, text))
+			assert.are.equal("suffixes", controls.displayItemAffix4.outputTable)
+			tab:ToggleDisplayItemModLine(item.implicitModLines[1])
+			assert.are.equal("prefixes", controls.displayItemAffix4.outputTable)
+			assert.are.equal("None", controls.displayItemAffix4:GetSelValue())
+		end)
+
+		it("preserves custom and surviving fractured mods while trimming a fractured fourth suffix", function()
+			local item = preview([[Rune: None
+Rune: Serle's Triumph
+Suffix: {fractured}{range:1}Strength4
+Suffix: None
+Suffix: None
+Suffix: {fractured}{range:1}Dexterity4
+Implicits: 0
+{custom}+31 to maximum Life
+{custom}{desecrated}+19 to Intelligence]])
+			item:Craft()
+			assert.is_true(explicitLine(item, dexLine).fractured)
+
+			selectRune("None")
+			assert.is_nil(item.suffixes[4])
+			assert.is_nil(explicitLine(item, dexLine))
+			assert.are.equal("Strength4", item.suffixes[1].modId)
+			assert.is_true(item.suffixes[1].fractured)
+			assert.is_true(explicitLine(item, "+20 to Strength").fractured)
+			assert.is_true(explicitLine(item, "+31 to maximum Life").custom)
+			local desecrated = explicitLine(item, "+19 to Intelligence")
+			assert.is_true(desecrated.custom)
+			assert.is_true(desecrated.desecrated)
+		end)
+
+		for _, extraSuffixes in ipairs({ 1, 3 }) do
+			local total = 9 + extraSuffixes
+			it("exposes all " .. total .. " crafted affix rows", function()
+				local item = preview("Implicits: 2\n+3 Prefix Modifiers allowed\n+" .. extraSuffixes .. " Suffix Modifiers allowed")
+				assert.are.equal(total, item.affixLimit)
+				local last = controls["displayItemAffix" .. total]
+				assert.is_truthy(last:IsShown())
+				assert.are.equal("suffixes", last.outputTable)
+				assert.are.equal(3 + extraSuffixes, last.outputIndex)
+				selectAffix(last, dexId)
+				assert.is_truthy(controls["displayItemAffixLabel" .. total]:IsShown())
+				assert.is_truthy(controls["displayItemAffixRange" .. total]:IsShown())
+				assert.is_not_nil(explicitLine(item, dexLine))
+			end)
+		end
+	end)
+
+	it("clears the rune tooltip when there is no dropdown value", function()
+		local tooltip = new("Tooltip"):Tooltip()
+		tooltip:AddLine(16, "Previous rune")
+		build.itemsTab.controls.displayItemRune1.tooltipFunc(tooltip, "BODY", 1, nil)
+		assert.are.equal(0, #tooltip.lines)
+	end)
+
+	it("compares weapons in the skill's assigned set, with Both following the Items tab", function()
+		build.skillsTab:PasteSocketGroup("Spark 20/0  1")
+		local group = build.skillsTab.displayGroup
+		build.mainSocketGroup = isValueInArray(build.skillsTab.socketGroupList, group)
+		local staff = new("Item"):Item("New Item\nWrapped Quarterstaff")
+		local slots
+		build.calcsTab.GetMiscCalculator = function()
+			return function(override)
+				slots[override.repSlotName] = true
+				return { }
+			end, { }
+		end
+		build.AddStatComparesToTooltip = function() end
+		local slotOnlyTooltips = main.slotOnlyTooltips
+		for _, case in ipairs({
+			{ true, true, false, "Weapon 1" },
+			{ true, true, true, "Weapon 1 Swap" },
+			{ true, false, true, "Weapon 1" },
+			{ false, true, false, "Weapon 1 Swap" },
+		}) do
+			group.set1, group.set2 = case[1], case[2]
+			build.itemsTab.activeItemSet.weaponSet = case[3] and 2 or 1
+			build.buildFlag = true
+			runCallback("OnFrame")
+			for _, slotOnly in ipairs({ false, true }) do
+				main.slotOnlyTooltips = slotOnly
+				slots = { }
+				local shownSlot = case[3] and "Weapon 1 Swap" or "Weapon 1"
+				build.itemsTab:AddItemTooltip(new("Tooltip"):Tooltip(), staff, slotOnly and shownSlot or nil, true)
+				main.slotOnlyTooltips = slotOnlyTooltips
+				assert.are.same({ [case[4]] = true }, slots)
+				if slotOnly then
+					main.slotOnlyTooltips = true
+					slots = { }
+					build.itemsTab:AddItemTooltip(new("Tooltip"):Tooltip(), new("Item"):Item("New Item\nRuby"), shownSlot .. " Jewel Socket 1", true)
+					main.slotOnlyTooltips = slotOnlyTooltips
+					assert.are.same({ [case[4] .. " Jewel Socket 1"] = true }, slots)
+				end
+			end
+		end
+	end)
+
 	it("keeps item tooltips for socket slots without note buttons", function()
 		local item = new("Item"):Item([[Rarity: RARE
 Test Jewel
@@ -420,13 +724,19 @@ Ruby]])
 				itemSetService:NewItemSet("First Set")
 				itemSetService:NewItemSet("Set with Weapon Swap")
 
-				build.itemsTab.activeItemSet.useSecondWeaponSet = true
+				build.itemsTab.activeItemSet.weaponSet = 2
 
 				build.itemsTab:SetActiveItemSet(2)
-				assert.is_not.truthy(build.itemsTab.activeItemSet.useSecondWeaponSet)
+				assert.are.equals(1, build.itemsTab.activeItemSet.weaponSet)
 
 				build.itemsTab:SetActiveItemSet(3)
-				assert.is_true(build.itemsTab.activeItemSet.useSecondWeaponSet)
+				assert.are.equals(2, build.itemsTab.activeItemSet.weaponSet)
+			end)
+
+			it("Loads the legacy useSecondWeaponSet flag", function()
+				local xml = build:SaveDB("test"):gsub(' weaponSet="%d"', ' useSecondWeaponSet="true"')
+				loadBuildFromXML(xml)
+				assert.are.equals(2, build.itemsTab.activeItemSet.weaponSet)
 			end)
 
 			it("Preserves active slot flags when switching between item sets", function()
@@ -662,8 +972,9 @@ Ruby]])
 			it("uses variant socket types for valid augments", function ()
 				for _, itemRaw in ipairs({ data.uniques.belt[6], data.uniques.body[1] }) do
 					local item = new("Item"):Item(itemRaw)
-					item.variant = 1 -- Helmet
-					item:BuildModList()
+					build.itemsTab:SetDisplayItem(item)
+					build.itemsTab.controls.displayItemVariant:SetSel(1) -- Helmet
+					item = build.itemsTab.displayItem
 
 					local foundHelmetSoulCore = false
 					for _, rune in ipairs(build.itemsTab:GetValidRunesForItem(item)) do
@@ -710,11 +1021,15 @@ Ruby]])
 
 			it("refreshes valid augments when the item variant changes", function ()
 				local item = new("Item"):Item(data.uniques.body[1])
-				item.variant = 3 -- Boots
+				item.variantGroupSelections[1] = 3 -- Boots
 				item:BuildModList()
 				build.itemsTab:SetDisplayItem(item)
+				assert.is_true(build.itemsTab.displayItem.socketedSoulCoreTypes["boots"])
+				assert.is_nil(build.itemsTab.displayItem.socketedSoulCoreTypes["helmet"])
 
 				build.itemsTab.controls.displayItemVariant:SetSel(1) -- Helmet
+				assert.is_true(build.itemsTab.displayItem.socketedSoulCoreTypes["helmet"])
+				assert.is_nil(build.itemsTab.displayItem.socketedSoulCoreTypes["boots"])
 
 				local foundMaximumRage = false
 				for _, rune in ipairs(build.itemsTab.controls.displayItemRune1.list) do
@@ -787,7 +1102,7 @@ Ruby]])
 					Item Level: 86
 					--------
 					+83 to Spirit (rune)
-					Idols socketed in this item gain the benefits of their Bonded modifiers (rune)
+					Other Idols socketed in this item gain the benefits of their Bonded modifiers (rune)
 					-1 to Spirit per 2 Levels (rune)
 					Bonded: +8% to Quality of all Skills (rune)
 					--------
@@ -809,7 +1124,7 @@ Ruby]])
 
 			it("deduplicates valid augments by socketed item name", function ()
 				local item = new("Item"):Item(data.uniques.body[1])
-				item.variant = 4 -- Shield
+				item.variantGroupSelections[1] = 4 -- Shield
 				item:BuildModList()
 
 				local ticabaCount = 0
@@ -822,8 +1137,12 @@ Ruby]])
 				end
 				assert.are.equals(1, ticabaCount)
 				assert.are.equals(2, #ticabaRune.lines)
-				assert.are.equals("Hits against you have 20% reduced Critical Damage Bonus", ticabaRune.lines[1])
-				assert.are.equals("Hits against you have 20% reduced Critical Damage Bonus", ticabaRune.lines[2])
+				assert.are.equals("Hits against you have 50% reduced Critical Damage Bonus", ticabaRune.lines[1])
+				assert.are.equals("Hits against you have 50% reduced Critical Damage Bonus", ticabaRune.lines[2])
+				assert.are.same({
+					{ line = ticabaRune.lines[1], bonded = false },
+					{ line = ticabaRune.lines[2], bonded = false },
+				}, ticabaRune.modLines)
 			end)
 
 			it("keeps pure Bonded slot entries and uses the regular rune mod as the dropdown label", function ()
@@ -839,6 +1158,17 @@ Ruby]])
 				for _, rune in ipairs(build.itemsTab:GetValidRunesForItem(item)) do
 					if rune.name == "Perfect Resolve Rune" then
 						assert.are.equals("+15 to Intelligence", rune.label)
+						assert.are.equal(#rune.lines, #rune.modLines)
+						local bondedLines = { }
+						for index, modLine in ipairs(rune.modLines) do
+							assert.are.equal((modLine.bonded and "Bonded: " or "") .. modLine.line, rune.lines[index])
+							if modLine.bonded then
+								table.insert(bondedLines, modLine.line)
+							else
+								assert.are.equal("+15 to Intelligence", modLine.line)
+							end
+						end
+						assert.are.same({ "+50 to maximum Energy Shield" }, bondedLines)
 						return
 					end
 				end
@@ -1041,12 +1371,19 @@ Ruby]])
 		end)
 
 		it("groups runes that share a named augment limit", function()
-			selectRune("Helmet Rune #1", "Legacy of Elevore")
-			selectRune("Body Armour Rune #1", "Legacy of Bramblejack")
+			selectRune("Helmet Rune #1", "Emergent Protection")
+			assert.are.equals("Emergent Protection", build.itemsTab.runeSlots["Helmet Rune #1"]:GetSelValue().name)
+			assert.are.equals(0, #build.controls.warnings.lines)
+
+			selectRune("Body Armour Rune #1", "Emergent Vigour")
+			assert.are.equals("Emergent Vigour", build.itemsTab.runeSlots["Body Armour Rune #1"]:GetSelValue().name)
 
 			local warnings = build.controls.warnings.lines
 			assert.is_not_nil(warnings)
-			assert.equal("You are exceeding augment limit with: Legacy of Bramblejack, Legacy of Elevore", warnings[1])
+			assert.equal("You are exceeding augment limit with: Emergent Protection, Emergent Vigour", warnings[1])
+
+			selectRune("Body Armour Rune #1", "None")
+			assert.are.equals(0, #build.controls.warnings.lines)
 		end)
 
 		it("does not group unrelated individually limited runes", function()
@@ -1055,5 +1392,40 @@ Ruby]])
 
 			assert.are.equals(0, #build.controls.warnings.lines)
 		end)
+	end)
+	it("keeps mod rolls on items with a rune after reloading the build", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+Item Class: Gloves
+Rarity: Unique
+Doedre's Tenure
+Runemastered Stitched Gloves
+--------
+Sockets: S 
+--------
+Item Level: 66
+--------
+50% increased Glory generation (rune)
+--------
+19(25-15)% reduced Cast Speed
+100% increased Spell Damage
++11(10-15) to Intelligence
++26(20-30) to maximum Energy Shield
+]], true)
+		local item = build.itemsTab.displayItem
+		build.itemsTab:AddDisplayItem(true)
+		assert.is_true(#item.runeModLines > 0)
+		local xml = build:SaveDB("test")
+		local ranges = { }
+		for i, modLine in ipairs(item.explicitModLines) do
+			ranges[i] = modLine.range
+		end
+
+		loadBuildFromXML(xml)
+
+		local loaded = build.itemsTab.items[item.id]
+		assert.are.equal(#ranges, #loaded.explicitModLines)
+		for i, modLine in ipairs(loaded.explicitModLines) do
+			assert.are.equal(ranges[i], modLine.range, modLine.line)
+		end
 	end)
 end)

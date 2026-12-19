@@ -143,7 +143,7 @@ minions["Metadata/Monsters/LeagueAbyss/Lightless/CarrionWingAbyssSpectre"] = {
 
 minions["Metadata/Monsters/LeagueAbyss/Lightless/SerpentClanCasterAbyssSpectre"] = {
 	name = "Lightless Serpent",
-	monsterTags = { "abyssal", "allows_additional_projectiles", "allows_inc_aoe", "Claw_onhit_audio", "demon", "fast_movement", "fire_affinity", "lightless_faction", },
+	monsterTags = { "abyssal", "allows_additional_projectiles", "allows_inc_aoe", "demon", "fast_movement", "fire_affinity", "lightless_faction", "Slice1HMetal_onhit_audio", },
 	life = 1.4,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 30,
@@ -325,6 +325,7 @@ minions["Metadata/Monsters/LeagueAbyss/Pit/CorpseStrider/CorpseStriderAbyssSpect
 		"EAAAbyssCorpseStrideSlams",
 		"GSAbyssCorpseStriderLighting",
 		"GTAbyssCorpseStriderLighting",
+		"GAAbyssCorpseStrideSlamsPB",
 	},
 	modList = {
 		-- MonsterIgnoreActorScaleFromStats [ignore_actor_scale_from_stats = 1]
@@ -534,6 +535,7 @@ minions["Metadata/Monsters/LeagueAbyss/Blackblood/CollectorSpectre"] = {
 	name = "Blackblooded Proboscite",
 	monsterTags = { "abyssal", "allows_inc_aoe", "blackblood_faction", "demon", "medium_movement", "Unarmed_onhit_audio", },
 	life = 1.15,
+	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
 	coldResist = 30,
 	lightningResist = 0,
@@ -732,7 +734,7 @@ minions["Metadata/Monsters/LeagueAbyss/Blackblood/TarHulkSpectre"] = {
 -- Beetles
 minions["Metadata/Monsters/EtchedBeetles/SmallEtchedBeetleArmoured"] = {
 	name = "Adorned Beetle",
-	monsterTags = { "allows_inc_aoe", "beast", "Claw_onhit_audio", "insect", "lightning_affinity", "medium_movement", "melee", "not_dex", "not_int", },
+	monsterTags = { "allows_inc_aoe", "beast", "insect", "lightning_affinity", "medium_movement", "melee", "not_dex", "not_int", "Slice1HMetal_onhit_audio", },
 	life = 0.85,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -756,7 +758,6 @@ minions["Metadata/Monsters/EtchedBeetles/SmallEtchedBeetleArmoured"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Spring (Map)",
-		"The Galai Gates (Act 6)",
 		"The Lost City (Act 2)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 2)",
@@ -773,7 +774,7 @@ minions["Metadata/Monsters/EtchedBeetles/SmallEtchedBeetleArmoured"] = {
 
 minions["Metadata/Monsters/EtchedBeetles/SmallEtchedBeetleArmouredDull"] = {
 	name = "Tarnished Beetle",
-	monsterTags = { "allows_inc_aoe", "beast", "Claw_onhit_audio", "insect", "lightning_affinity", "medium_movement", "melee", "not_dex", "not_int", },
+	monsterTags = { "allows_inc_aoe", "beast", "insect", "lightning_affinity", "medium_movement", "melee", "not_dex", "not_int", "Slice1HMetal_onhit_audio", },
 	life = 0.85,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -797,8 +798,7 @@ minions["Metadata/Monsters/EtchedBeetles/SmallEtchedBeetleArmouredDull"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Keth (Act 2)",
-		"The Galai Gates (Act 6)",
-		"The Khari Crossing (Act 6)",
+		"Serpent Clan Stronghold (Act 2)",
 		"The Lost City (Act 2)",
 		"Found in Maps",
 	},
@@ -814,7 +814,7 @@ minions["Metadata/Monsters/EtchedBeetles/SmallEtchedBeetleArmouredDull"] = {
 
 minions["Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleArmouredDull"] = {
 	name = "Tarnished Scarab",
-	monsterTags = { "2HSharpMetal_onhit_audio", "allows_inc_aoe", "beast", "fast_movement", "insect", "lightning_affinity", "melee", "not_dex", "not_int", },
+	monsterTags = { "allows_inc_aoe", "beast", "fast_movement", "insect", "lightning_affinity", "melee", "not_dex", "not_int", "Sword2H_onhit_audio", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.7,
@@ -838,7 +838,7 @@ minions["Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleArmouredDull"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Keth (Act 2)",
-		"The Khari Crossing (Act 6)",
+		"Serpent Clan Stronghold (Act 2)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -853,7 +853,7 @@ minions["Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleArmouredDull"] = {
 
 minions["Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleArmouredTuskWide"] = {
 	name = "Adorned Scarab",
-	monsterTags = { "2HSharpMetal_onhit_audio", "allows_inc_aoe", "beast", "fast_movement", "insect", "lightning_affinity", "melee", "not_dex", "not_int", },
+	monsterTags = { "allows_inc_aoe", "beast", "fast_movement", "insect", "lightning_affinity", "melee", "not_dex", "not_int", "Sword2H_onhit_audio", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.7,
@@ -877,7 +877,6 @@ minions["Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleArmouredTuskWide"] = 
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Spring (Map)",
-		"The Galai Gates (Act 6)",
 		"The Lost City (Act 2)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 2)",
@@ -1350,7 +1349,7 @@ minions["Metadata/Monsters/LeagueHellscape/PaleFaction/HellscapePaleFodder1_"] =
 
 minions["Metadata/Monsters/LeagueHellscape/PaleFaction/HellscapePaleFodder2_"] = {
 	name = "Pale Servitor",
-	monsterTags = { "beyond_demon", "Claw_onhit_audio", "demon", "fast_movement", "not_int", "not_str", "red_blood", "very_fast_movement", },
+	monsterTags = { "beyond_demon", "demon", "fast_movement", "not_int", "not_str", "red_blood", "Slice1HMetal_onhit_audio", "very_fast_movement", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.4,
@@ -1545,7 +1544,7 @@ minions["Metadata/Monsters/GoreCharger/GoreCharger"] = {
 		"GoreChargerCharge",
 	},
 	modList = {
-		mod("BleedChance", "BASE", 25, 1, 0), -- MonsterBleedOnHitChance [bleed_on_hit_with_attacks_% = 25]
+		mod("BleedChance", "BASE", 34, 1, 0), -- MonsterBleedOnHitChance [bleed_on_hit_with_attacks_% = 34]
 		mod("StunDuration", "OVERRIDE", 2.3, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2300]
 	},
 }
@@ -1587,7 +1586,7 @@ minions["Metadata/Monsters/TumourMonsters/Statue07/QimarMonstrositySpectre"] = {
 -- Bloodfever
 minions["Metadata/Monsters/BloodFeverKarui/BloodFeverButcherSpectre"] = {
 	name = "Harano, the Meat Carver",
-	monsterTags = { "1HAxe_onhit_audio", "fast_movement", "human", "humanoid", "karui", "not_dex", "not_int", "red_blood", },
+	monsterTags = { "Axe1HMetal_onhit_audio", "fast_movement", "human", "humanoid", "karui", "not_dex", "not_int", "red_blood", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.7,
@@ -1695,7 +1694,6 @@ minions["Metadata/Monsters/QuillCrab/QuillCrabTropical"] = {
 	companionReservation = 24.9,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Glacial Tarn (Act 6)",
 		"Ice Cave (Map)",
 		"Shoreline Hideout (Act 4)",
 		"Found in Maps",
@@ -1743,7 +1741,6 @@ minions["Metadata/Monsters/QuillCrab/QuillCrabBigTropical"] = {
 	companionReservation = 27.6,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Glacial Tarn (Act 6)",
 		"Ice Cave (Map)",
 		"Shoreline Hideout (Act 4)",
 		"Found in Maps",
@@ -2058,7 +2055,7 @@ minions["Metadata/Monsters/CrazedCannibalPicts/PictFemaleBow"] = {
 
 minions["Metadata/Monsters/CrazedCannibalPicts/PictFemaleDaggerDagger"] = {
 	name = "Cultist Daggerdancer",
-	monsterTags = { "azmeri_cultist_monster", "Claw_onhit_audio", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", },
+	monsterTags = { "azmeri_cultist_monster", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.4,
@@ -2099,7 +2096,7 @@ minions["Metadata/Monsters/CrazedCannibalPicts/PictFemaleDaggerDagger"] = {
 
 minions["Metadata/Monsters/CrazedCannibalPicts/PictFemaleStaff"] = {
 	name = "Cultist Witch",
-	monsterTags = { "2HBluntWood_onhit_audio", "allows_additional_projectiles", "allows_inc_aoe", "azmeri_cultist_monster", "caster", "chaos_affinity", "cultist", "human", "humanoid", "monster_barely_moves", "not_dex", "not_str", "ranged", "red_blood", "very_slow_movement", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "azmeri_cultist_monster", "caster", "chaos_affinity", "cultist", "human", "humanoid", "Mace2HWood_onhit_audio", "monster_barely_moves", "not_dex", "not_str", "ranged", "red_blood", "very_slow_movement", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.2,
@@ -2143,7 +2140,7 @@ minions["Metadata/Monsters/CrazedCannibalPicts/PictFemaleStaff"] = {
 -- Cleansed Maps
 minions["Metadata/Monsters/Sanctified/Floppy/SanctifiedFloppy"] = {
 	name = "Fettered Hook",
-	monsterTags = { "Claw_onhit_audio", "demon", "mud_blood", "not_int", "not_str", "sanctified_monster", "very_slow_movement", },
+	monsterTags = { "demon", "mud_blood", "not_int", "not_str", "sanctified_monster", "Slice1HMetal_onhit_audio", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.5,
@@ -2409,7 +2406,7 @@ minions["Metadata/Monsters/Sanctified/Writhing/SanctifiedWrithing"] = {
 -- Faridun
 minions["Metadata/Monsters/Mutewind/MutewindBanditExecutioner"] = {
 	name = "Faridun Butcher",
-	monsterTags = { "1HSword_onhit_audio", "fast_movement", "human", "humanoid", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "fast_movement", "human", "humanoid", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", "Sword1H_onhit_audio", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -2433,8 +2430,13 @@ minions["Metadata/Monsters/Mutewind/MutewindBanditExecutioner"] = {
 	companionReservation = 42.3,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Arid Reservoir (Act 2)",
 		"Dreadnought (Act 2)",
-		"Qimah Reservoir (Act 6)",
+		"Dried Cistern (Map)",
+		"Fortified Gate (Act 2)",
+		"Impenetrable Fortress (Map)",
+		"Lazarin Castle",
+		"Outlaw Convoy (Map)",
 		"Sacred Reservoir (Map)",
 		"The Copper Citadel (Map)",
 		"Found in Maps",
@@ -2457,7 +2459,7 @@ minions["Metadata/Monsters/Mutewind/MutewindBanditExecutioner"] = {
 
 minions["Metadata/Monsters/Mutewind/MutewindBoy"] = {
 	name = "Faridun Neophyte",
-	monsterTags = { "1HSword_onhit_audio", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", },
+	monsterTags = { "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Sword1H_onhit_audio", },
 	life = 0.8,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.5,
@@ -2482,10 +2484,15 @@ minions["Metadata/Monsters/Mutewind/MutewindBoy"] = {
 	companionReservation = 26.7,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Arid Reservoir (Act 2)",
+		"Bandit Caravan (Act 2)",
 		"Dreadnought (Act 2)",
+		"Dried Cistern (Map)",
+		"Fortified Gate (Act 2)",
+		"Impenetrable Fortress (Map)",
 		"Oasis (Map)",
 		"Outlands (Map)",
-		"Qimah Reservoir (Act 6)",
+		"Outlaw Convoy (Map)",
 		"Sacred Reservoir (Map)",
 		"Sanctuary (Map)",
 		"The Halani Gates (Act 2)",
@@ -2503,7 +2510,7 @@ minions["Metadata/Monsters/Mutewind/MutewindBoy"] = {
 
 minions["Metadata/Monsters/Mutewind/MutewindGirl"] = {
 	name = "Faridun Fledgling",
-	monsterTags = { "1HSword_onhit_audio", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", },
+	monsterTags = { "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Sword1H_onhit_audio", },
 	life = 0.8,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.5,
@@ -2527,8 +2534,13 @@ minions["Metadata/Monsters/Mutewind/MutewindGirl"] = {
 	companionReservation = 26.7,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Arid Reservoir (Act 2)",
+		"Bandit Caravan (Act 2)",
 		"Dreadnought (Act 2)",
-		"Qimah Reservoir (Act 6)",
+		"Dried Cistern (Map)",
+		"Fortified Gate (Act 2)",
+		"Impenetrable Fortress (Map)",
+		"Outlaw Convoy (Map)",
 		"Sacred Reservoir (Map)",
 		"The Halani Gates (Act 2)",
 		"The Spires of Deshar (Act 2)",
@@ -2546,7 +2558,7 @@ minions["Metadata/Monsters/Mutewind/MutewindGirl"] = {
 
 minions["Metadata/Monsters/Mutewind/MutewindMan2HSpear"] = {
 	name = "Faridun Spearman",
-	monsterTags = { "1HSword_onhit_audio", "fast_movement", "human", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "fast_movement", "human", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", "Sword1H_onhit_audio", },
 	extraFlags = {
 		recommendedSpectre = true,
 	},
@@ -2574,10 +2586,15 @@ minions["Metadata/Monsters/Mutewind/MutewindMan2HSpear"] = {
 	companionReservation = 32.7,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Arid Reservoir (Act 2)",
+		"Bandit Caravan (Act 2)",
 		"Dreadnought (Act 2)",
+		"Dried Cistern (Map)",
+		"Fortified Gate (Act 2)",
+		"Impenetrable Fortress (Map)",
 		"Oasis (Map)",
 		"Outlands (Map)",
-		"Qimah Reservoir (Act 6)",
+		"Outlaw Convoy (Map)",
 		"Sacred Reservoir (Map)",
 		"Sanctuary (Map)",
 		"The Halani Gates (Act 2)",
@@ -2595,7 +2612,7 @@ minions["Metadata/Monsters/Mutewind/MutewindMan2HSpear"] = {
 
 minions["Metadata/Monsters/Mutewind/MutewindManDualSword"] = {
 	name = "Faridun Swordsman",
-	monsterTags = { "1HSword_onhit_audio", "fast_movement", "human", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "fast_movement", "human", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", "Sword1H_onhit_audio", },
 	life = 1.2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.3,
@@ -2621,10 +2638,16 @@ minions["Metadata/Monsters/Mutewind/MutewindManDualSword"] = {
 	companionReservation = 32.7,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Arid Reservoir (Act 2)",
+		"Bandit Caravan (Act 2)",
 		"Dreadnought (Act 2)",
+		"Dried Cistern (Map)",
+		"Fortified Gate (Act 2)",
+		"Impenetrable Fortress (Map)",
+		"Lazarin Castle",
 		"Oasis (Map)",
 		"Outlands (Map)",
-		"Qimah Reservoir (Act 6)",
+		"Outlaw Convoy (Map)",
 		"Sacred Reservoir (Map)",
 		"Sanctuary (Map)",
 		"The Halani Gates (Act 2)",
@@ -2642,7 +2665,7 @@ minions["Metadata/Monsters/Mutewind/MutewindManDualSword"] = {
 
 minions["Metadata/Monsters/Mutewind/MutewindManSpearShield_"] = {
 	name = "Faridun Heavy Infantry",
-	monsterTags = { "1HSword_onhit_audio", "fast_movement", "human", "humanoid", "melee", "monster_blocks_damage", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "fast_movement", "human", "humanoid", "melee", "monster_blocks_damage", "not_int", "physical_affinity", "red_blood", "Sword1H_onhit_audio", },
 	life = 1.2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.3,
@@ -2662,16 +2685,21 @@ minions["Metadata/Monsters/Mutewind/MutewindManSpearShield_"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "Spear",
-	weaponType2 = "Shield",
 	baseMovementSpeed = 41,
 	spectreReservation = 57,
 	companionReservation = 32.7,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Arid Reservoir (Act 2)",
+		"Bandit Caravan (Act 2)",
 		"Dreadnought (Act 2)",
+		"Dried Cistern (Map)",
+		"Fortified Gate (Act 2)",
+		"Impenetrable Fortress (Map)",
+		"Lazarin Castle",
 		"Oasis (Map)",
 		"Outlands (Map)",
-		"Qimah Reservoir (Act 6)",
+		"Outlaw Convoy (Map)",
 		"Sacred Reservoir (Map)",
 		"Sanctuary (Map)",
 		"The Halani Gates (Act 2)",
@@ -2693,7 +2721,7 @@ minions["Metadata/Monsters/Mutewind/MutewindManSpearShield_"] = {
 
 minions["Metadata/Monsters/Mutewind/MutewindWomanDualDaggerCorroded__"] = {
 	name = "Faridun Wind-slicer",
-	monsterTags = { "Claw_onhit_audio", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", },
+	monsterTags = { "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", },
 	life = 1.05,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.8,
@@ -2718,8 +2746,13 @@ minions["Metadata/Monsters/Mutewind/MutewindWomanDualDaggerCorroded__"] = {
 	companionReservation = 30.6,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Arid Reservoir (Act 2)",
+		"Bandit Caravan (Act 2)",
 		"Dreadnought (Act 2)",
-		"Qimah Reservoir (Act 6)",
+		"Dried Cistern (Map)",
+		"Fortified Gate (Act 2)",
+		"Impenetrable Fortress (Map)",
+		"Outlaw Convoy (Map)",
 		"Sacred Reservoir (Map)",
 		"The Halani Gates (Act 2)",
 		"The Spires of Deshar (Act 2)",
@@ -2736,7 +2769,7 @@ minions["Metadata/Monsters/Mutewind/MutewindWomanDualDaggerCorroded__"] = {
 
 minions["Metadata/Monsters/Mutewind/MutewindWomanDualSword"] = {
 	name = "Faridun Bladedancer",
-	monsterTags = { "1HSword_onhit_audio", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", },
+	monsterTags = { "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Sword1H_onhit_audio", },
 	life = 1.1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.8,
@@ -2761,8 +2794,13 @@ minions["Metadata/Monsters/Mutewind/MutewindWomanDualSword"] = {
 	companionReservation = 31.2,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Arid Reservoir (Act 2)",
+		"Bandit Caravan (Act 2)",
 		"Dreadnought (Act 2)",
-		"Qimah Reservoir (Act 6)",
+		"Dried Cistern (Map)",
+		"Fortified Gate (Act 2)",
+		"Impenetrable Fortress (Map)",
+		"Outlaw Convoy (Map)",
 		"Sacred Reservoir (Map)",
 		"The Halani Gates (Act 2)",
 		"The Spires of Deshar (Act 2)",
@@ -2784,7 +2822,7 @@ minions["Metadata/Monsters/Mutewind/MutewindWomanDualSword"] = {
 
 minions["Metadata/Monsters/Mutewind/MutewindWomanJavelin"] = {
 	name = "Faridun Javelineer",
-	monsterTags = { "allows_additional_projectiles", "fast_movement", "human", "humanoid", "not_int", "not_str", "physical_affinity", "ranged", "red_blood", "Stab_onhit_audio", },
+	monsterTags = { "allows_additional_projectiles", "fast_movement", "human", "humanoid", "not_int", "not_str", "physical_affinity", "ranged", "red_blood", "Stab1HMetal_onhit_audio", },
 	life = 1.05,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.8,
@@ -2808,8 +2846,14 @@ minions["Metadata/Monsters/Mutewind/MutewindWomanJavelin"] = {
 	companionReservation = 30.6,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Arid Reservoir (Act 2)",
+		"Bandit Caravan (Act 2)",
 		"Dreadnought (Act 2)",
-		"Qimah Reservoir (Act 6)",
+		"Dried Cistern (Map)",
+		"Fortified Gate (Act 2)",
+		"Impenetrable Fortress (Map)",
+		"Lazarin Castle",
+		"Outlaw Convoy (Map)",
 		"Sacred Reservoir (Map)",
 		"The Halani Gates (Act 2)",
 		"The Spires of Deshar (Act 2)",
@@ -2858,7 +2902,13 @@ minions["Metadata/Monsters/Mutewind/MutewindWomanSpearCorrodedEliteSpectre_"] = 
 	companionReservation = 36.6,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
-		"Qimah Reservoir (Act 6)",
+		"Arid Reservoir (Act 2)",
+		"Bandit Caravan (Act 2)",
+		"Dried Cistern (Map)",
+		"Fortified Gate (Act 2)",
+		"Impenetrable Fortress (Map)",
+		"Lazarin Castle",
+		"Outlaw Convoy (Map)",
 		"The Spires of Deshar (Act 2)",
 	},
 	skillList = {
@@ -2875,7 +2925,7 @@ minions["Metadata/Monsters/Mutewind/MutewindWomanSpearCorrodedEliteSpectre_"] = 
 		"GTFarudinSpearCascadeSlow",
 	},
 	modList = {
-		mod("BleedChance", "BASE", 25, 1, 0), -- MonsterBleedOnHitChance [bleed_on_hit_with_attacks_% = 25]
+		mod("BleedChance", "BASE", 34, 1, 0), -- MonsterBleedOnHitChance [bleed_on_hit_with_attacks_% = 34]
 	},
 }
 
@@ -2905,8 +2955,14 @@ minions["Metadata/Monsters/Mutewind/MutewindWomanSpearCorroded__"] = {
 	companionReservation = 31.2,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Arid Reservoir (Act 2)",
+		"Bandit Caravan (Act 2)",
 		"Dreadnought (Act 2)",
-		"Qimah Reservoir (Act 6)",
+		"Dried Cistern (Map)",
+		"Fortified Gate (Act 2)",
+		"Impenetrable Fortress (Map)",
+		"Lazarin Castle",
+		"Outlaw Convoy (Map)",
 		"The Halani Gates (Act 2)",
 		"The Spires of Deshar (Act 2)",
 	},
@@ -2929,7 +2985,7 @@ minions["Metadata/Monsters/Mutewind/MutewindWomanSpearCorroded__"] = {
 
 minions["Metadata/Monsters/Mutewind/MutewindWomanSpearShield"] = {
 	name = "Faridun Infantry",
-	monsterTags = { "human", "humanoid", "medium_movement", "melee", "monster_blocks_damage", "not_int", "physical_affinity", "red_blood", "Stab_onhit_audio", },
+	monsterTags = { "human", "humanoid", "medium_movement", "melee", "monster_blocks_damage", "not_int", "physical_affinity", "red_blood", "Stab1HMetal_onhit_audio", },
 	life = 1.1,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.3,
@@ -2949,14 +3005,18 @@ minions["Metadata/Monsters/Mutewind/MutewindWomanSpearShield"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "Spear",
-	weaponType2 = "Shield",
 	baseMovementSpeed = 37,
 	spectreReservation = 53,
 	companionReservation = 31.2,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Arid Reservoir (Act 2)",
+		"Bandit Caravan (Act 2)",
 		"Dreadnought (Act 2)",
-		"Qimah Reservoir (Act 6)",
+		"Dried Cistern (Map)",
+		"Fortified Gate (Act 2)",
+		"Impenetrable Fortress (Map)",
+		"Outlaw Convoy (Map)",
 		"Sacred Reservoir (Map)",
 		"The Copper Citadel (Map)",
 		"The Halani Gates (Act 2)",
@@ -3006,7 +3066,6 @@ minions["Metadata/Monsters/Cenobite/CenobiteBloater/CenobiteBloater"] = {
 	spawnLocation = {
 		"Apex of Filth (Act 3)",
 		"Backwash (Map)",
-		"Glacial Tarn (Act 6)",
 		"The Drowned City (Act 3)",
 		"Found in Maps",
 	},
@@ -3024,8 +3083,8 @@ minions["Metadata/Monsters/Cenobite/CenobiteBloater/CenobiteBloater"] = {
 -- Geonor Iron Guards
 minions["Metadata/Monsters/TheCountsEliteGuardCorrupted/MeleeVariantB/CorruptedEliteBloater"] = {
 	name = "Iron Enforcer",
-	monsterTags = { "Claw_onhit_audio", "demon", "humanoid", "melee", "physical_affinity", "red_blood", "very_slow_movement", },
-	life = 2.4,
+	monsterTags = { "demon", "humanoid", "melee", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", "very_slow_movement", },
+	life = 1.8,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
 	coldResist = 30,
@@ -3035,18 +3094,17 @@ minions["Metadata/Monsters/TheCountsEliteGuardCorrupted/MeleeVariantB/CorruptedE
 	companionColdResist = 30,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 1.6,
+	damage = 1.71,
 	damageSpread = 0.2,
 	attackTime = 1.5,
 	attackRange = 18,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 14,
-	spectreReservation = 71,
-	companionReservation = 37.8,
+	spectreReservation = 77,
+	companionReservation = 40.2,
 	monsterCategory = "Demon",
 	spawnLocation = {
-		"Holten Estate (Act 6)",
 		"Ogham Manor (Act 1)",
 	},
 	skillList = {
@@ -3062,7 +3120,7 @@ minions["Metadata/Monsters/TheCountsEliteGuardCorrupted/MeleeVariantB/CorruptedE
 
 minions["Metadata/Monsters/TheCountsEliteGuardCorrupted/Ranged/CorruptedEliteRanger_"] = {
 	name = "Iron Sharpshooter",
-	monsterTags = { "allows_additional_projectiles", "chaos_affinity", "Claw_onhit_audio", "demon", "humanoid", "medium_movement", "not_int", "not_str", "physical_affinity", "ranged", "red_blood", },
+	monsterTags = { "allows_additional_projectiles", "chaos_affinity", "demon", "humanoid", "medium_movement", "not_int", "not_str", "physical_affinity", "ranged", "red_blood", "Slice1HMetal_onhit_audio", },
 	life = 1.4,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.6,
@@ -3085,7 +3143,6 @@ minions["Metadata/Monsters/TheCountsEliteGuardCorrupted/Ranged/CorruptedEliteRan
 	companionReservation = 35.4,
 	monsterCategory = "Demon",
 	spawnLocation = {
-		"Holten Estate (Act 6)",
 		"Ogham Manor (Act 1)",
 		"The Iron Citadel (Map)",
 		"Found in Maps",
@@ -3128,7 +3185,6 @@ minions["Metadata/Monsters/TheCountsEliteGuardCorrupted/VariantA/CorruptedEliteS
 	companionReservation = 32.7,
 	monsterCategory = "Demon",
 	spawnLocation = {
-		"Holten Estate (Act 6)",
 		"Ogham Manor (Act 1)",
 		"The Iron Citadel (Map)",
 		"The Manor Ramparts (Act 1)",
@@ -3149,7 +3205,7 @@ minions["Metadata/Monsters/TheCountsEliteGuardCorrupted/VariantA/CorruptedEliteS
 
 minions["Metadata/Monsters/TheCountsEliteGuardCorrupted/VariantB/CorruptedEliteToothy"] = {
 	name = "Iron Guard",
-	monsterTags = { "allows_inc_aoe", "Claw_onhit_audio", "demon", "fast_movement", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", "very_fast_movement", },
+	monsterTags = { "allows_inc_aoe", "demon", "fast_movement", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", "very_fast_movement", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -3174,7 +3230,6 @@ minions["Metadata/Monsters/TheCountsEliteGuardCorrupted/VariantB/CorruptedEliteT
 	monsterCategory = "Demon",
 	spawnLocation = {
 		"Bastille (Map)",
-		"Holten Estate (Act 6)",
 		"Ogham Farmlands (Act 1)",
 		"Ogham Manor (Act 1)",
 		"The Manor Ramparts (Act 1)",
@@ -3185,7 +3240,7 @@ minions["Metadata/Monsters/TheCountsEliteGuardCorrupted/VariantB/CorruptedEliteT
 		"GSIronGuardToothZone",
 	},
 	modList = {
-		mod("BleedChance", "BASE", 25, 1, 0), -- MonsterBleedOnHitChance [bleed_on_hit_with_attacks_% = 25]
+		mod("BleedChance", "BASE", 34, 1, 0), -- MonsterBleedOnHitChance [bleed_on_hit_with_attacks_% = 34]
 	},
 }
 
@@ -3214,10 +3269,12 @@ minions["Metadata/Monsters/TheCountsGuardEliteCorruptedMageLessCorrupted/Corrupt
 	companionReservation = 36.6,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Fortified Penitentiary (Map)",
 		"Grimhaven (Map)",
-		"Holten Estate (Act 6)",
 		"Ogham Farmlands (Act 1)",
 		"Ogham Manor (Act 1)",
+		"Ogham Prison (Act 1)",
+		"Rathmire Castle",
 		"The Manor Ramparts (Act 1)",
 		"Found in Maps",
 	},
@@ -3258,7 +3315,6 @@ minions["Metadata/Monsters/TwoheadedTitan/TwoHeadedTitan_"] = {
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Forge (Map)",
-		"The Khari Crossing (Act 6)",
 		"The Titan Grotto (Act 2)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 4)",
@@ -3277,25 +3333,25 @@ minions["Metadata/Monsters/TwoheadedTitan/TwoHeadedTitan_"] = {
 minions["Metadata/Monsters/ParasiteMonsters/OctopusParasite"] = {
 	name = "Infested Octopus",
 	monsterTags = { "beast", "Beast_onhit_audio", "medium_movement", "red_blood", },
-	life = 1,
+	life = 1.45,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
-	coldResist = 0,
+	coldResist = 30,
 	lightningResist = 0,
 	chaosResist = 0,
 	companionFireResist = 0,
-	companionColdResist = 0,
+	companionColdResist = 30,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 1,
+	damage = 1.45,
 	damageSpread = 0.2,
 	attackTime = 1.5,
 	attackRange = 18,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 32,
-	spectreReservation = 50,
-	companionReservation = 30,
+	spectreReservation = 66,
+	companionReservation = 36,
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Isle of Decay (Act 4)",
@@ -3431,7 +3487,7 @@ minions["Metadata/Monsters/ParasiteMonsters/MantaRayParasite"] = {
 
 -- Lost-Men Cultists
 minions["Metadata/Monsters/BoneCultists/BoneCultist_Necromancer/BoneCultistNecromancer"] = {
-	name = "Lost-men Necromancer",
+	name = "Lost Men Necromancer",
 	monsterTags = { "allows_additional_projectiles", "caster", "cultist", "human", "humanoid", "lightning_affinity", "monster_summons_adds", "not_dex", "not_str", "red_blood", "Unarmed_onhit_audio", "very_slow_movement", },
 	life = 1.2,
 	baseDamageIgnoresAttackSpeed = true,
@@ -3455,8 +3511,8 @@ minions["Metadata/Monsters/BoneCultists/BoneCultist_Necromancer/BoneCultistNecro
 	companionReservation = 32.7,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Lost Men Ritual Site (Act 4)",
 		"Mastodon Badlands (Act 2)",
-		"Qimah (Act 6)",
 		"The Bone Pits (Act 2)",
 		"Found in Maps",
 		"Wayward Isle (Map)",
@@ -3471,7 +3527,7 @@ minions["Metadata/Monsters/BoneCultists/BoneCultist_Necromancer/BoneCultistNecro
 }
 
 minions["Metadata/Monsters/BoneCultists/BoneCultist_Zealots/BoneCultistZealot01"] = {
-	name = "Lost-men Zealot",
+	name = "Lost Men Zealot",
 	monsterTags = { "allows_inc_aoe", "caster", "cultist", "human", "humanoid", "lightning_affinity", "not_dex", "not_str", "red_blood", "Unarmed_onhit_audio", "very_slow_movement", },
 	life = 1.35,
 	baseDamageIgnoresAttackSpeed = true,
@@ -3496,9 +3552,9 @@ minions["Metadata/Monsters/BoneCultists/BoneCultist_Zealots/BoneCultistZealot01"
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Lightless Passage (Act 2)",
+		"Lost Men Ritual Site (Act 4)",
 		"Mastodon Badlands (Act 2)",
 		"Penitentiary (Map)",
-		"Qimah (Act 6)",
 		"The Bone Pits (Act 2)",
 		"Found in Maps",
 		"Wayward Isle (Map)",
@@ -3514,7 +3570,7 @@ minions["Metadata/Monsters/BoneCultists/BoneCultist_Zealots/BoneCultistZealot01"
 }
 
 minions["Metadata/Monsters/BoneCultists/BoneCultist_Zealots/BoneCultistZealot02"] = {
-	name = "Lost-men Zealot",
+	name = "Lost Men Zealot",
 	monsterTags = { "allows_inc_aoe", "caster", "cultist", "fire_affinity", "human", "humanoid", "not_dex", "not_str", "red_blood", "Unarmed_onhit_audio", "very_slow_movement", },
 	life = 1.35,
 	baseDamageIgnoresAttackSpeed = true,
@@ -3539,9 +3595,9 @@ minions["Metadata/Monsters/BoneCultists/BoneCultist_Zealots/BoneCultistZealot02"
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Lightless Passage (Act 2)",
+		"Lost Men Ritual Site (Act 4)",
 		"Mastodon Badlands (Act 2)",
 		"Penitentiary (Map)",
-		"Qimah (Act 6)",
 		"The Bone Pits (Act 2)",
 		"Found in Maps",
 		"Wayward Isle (Map)",
@@ -3581,6 +3637,8 @@ minions["Metadata/Monsters/BoneCultists/BoneCultist_Zealots/FarudinLocustWarlock
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Dreadnought (Act 2)",
+		"Fortified Gate (Act 2)",
+		"Lazarin Castle",
 		"Found in Maps",
 	},
 	skillList = {
@@ -3621,7 +3679,6 @@ minions["Metadata/Monsters/BoneCultists/BoneCultists_Beast/BoneCultistBeast"] = 
 	companionReservation = 47.4,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Qimah (Act 6)",
 		"The Bone Pits (Act 2)",
 		"Found in Maps",
 	},
@@ -3636,8 +3693,8 @@ minions["Metadata/Monsters/BoneCultists/BoneCultists_Beast/BoneCultistBeast"] = 
 }
 
 minions["Metadata/Monsters/BoneCultists/BoneCultists_Savage/BoneCultists_Savage__"] = {
-	name = "Lost-men Subjugator",
-	monsterTags = { "2HBluntWood_onhit_audio", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", },
+	name = "Lost Men Subjugator",
+	monsterTags = { "cultist", "fast_movement", "human", "humanoid", "Mace2HWood_onhit_audio", "melee", "not_int", "physical_affinity", "red_blood", },
 	life = 1.35,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.2,
@@ -3662,7 +3719,6 @@ minions["Metadata/Monsters/BoneCultists/BoneCultists_Savage/BoneCultists_Savage_
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Lightless Passage (Act 2)",
-		"Qimah (Act 6)",
 		"The Bone Pits (Act 2)",
 		"Found in Maps",
 	},
@@ -3672,12 +3728,13 @@ minions["Metadata/Monsters/BoneCultists/BoneCultists_Savage/BoneCultists_Savage_
 		"GABoneCultistWhip",
 	},
 	modList = {
+		mod("StunDuration", "OVERRIDE", 2.833, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2833]
 	},
 }
 
 minions["Metadata/Monsters/BoneCultists/BoneCultists_Shield/BoneCultistShield"] = {
-	name = "Lost-men Brute",
-	monsterTags = { "2HBluntWood_onhit_audio", "cultist", "human", "humanoid", "melee", "monster_blocks_damage", "not_dex", "not_int", "physical_affinity", "red_blood", "very_slow_movement", },
+	name = "Lost Men Brute",
+	monsterTags = { "cultist", "human", "humanoid", "Mace2HWood_onhit_audio", "melee", "monster_blocks_damage", "not_dex", "not_int", "physical_affinity", "red_blood", "very_slow_movement", },
 	life = 1.8,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.6,
@@ -3695,13 +3752,13 @@ minions["Metadata/Monsters/BoneCultists/BoneCultists_Shield/BoneCultistShield"] 
 	attackRange = 17,
 	accuracy = 1,
 	critChance = 5,
-	weaponType2 = "Shield",
 	baseMovementSpeed = 18,
 	spectreReservation = 77,
 	companionReservation = 40.2,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Lightless Passage (Act 2)",
+		"Lost Men Ritual Site (Act 4)",
 		"Mastodon Badlands (Act 2)",
 		"The Bone Pits (Act 2)",
 		"Found in Maps",
@@ -3747,8 +3804,11 @@ minions["Metadata/Monsters/Quadrilla/Quadrilla"] = {
 	companionReservation = 42.3,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Howling Caves (Act 6)",
+		"Commune of the Lost (Map)",
+		"Foreboding Village (Act 3)",
 		"Jungle Ruins (Act 3)",
+		"Menacing Ritual Site (Act 3)",
+		"Ominous Altar (Map)",
 		"Riverside (Map)",
 		"Rupture (Map)",
 		"Found in Maps",
@@ -3889,7 +3949,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Skeletons/ExpeditionSkeletonBow_"
 
 minions["Metadata/Monsters/LeagueExpeditionNew/Skeletons/ExpeditionSkeletonSword"] = {
 	name = "Unearthed Skeletal Swordsman",
-	monsterTags = { "1HSword_onhit_audio", "bone_armour", "bones", "has_one_hand_sword", "has_one_handed_melee", "melee", "physical_affinity", "skeleton", "slashing_weapon", "undead", "very_slow_movement", },
+	monsterTags = { "bone_armour", "bones", "has_one_hand_sword", "has_one_handed_melee", "melee", "physical_affinity", "skeleton", "slashing_weapon", "Sword1H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -3928,7 +3988,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Skeletons/ExpeditionSkeletonSword
 
 minions["Metadata/Monsters/LeagueExpeditionNew/Skeletons/ExpeditionSkeletonSwordShield"] = {
 	name = "Unearthed Skeletal Warrior",
-	monsterTags = { "1HSword_onhit_audio", "bone_armour", "bones", "has_one_hand_sword", "has_one_handed_melee", "melee", "physical_affinity", "skeleton", "slashing_weapon", "undead", "very_slow_movement", },
+	monsterTags = { "bone_armour", "bones", "has_one_hand_sword", "has_one_handed_melee", "melee", "physical_affinity", "skeleton", "slashing_weapon", "Sword1H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -3946,7 +4006,6 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Skeletons/ExpeditionSkeletonSword
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
-	weaponType2 = "Shield",
 	baseMovementSpeed = 11,
 	spectreReservation = 50,
 	companionReservation = 30,
@@ -3971,7 +4030,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Skeletons/ExpeditionSkeletonSword
 
 minions["Metadata/Monsters/LeagueExpeditionNew/SwordSkeleton/ExpeditionMegaSkeleton"] = {
 	name = "Order Ostiary",
-	monsterTags = { "2HSharpMetal_onhit_audio", "bones", "is_unarmed", "melee", "metal_armour", "not_dex", "not_int", "physical_affinity", "skeleton", "slashing_weapon", "undead", "very_slow_movement", "ward_armour", },
+	monsterTags = { "bones", "is_unarmed", "melee", "metal_armour", "not_dex", "not_int", "physical_affinity", "skeleton", "slashing_weapon", "Sword2H_onhit_audio", "undead", "very_slow_movement", "ward_armour", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.6,
@@ -4036,7 +4095,6 @@ minions["Metadata/Monsters/Skeletons/BoneRabble/BoneRabbleEagle"] = {
 	spawnLocation = {
 		"Jiquani's Machinarium (Act 3)",
 		"Jiquani's Sanctum (Act 3)",
-		"Kriar Peaks (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -4076,7 +4134,6 @@ minions["Metadata/Monsters/Skeletons/BoneRabble/BoneRabbleJaguar_"] = {
 	spawnLocation = {
 		"Jiquani's Machinarium (Act 3)",
 		"Jiquani's Sanctum (Act 3)",
-		"Kriar Peaks (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -4120,7 +4177,6 @@ minions["Metadata/Monsters/Skeletons/BoneRabble/BoneRabblePriest"] = {
 		"Greenhouse (Map)",
 		"Jiquani's Machinarium (Act 3)",
 		"Jiquani's Sanctum (Act 3)",
-		"Kriar Peaks (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -4134,7 +4190,7 @@ minions["Metadata/Monsters/Skeletons/BoneRabble/BoneRabblePriest"] = {
 
 minions["Metadata/Monsters/Skeletons/BoneRabble/BoneRabbleSquire"] = {
 	name = "Vaal Skeletal Squire",
-	monsterTags = { "1HAxe_onhit_audio", "melee", "monster_barely_moves", "monster_blocks_damage", "physical_affinity", "skeleton", "undead", "very_slow_movement", },
+	monsterTags = { "Axe1HMetal_onhit_audio", "melee", "monster_barely_moves", "monster_blocks_damage", "physical_affinity", "skeleton", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -4152,7 +4208,6 @@ minions["Metadata/Monsters/Skeletons/BoneRabble/BoneRabbleSquire"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Axe",
-	weaponType2 = "Shield",
 	baseMovementSpeed = 11,
 	spectreReservation = 50,
 	companionReservation = 30,
@@ -4162,7 +4217,6 @@ minions["Metadata/Monsters/Skeletons/BoneRabble/BoneRabbleSquire"] = {
 		"Greenhouse (Map)",
 		"Jiquani's Machinarium (Act 3)",
 		"Jiquani's Sanctum (Act 3)",
-		"Kriar Peaks (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -4178,7 +4232,7 @@ minions["Metadata/Monsters/Skeletons/BoneRabble/BoneRabbleSquire"] = {
 
 minions["Metadata/Monsters/Skeletons/FungalSkeletonOneHandSword"] = {
 	name = "Fungal Rattler",
-	monsterTags = { "1HSword_onhit_audio", "melee", "monster_barely_moves", "physical_affinity", "skeleton", "undead", "very_slow_movement", },
+	monsterTags = { "melee", "monster_barely_moves", "physical_affinity", "skeleton", "Sword1H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -4201,7 +4255,6 @@ minions["Metadata/Monsters/Skeletons/FungalSkeletonOneHandSword"] = {
 	companionReservation = 30,
 	monsterCategory = "Undead",
 	spawnLocation = {
-		"Ashen Forest (Act 6)",
 		"Lost Catacombs (Act 1)",
 		"Seepage (Map)",
 		"The Grelwood (Act 1)",
@@ -4219,7 +4272,7 @@ minions["Metadata/Monsters/Skeletons/FungalSkeletonOneHandSword"] = {
 
 minions["Metadata/Monsters/Skeletons/RetchSkeletonOneHandSword"] = {
 	name = "Wretched Rattler",
-	monsterTags = { "1HSword_onhit_audio", "melee", "monster_barely_moves", "physical_affinity", "skeleton", "undead", "very_slow_movement", },
+	monsterTags = { "melee", "monster_barely_moves", "physical_affinity", "skeleton", "Sword1H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -4282,9 +4335,7 @@ minions["Metadata/Monsters/Skeletons/Maraketh/MarakethSkeletonUnarmed"] = {
 		"Keth (Act 2)",
 		"Marrow (Map)",
 		"Path of Mourning (Act 2)",
-		"Qimah (Act 6)",
-		"Sel Khari Sanctuary  (Act 6)",
-		"The Khari Crossing (Act 6)",
+		"Serpent Clan Stronghold (Act 2)",
 		"The Lost City (Act 2)",
 		"Found in Maps",
 		"Traitor's Passage (Act 2)",
@@ -4302,7 +4353,7 @@ minions["Metadata/Monsters/Skeletons/Maraketh/MarakethSkeletonUnarmed"] = {
 
 minions["Metadata/Monsters/Skeletons/Rusted/RustedSkeletonOneHandSwordShield"] = {
 	name = "Rust Skeleton",
-	monsterTags = { "1HSword_onhit_audio", "melee", "monster_barely_moves", "skeleton", "undead", "very_slow_movement", },
+	monsterTags = { "melee", "monster_barely_moves", "skeleton", "Sword1H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -4320,7 +4371,6 @@ minions["Metadata/Monsters/Skeletons/Rusted/RustedSkeletonOneHandSwordShield"] =
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
-	weaponType2 = "Shield",
 	baseMovementSpeed = 11,
 	spectreReservation = 50,
 	companionReservation = 30,
@@ -4340,7 +4390,7 @@ minions["Metadata/Monsters/Skeletons/Rusted/RustedSkeletonOneHandSwordShield"] =
 
 minions["Metadata/Monsters/SkeletonSoldier/Rusted/RustedSoldierOneHandSword"] = {
 	name = "Ancient Ezomyte",
-	monsterTags = { "1HSword_onhit_audio", "melee", "monster_barely_moves", "physical_affinity", "skeleton", "undead", "very_slow_movement", },
+	monsterTags = { "melee", "monster_barely_moves", "physical_affinity", "skeleton", "Sword1H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -4407,7 +4457,7 @@ minions["Metadata/Monsters/SerpentClanMonster/SerpentClanCaster"] = {
 	spawnLocation = {
 		"Keth (Act 2)",
 		"Ornate Chambers (Map)",
-		"Sel Khari Sanctuary  (Act 6)",
+		"Serpent Clan Stronghold (Act 2)",
 		"The Lost City (Act 2)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 1)",
@@ -4429,7 +4479,7 @@ minions["Metadata/Monsters/SerpentClanMonster/SerpentClanCaster"] = {
 -- Shade
 minions["Metadata/Monsters/VaalMonsters/Machinarium/Wraith/ProwlingShade"] = {
 	name = "Prowling Shade",
-	monsterTags = { "allows_inc_aoe", "caster", "Claw_onhit_audio", "cold_affinity", "fast_movement", "ghost", "ghost_blood", "melee", "not_str", "undead", },
+	monsterTags = { "allows_inc_aoe", "caster", "cold_affinity", "fast_movement", "ghost", "ghost_blood", "melee", "not_str", "Slice1HMetal_onhit_audio", "undead", },
 	life = 2.25,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.33,
@@ -4454,7 +4504,6 @@ minions["Metadata/Monsters/VaalMonsters/Machinarium/Wraith/ProwlingShade"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Jiquani's Sanctum (Act 3)",
-		"Kriar Peaks (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -4471,7 +4520,7 @@ minions["Metadata/Monsters/VaalMonsters/Machinarium/Wraith/ProwlingShade"] = {
 -- Terracotta Soldier
 minions["Metadata/Monsters/TerracottaGuardians/TerracottaGuardianSceptre"] = {
 	name = "Terracotta Soldier",
-	monsterTags = { "1HBluntMetal_onhit_audio", "construct", "melee", "not_dex", "not_int", "physical_affinity", "very_slow_movement", },
+	monsterTags = { "construct", "Mace1HMetal_onhit_audio", "melee", "not_dex", "not_int", "physical_affinity", "very_slow_movement", },
 	life = 1.54,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -4508,7 +4557,7 @@ minions["Metadata/Monsters/TerracottaGuardians/TerracottaGuardianSceptre"] = {
 
 minions["Metadata/Monsters/TerracottaGuardians/TerracottaGuardianSceptreAmbush__"] = {
 	name = "Terracotta Soldier",
-	monsterTags = { "1HBluntMetal_onhit_audio", "construct", "melee", "not_dex", "not_int", "physical_affinity", "very_slow_movement", },
+	monsterTags = { "construct", "Mace1HMetal_onhit_audio", "melee", "not_dex", "not_int", "physical_affinity", "very_slow_movement", },
 	extraFlags = {
 		recommendedSpectre = true,
 	},
@@ -4547,7 +4596,7 @@ minions["Metadata/Monsters/TerracottaGuardians/TerracottaGuardianSceptreAmbush__
 -- Twilight Order
 minions["Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldier"] = {
 	name = "Twilight Order Soldier",
-	monsterTags = { "1HSword_onhit_audio", "allows_inc_aoe", "cold_affinity", "human", "humanoid", "medium_movement", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "allows_inc_aoe", "cold_affinity", "human", "humanoid", "medium_movement", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", "Sword1H_onhit_audio", },
 	life = 1.1,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -4573,9 +4622,15 @@ minions["Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldier"] = {
 	spawnLocation = {
 		"Arastas (Act 4)",
 		"Cliffside (Map)",
+		"Enslavement Quarry (Act 5)",
+		"Neglected Lighthouse (Map)",
+		"Oriath Harbour (Act 5)",
 		"Snowfall (Map)",
+		"Square of the Saviour (Act 5)",
 		"The Excavation (Act 4)",
 		"Found in Maps",
+		"Treacherous Dig Site (Map)",
+		"Twilight Watchtower (Act 5)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -4591,16 +4646,16 @@ minions["Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldier"] = {
 
 minions["Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficer_"] = {
 	name = "Twilight Order Officer",
-	monsterTags = { "2HSharpMetal_onhit_audio", "allows_inc_aoe", "cold_affinity", "fast_movement", "human", "humanoid", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "allows_inc_aoe", "cold_affinity", "fast_movement", "human", "humanoid", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", "Sword2H_onhit_audio", },
 	life = 1.6,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.6,
 	fireResist = 0,
-	coldResist = 30,
+	coldResist = 0,
 	lightningResist = 0,
 	chaosResist = 0,
 	companionFireResist = 0,
-	companionColdResist = 30,
+	companionColdResist = 0,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
 	damage = 1.6,
@@ -4617,9 +4672,15 @@ minions["Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficer_"] = {
 	spawnLocation = {
 		"Arastas (Act 4)",
 		"Cliffside (Map)",
+		"Enslavement Quarry (Act 5)",
+		"Neglected Lighthouse (Map)",
+		"Oriath Harbour (Act 5)",
 		"Snowfall (Map)",
+		"Square of the Saviour (Act 5)",
 		"The Excavation (Act 4)",
 		"Found in Maps",
+		"Treacherous Dig Site (Map)",
+		"Twilight Watchtower (Act 5)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -4665,7 +4726,6 @@ minions["Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving"] = {
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Library of Kamasa (Act 3)",
-		"The Cuachic Vault (Act 6)",
 		"Found in Maps",
 		"Utzaal (Act 3)",
 	},
@@ -4684,7 +4744,7 @@ minions["Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestMale"] = {
 	name = "Blood Priest",
-	monsterTags = { "1HSword_onhit_audio", "allows_additional_projectiles", "allows_inc_aoe", "caster", "cultist", "fast_movement", "human", "humanoid", "not_str", "physical_affinity", "ranged", "red_blood", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "caster", "cultist", "fast_movement", "human", "humanoid", "not_str", "physical_affinity", "ranged", "red_blood", "Sword1H_onhit_audio", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.2,
@@ -4712,7 +4772,6 @@ minions["Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestMale"
 		"Aggorat (Act 3)",
 		"Lost Towers (Map)",
 		"Sealed Vault (Map)",
-		"The Cuachic Vault (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -4731,7 +4790,7 @@ minions["Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestMale"
 
 minions["Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestFemale"] = {
 	name = "Blood Priestess",
-	monsterTags = { "1HSword_onhit_audio", "allows_additional_projectiles", "allows_inc_aoe", "caster", "cultist", "fast_movement", "human", "humanoid", "not_int", "not_str", "physical_affinity", "ranged", "red_blood", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "caster", "cultist", "fast_movement", "human", "humanoid", "not_int", "not_str", "physical_affinity", "ranged", "red_blood", "Sword1H_onhit_audio", },
 	life = 1.98,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.15,
@@ -4758,7 +4817,6 @@ minions["Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestFemal
 		"Aggorat (Act 3)",
 		"Lost Towers (Map)",
 		"Sealed Vault (Map)",
-		"The Cuachic Vault (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -4852,7 +4910,6 @@ minions["Metadata/Monsters/Werewolves/WerewolfMoonClan1"] = {
 	spawnLocation = {
 		"Ogham Farmlands (Act 1)",
 		"Ogham Village (Act 1)",
-		"Stones of Serle (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -4888,7 +4945,6 @@ minions["Metadata/Monsters/Werewolves/WerewolfPack1"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Ogham Farmlands (Act 1)",
-		"Stones of Serle (Act 6)",
 		"The Ezomyte Megaliths (Map)",
 		"The Grelwood (Act 1)",
 		"Found in Maps",
@@ -4929,7 +4985,6 @@ minions["Metadata/Monsters/Werewolves/WerewolfProwler1"] = {
 	spawnLocation = {
 		"Ogham Farmlands (Act 1)",
 		"Ogham Village (Act 1)",
-		"Stones of Serle (Act 6)",
 		"The Ezomyte Megaliths (Map)",
 		"The Grelwood (Act 1)",
 		"Found in Maps",
@@ -4969,7 +5024,6 @@ minions["Metadata/Monsters/Werewolves/WerewolfProwlerRed1"] = {
 	companionReservation = 35.4,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Holten Estate (Act 6)",
 		"Ogham Manor (Act 1)",
 		"Found in Maps",
 	},
@@ -5009,7 +5063,6 @@ minions["Metadata/Monsters/Wolves/Wolf1"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Design (Lite) (Act 3)",
-		"Howling Caves (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -5046,12 +5099,10 @@ minions["Metadata/Monsters/Monkeys/MonkeyJungle"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Jungle Ruins (Act 3)",
-		"Kriar Peaks (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeedComboTEMP",
-		"ScavengerThrow",
 		"EASJungleMonkeyTaunt",
 	},
 	modList = {
@@ -5105,7 +5156,7 @@ minions["Metadata/Monsters/BloodChieftain/MonkeyChiefJungle"] = {
 
 minions["Metadata/Monsters/Spiker/Spiker3_"] = {
 	name = "Porcupine Goliath",
-	monsterTags = { "allows_additional_projectiles", "beast", "Claw_onhit_audio", "mammal_beast", "medium_movement", "melee", "monster_has_on_death_mechanic", "physical_affinity", "red_blood", "rodent_beast", },
+	monsterTags = { "allows_additional_projectiles", "beast", "mammal_beast", "medium_movement", "melee", "monster_has_on_death_mechanic", "physical_affinity", "red_blood", "rodent_beast", "Slice1HMetal_onhit_audio", },
 	life = 1.4,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -5128,8 +5179,6 @@ minions["Metadata/Monsters/Spiker/Spiker3_"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Deshar (Act 2)",
-		"Pools of Khatal (Act 6)",
-		"The Khari Crossing (Act 6)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 3)",
 	},
@@ -5146,7 +5195,7 @@ minions["Metadata/Monsters/Spiker/Spiker3_"] = {
 
 minions["Metadata/Monsters/Spiker/Spiker3SanctumTrial__"] = {
 	name = "Porcupine Goliath",
-	monsterTags = { "allows_additional_projectiles", "beast", "Claw_onhit_audio", "mammal_beast", "medium_movement", "melee", "monster_has_on_death_mechanic", "physical_affinity", "red_blood", "rodent_beast", "sanctum_monster", },
+	monsterTags = { "allows_additional_projectiles", "beast", "mammal_beast", "medium_movement", "melee", "monster_has_on_death_mechanic", "physical_affinity", "red_blood", "rodent_beast", "sanctum_monster", "Slice1HMetal_onhit_audio", },
 	life = 1.4,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -5169,8 +5218,6 @@ minions["Metadata/Monsters/Spiker/Spiker3SanctumTrial__"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Deshar (Act 2)",
-		"Pools of Khatal (Act 6)",
-		"The Khari Crossing (Act 6)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 3)",
 	},
@@ -5210,9 +5257,7 @@ minions["Metadata/Monsters/MudBurrower/BrambleBurrower"] = {
 	companionReservation = 47.4,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Ashen Forest (Act 6)",
 		"Hunting Grounds (Act 1)",
-		"Kriar Village (Act 6)",
 		"Found in Maps",
 		"Untainted Paradise (Map)",
 	},
@@ -5254,7 +5299,6 @@ minions["Metadata/Monsters/StonebackRhoa/BrambleRhoa"] = {
 	companionReservation = 34.2,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Ashen Forest (Act 6)",
 		"Hunting Grounds (Act 1)",
 		"Steaming Springs (Map)",
 		"Found in Maps",
@@ -5297,9 +5341,7 @@ minions["Metadata/Monsters/Wraith/WraithSpookyColdSpectre"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Cemetery of the Eternals (Act 1)",
-		"Howling Caves (Act 6)",
 		"Lofty Summit (Map)",
-		"Stones of Serle (Act 6)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 4)",
 	},
@@ -5342,7 +5384,6 @@ minions["Metadata/Monsters/Wraith/WraithSpookyLightningSpectre"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Mausoleum of the Praetor (Act 1)",
-		"Stones of Serle (Act 6)",
 		"Found in Maps",
 		"Willow (Map)",
 	},
@@ -5378,7 +5419,6 @@ minions["Metadata/Monsters/FungusZombie/FungusZombieMedium"] = {
 	companionReservation = 32.1,
 	monsterCategory = "Undead",
 	spawnLocation = {
-		"Ashen Forest (Act 6)",
 		"Decay (Map)",
 		"Lost Catacombs (Act 1)",
 		"The Grelwood (Act 1)",
@@ -5420,7 +5460,6 @@ minions["Metadata/Monsters/FungusZombie/FungusZombieFungalmancer"] = {
 	companionReservation = 42.3,
 	monsterCategory = "Undead",
 	spawnLocation = {
-		"Ashen Forest (Act 6)",
 		"Decay (Map)",
 		"Lost Catacombs (Act 1)",
 		"Seepage (Map)",
@@ -5501,7 +5540,6 @@ minions["Metadata/Monsters/MudGolem/SandGolem"] = {
 	spawnLocation = {
 		"Deserted (Map)",
 		"Keth (Act 2)",
-		"The Khari Crossing (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -5629,7 +5667,7 @@ minions["Metadata/Monsters/Urchins/SlingUrchin1"] = {
 
 minions["Metadata/Monsters/Hags/UrchinHag1"] = {
 	name = "Vile Hag",
-	monsterTags = { "allows_inc_aoe", "caster", "Claw_onhit_audio", "fire_affinity", "humanoid", "melee", "monster_barely_moves", "monster_summons_adds", "not_dex", "not_str", "raises_dead", "red_blood", "very_slow_movement", },
+	monsterTags = { "allows_inc_aoe", "caster", "fire_affinity", "humanoid", "melee", "monster_barely_moves", "monster_summons_adds", "not_dex", "not_str", "raises_dead", "red_blood", "Slice1HMetal_onhit_audio", "very_slow_movement", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.1,
@@ -5695,7 +5733,6 @@ minions["Metadata/Monsters/Hags/TrenchHag"] = {
 	companionReservation = 42.3,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
-		"Glacial Tarn (Act 6)",
 		"The Drowned City (Act 3)",
 		"Found in Maps",
 	},
@@ -5713,7 +5750,7 @@ minions["Metadata/Monsters/Hags/TrenchHag"] = {
 
 minions["Metadata/Monsters/HuhuGrub/HuhuGrubLarvaeSpectre"] = {
 	name = "Flesh Larva",
-	monsterTags = { "beast", "insect", "melee", "physical_affinity", "ranged", "red_blood", "slow_movement", "Stab_onhit_audio", },
+	monsterTags = { "beast", "insect", "melee", "physical_affinity", "ranged", "red_blood", "slow_movement", "Stab1HMetal_onhit_audio", },
 	life = 0.6,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -5740,7 +5777,6 @@ minions["Metadata/Monsters/HuhuGrub/HuhuGrubLarvaeSpectre"] = {
 		"Lightless Passage (Act 2)",
 		"Lightless Void",
 		"Mud Burrow (Act 1)",
-		"Pools of Khatal (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -5752,7 +5788,7 @@ minions["Metadata/Monsters/HuhuGrub/HuhuGrubLarvaeSpectre"] = {
 
 minions["Metadata/Monsters/Stalker/Stalker"] = {
 	name = "Hungering Stalker",
-	monsterTags = { "Claw_onhit_audio", "demon", "fast_movement", "humanoid", "mammal_beast", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "very_fast_movement", },
+	monsterTags = { "demon", "fast_movement", "humanoid", "mammal_beast", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", "very_fast_movement", },
 	life = 0.8,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.4,
@@ -5776,7 +5812,7 @@ minions["Metadata/Monsters/Stalker/Stalker"] = {
 	monsterCategory = "Demon",
 	spawnLocation = {
 		"Cemetery of the Eternals (Act 1)",
-		"Holten (Act 6)",
+		"Oriath Harbour (Act 5)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeedComboTEMP",
@@ -5818,7 +5854,6 @@ minions["Metadata/Monsters/BloodMonsters/BloodCourtesan1"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Bloodwood (Map)",
-		"Holten Estate (Act 6)",
 		"Mausoleum of the Praetor (Act 1)",
 		"Ogham Manor (Act 1)",
 		"The Manor Ramparts (Act 1)",
@@ -5864,7 +5899,6 @@ minions["Metadata/Monsters/BloodMonsters/BloodCarrier1"] = {
 	companionReservation = 31.2,
 	monsterCategory = "Demon",
 	spawnLocation = {
-		"Holten Estate (Act 6)",
 		"Ogham Manor (Act 1)",
 		"The Manor Ramparts (Act 1)",
 		"Found in Maps",
@@ -5906,7 +5940,6 @@ minions["Metadata/Monsters/BloodMonsters/BloodCretin1"] = {
 	monsterCategory = "Demon",
 	spawnLocation = {
 		"Bloodwood (Map)",
-		"Holten Estate (Act 6)",
 		"Mausoleum of the Praetor (Act 1)",
 		"Ogham Manor (Act 1)",
 		"Ogham Village (Act 1)",
@@ -5950,7 +5983,6 @@ minions["Metadata/Monsters/BloodMonsters/BloodCollector1__"] = {
 	monsterCategory = "Demon",
 	spawnLocation = {
 		"Bloodwood (Map)",
-		"Holten Estate (Act 6)",
 		"Ogham Manor (Act 1)",
 		"Ogham Village (Act 1)",
 		"The Manor Ramparts (Act 1)",
@@ -5969,7 +6001,7 @@ minions["Metadata/Monsters/BloodMonsters/BloodCollector1__"] = {
 
 minions["Metadata/Monsters/Knight/DeathKnight1"] = {
 	name = "Death Knight",
-	monsterTags = { "2HSharpMetal_onhit_audio", "allows_inc_aoe", "construct", "humanoid", "melee", "monster_barely_moves", "not_dex", "not_int", "physical_affinity", "very_slow_movement", },
+	monsterTags = { "allows_inc_aoe", "construct", "humanoid", "melee", "monster_barely_moves", "not_dex", "not_int", "physical_affinity", "Sword2H_onhit_audio", "very_slow_movement", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.8,
@@ -5994,11 +6026,9 @@ minions["Metadata/Monsters/Knight/DeathKnight1"] = {
 	monsterCategory = "Construct",
 	spawnLocation = {
 		"Cemetery of the Eternals (Act 1)",
-		"Holten (Act 6)",
 		"Necropolis (Map)",
 		"The Manor Ramparts (Act 1)",
 		"Found in Maps",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"DeathKnightSlamEAA",
@@ -6011,7 +6041,7 @@ minions["Metadata/Monsters/Knight/DeathKnight1"] = {
 
 minions["Metadata/Monsters/Knight/DeathKnightNecropolisElite"] = {
 	name = "Death Knight",
-	monsterTags = { "2HSharpMetal_onhit_audio", "allows_inc_aoe", "construct", "humanoid", "melee", "monster_barely_moves", "not_dex", "not_int", "physical_affinity", "very_slow_movement", },
+	monsterTags = { "allows_inc_aoe", "construct", "humanoid", "melee", "monster_barely_moves", "not_dex", "not_int", "physical_affinity", "Sword2H_onhit_audio", "very_slow_movement", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.8,
@@ -6036,11 +6066,9 @@ minions["Metadata/Monsters/Knight/DeathKnightNecropolisElite"] = {
 	monsterCategory = "Construct",
 	spawnLocation = {
 		"Cemetery of the Eternals (Act 1)",
-		"Holten (Act 6)",
 		"Necropolis (Map)",
 		"The Manor Ramparts (Act 1)",
 		"Found in Maps",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"DeathKnightSlamEAA",
@@ -6055,7 +6083,7 @@ minions["Metadata/Monsters/Knight/DeathKnightNecropolisElite"] = {
 
 minions["Metadata/Monsters/Gargoyle/GargoyleGolemRed"] = {
 	name = "Gargoyle Demon",
-	monsterTags = { "1HSword_onhit_audio", "construct", "melee", "not_dex", "not_int", "physical_affinity", "slow_movement", "stone_construct", },
+	monsterTags = { "construct", "melee", "not_dex", "not_int", "physical_affinity", "slow_movement", "stone_construct", "Sword1H_onhit_audio", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 1,
@@ -6074,13 +6102,13 @@ minions["Metadata/Monsters/Gargoyle/GargoyleGolemRed"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
-	weaponType2 = "Shield",
 	baseMovementSpeed = 23,
 	spectreReservation = 84,
 	companionReservation = 42.3,
 	monsterCategory = "Construct",
 	spawnLocation = {
-		"Holten (Act 6)",
+		"Crimson Cemetery (Act 1)",
+		"Noble Necropolis (Map)",
 		"The Manor Ramparts (Act 1)",
 		"Found in Maps",
 	},
@@ -6096,7 +6124,7 @@ minions["Metadata/Monsters/Gargoyle/GargoyleGolemRed"] = {
 
 minions["Metadata/Monsters/Mercenary/Infected/InfectedMercenaryAxe__"] = {
 	name = "Decrepit Mercenary",
-	monsterTags = { "1HAxe_onhit_audio", "melee", "not_dex", "not_int", "physical_affinity", "slow_movement", "undead", "zombie", },
+	monsterTags = { "Axe1HMetal_onhit_audio", "melee", "not_dex", "not_int", "physical_affinity", "slow_movement", "undead", "zombie", },
 	life = 1.2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -6121,6 +6149,8 @@ minions["Metadata/Monsters/Mercenary/Infected/InfectedMercenaryAxe__"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Bastille (Map)",
+		"Corrupted Hamlet (Act 1)",
+		"Defiled Village (Map)",
 		"Farmlands Hideout (Map)",
 		"Grimhaven (Map)",
 		"Ogham Farmlands (Act 1)",
@@ -6164,7 +6194,6 @@ minions["Metadata/Monsters/Crow/CrowCarrion"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Ogham Farmlands (Act 1)",
-		"Scorched Farmlands (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -6201,7 +6230,6 @@ minions["Metadata/Monsters/BrambleHulk/BrambleHulk1"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Hunting Grounds (Act 1)",
-		"Kriar Village (Act 6)",
 		"Found in Maps",
 		"Untainted Paradise (Map)",
 	},
@@ -6242,7 +6270,6 @@ minions["Metadata/Monsters/Ghouls/GhoulCommander"] = {
 	companionReservation = 34.8,
 	monsterCategory = "Demon",
 	spawnLocation = {
-		"Holten (Act 6)",
 		"Mausoleum of the Praetor (Act 1)",
 	},
 	skillList = {
@@ -6281,8 +6308,9 @@ minions["Metadata/Monsters/Ghouls/Ghoul"] = {
 	companionReservation = 26.7,
 	monsterCategory = "Demon",
 	spawnLocation = {
-		"Holten (Act 6)",
+		"Crimson Cemetery (Act 1)",
 		"Mausoleum of the Praetor (Act 1)",
+		"Noble Necropolis (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -6316,7 +6344,6 @@ minions["Metadata/Monsters/Zombies/Fungal/FungalArtillery1__"] = {
 	companionReservation = 32.7,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Ashen Forest (Act 6)",
 		"Decay (Map)",
 		"Lost Catacombs (Act 1)",
 		"Seepage (Map)",
@@ -6398,7 +6425,6 @@ minions["Metadata/Monsters/Wretches/StatueWretch"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Cemetery of the Eternals (Act 1)",
-		"Holten (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -6436,7 +6462,6 @@ minions["Metadata/Monsters/Wretches/StatueWretchElite"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Cemetery of the Eternals (Act 1)",
-		"Holten (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -6515,7 +6540,7 @@ minions["Metadata/Monsters/BoneStalker/TombStalker1"] = {
 	companionReservation = 36.6,
 	monsterCategory = "Construct",
 	spawnLocation = {
-		"Sel Khari Sanctuary  (Act 6)",
+		"Serpent Clan Stronghold (Act 2)",
 		"Found in Maps",
 		"Tomb of the Consort (Act 1)",
 	},
@@ -6556,7 +6581,6 @@ minions["Metadata/Monsters/Sentinels/TendrilSentinel1__"] = {
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Derelict Mansion (Map)",
-		"Holten Estate (Act 6)",
 		"Ogham Manor (Act 1)",
 		"Found in Maps",
 	},
@@ -6636,7 +6660,6 @@ minions["Metadata/Monsters/Wolves/FungalWolf1_"] = {
 	companionReservation = 30,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Ashen Forest (Act 6)",
 		"Lost Catacombs (Act 1)",
 		"The Grim Tangle (Act 1)",
 		"Found in Maps",
@@ -6677,7 +6700,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonUnarmed"] = {
 		"Cemetery of the Eternals (Act 1)",
 		"Crypt (Map)",
 		"Epitaph (Map)",
-		"Holten (Act 6)",
 		"Lofty Summit (Map)",
 		"Mausoleum of the Praetor (Act 1)",
 		"Necropolis (Map)",
@@ -6685,7 +6707,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonUnarmed"] = {
 		"Found in Maps",
 		"Tomb of the Consort (Act 1)",
 		"Willow (Map)",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -6724,7 +6745,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonUnarmedHusbandWife"] = {
 		"Cemetery of the Eternals (Act 1)",
 		"Crypt (Map)",
 		"Epitaph (Map)",
-		"Holten (Act 6)",
 		"Lofty Summit (Map)",
 		"Mausoleum of the Praetor (Act 1)",
 		"Necropolis (Map)",
@@ -6732,7 +6752,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonUnarmedHusbandWife"] = {
 		"Found in Maps",
 		"Tomb of the Consort (Act 1)",
 		"Willow (Map)",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -6772,7 +6791,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonUnarmedStance2"] = {
 		"Cemetery of the Eternals (Act 1)",
 		"Crypt (Map)",
 		"Epitaph (Map)",
-		"Holten (Act 6)",
 		"Lofty Summit (Map)",
 		"Mausoleum of the Praetor (Act 1)",
 		"Necropolis (Map)",
@@ -6780,7 +6798,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonUnarmedStance2"] = {
 		"Found in Maps",
 		"Tomb of the Consort (Act 1)",
 		"Willow (Map)",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -6793,7 +6810,7 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonUnarmedStance2"] = {
 
 minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSword__"] = {
 	name = "Risen Rattler",
-	monsterTags = { "1HSword_onhit_audio", "melee", "monster_barely_moves", "physical_affinity", "skeleton", "undead", "very_slow_movement", },
+	monsterTags = { "melee", "monster_barely_moves", "physical_affinity", "skeleton", "Sword1H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -6820,7 +6837,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSword__"] = {
 		"Cemetery of the Eternals (Act 1)",
 		"Crypt (Map)",
 		"Epitaph (Map)",
-		"Holten (Act 6)",
 		"Lofty Summit (Map)",
 		"Mausoleum of the Praetor (Act 1)",
 		"Necropolis (Map)",
@@ -6828,7 +6844,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSword__"] = {
 		"Found in Maps",
 		"Tomb of the Consort (Act 1)",
 		"Willow (Map)",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -6841,7 +6856,7 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSword__"] = {
 
 minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSwordHusbandWife"] = {
 	name = "Risen Rattler",
-	monsterTags = { "1HSword_onhit_audio", "melee", "monster_barely_moves", "physical_affinity", "skeleton", "undead", "very_slow_movement", },
+	monsterTags = { "melee", "monster_barely_moves", "physical_affinity", "skeleton", "Sword1H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -6868,7 +6883,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSwordHusbandWife"
 		"Cemetery of the Eternals (Act 1)",
 		"Crypt (Map)",
 		"Epitaph (Map)",
-		"Holten (Act 6)",
 		"Lofty Summit (Map)",
 		"Mausoleum of the Praetor (Act 1)",
 		"Necropolis (Map)",
@@ -6876,7 +6890,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSwordHusbandWife"
 		"Found in Maps",
 		"Tomb of the Consort (Act 1)",
 		"Willow (Map)",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -6890,7 +6903,7 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSwordHusbandWife"
 
 minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSwordShield"] = {
 	name = "Risen Rattler",
-	monsterTags = { "1HSword_onhit_audio", "melee", "monster_barely_moves", "monster_blocks_damage", "physical_affinity", "skeleton", "undead", "very_slow_movement", },
+	monsterTags = { "melee", "monster_barely_moves", "monster_blocks_damage", "physical_affinity", "skeleton", "Sword1H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -6908,7 +6921,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSwordShield"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
-	weaponType2 = "Shield",
 	baseMovementSpeed = 11,
 	spectreReservation = 50,
 	companionReservation = 30,
@@ -6918,7 +6930,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSwordShield"] = {
 		"Cemetery of the Eternals (Act 1)",
 		"Crypt (Map)",
 		"Epitaph (Map)",
-		"Holten (Act 6)",
 		"Lofty Summit (Map)",
 		"Mausoleum of the Praetor (Act 1)",
 		"Necropolis (Map)",
@@ -6926,7 +6937,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSwordShield"] = {
 		"Found in Maps",
 		"Tomb of the Consort (Act 1)",
 		"Willow (Map)",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -6941,7 +6951,7 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSwordShield"] = {
 
 minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSwordShieldHusbandWife"] = {
 	name = "Risen Rattler",
-	monsterTags = { "1HSword_onhit_audio", "melee", "monster_barely_moves", "monster_blocks_damage", "physical_affinity", "skeleton", "undead", "very_slow_movement", },
+	monsterTags = { "melee", "monster_barely_moves", "monster_blocks_damage", "physical_affinity", "skeleton", "Sword1H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -6959,7 +6969,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSwordShieldHusban
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
-	weaponType2 = "Shield",
 	baseMovementSpeed = 11,
 	spectreReservation = 50,
 	companionReservation = 30,
@@ -6969,7 +6978,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSwordShieldHusban
 		"Cemetery of the Eternals (Act 1)",
 		"Crypt (Map)",
 		"Epitaph (Map)",
-		"Holten (Act 6)",
 		"Lofty Summit (Map)",
 		"Mausoleum of the Praetor (Act 1)",
 		"Necropolis (Map)",
@@ -6977,7 +6985,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSwordShieldHusban
 		"Found in Maps",
 		"Tomb of the Consort (Act 1)",
 		"Willow (Map)",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -7020,7 +7027,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonBowHusbandWife"] = {
 		"Cemetery of the Eternals (Act 1)",
 		"Crypt (Map)",
 		"Epitaph (Map)",
-		"Holten (Act 6)",
 		"Lofty Summit (Map)",
 		"Mausoleum of the Praetor (Act 1)",
 		"Necropolis (Map)",
@@ -7028,7 +7034,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonBowHusbandWife"] = {
 		"Found in Maps",
 		"Tomb of the Consort (Act 1)",
 		"Willow (Map)",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeedBow",
@@ -7069,7 +7074,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonCasterColdHusbandWife"] 
 		"Cemetery of the Eternals (Act 1)",
 		"Crypt (Map)",
 		"Epitaph (Map)",
-		"Holten (Act 6)",
 		"Lofty Summit (Map)",
 		"Mausoleum of the Praetor (Act 1)",
 		"Necropolis (Map)",
@@ -7077,7 +7081,6 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonCasterColdHusbandWife"] 
 		"Found in Maps",
 		"Tomb of the Consort (Act 1)",
 		"Willow (Map)",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"MPSBasicSkeletonProjectileCold",
@@ -7117,7 +7120,6 @@ minions["Metadata/Monsters/SnakeFlowerMan/BloomSerpent1"] = {
 	spawnLocation = {
 		"Blooming Field (Map)",
 		"Chimeral Wetlands (Act 3)",
-		"Kriar Village (Act 6)",
 		"The Red Vale (Act 1)",
 		"Found in Maps",
 	},
@@ -7132,7 +7134,7 @@ minions["Metadata/Monsters/SnakeFlowerMan/BloomSerpent1"] = {
 
 minions["Metadata/Monsters/Zombies/Farmer/FarmerZombieMedium"] = {
 	name = "Risen Farmhand",
-	monsterTags = { "1HAxe_onhit_audio", "melee", "physical_affinity", "undead", "very_slow_movement", "zombie", },
+	monsterTags = { "Axe1HMetal_onhit_audio", "melee", "physical_affinity", "undead", "very_slow_movement", "zombie", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -7158,7 +7160,6 @@ minions["Metadata/Monsters/Zombies/Farmer/FarmerZombieMedium"] = {
 		"Farmlands Hideout (Map)",
 		"Ogham Farmlands (Act 1)",
 		"Plantation (Map)",
-		"Scorched Farmlands (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -7196,7 +7197,6 @@ minions["Metadata/Monsters/Zombies/Burned/BurnedLumberjackUnarmed"] = {
 	spawnLocation = {
 		"Inferno (Map)",
 		"Ogham Village (Act 1)",
-		"Scorched Farmlands (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -7234,7 +7234,6 @@ minions["Metadata/Monsters/Monkeys/Bramble/BrambleMonkey1"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Hunting Grounds (Act 1)",
-		"Kriar Village (Act 6)",
 		"Found in Maps",
 		"Untainted Paradise (Map)",
 	},
@@ -7274,11 +7273,9 @@ minions["Metadata/Monsters/RisenArbalest__"] = {
 	spawnLocation = {
 		"Buried Shrines (Act 2)",
 		"Marrow (Map)",
-		"Qimah (Act 6)",
 		"Rustbowl (Map)",
-		"Sel Khari Sanctuary  (Act 6)",
+		"Serpent Clan Stronghold (Act 2)",
 		"The Ezomyte Megaliths (Map)",
-		"The Khari Crossing (Act 6)",
 		"The Lost City (Act 2)",
 		"The Red Vale (Act 1)",
 		"Found in Maps",
@@ -7366,7 +7363,7 @@ minions["Metadata/Monsters/FaridunLizards/FaridunLizard_"] = {
 	companionReservation = 31.2,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Pools of Khatal (Act 6)",
+		"Raucous Menagerie (Map)",
 		"The Dreadnought's Wake (Act 2)",
 		"Found in Maps",
 	},
@@ -7617,7 +7614,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/MercurialArmour/MercurialArmourCa
 
 minions["Metadata/Monsters/LeagueExpeditionNew/MercurialArmour/MercurialArmourAxeShield"] = {
 	name = "Unearthed Soldier",
-	monsterTags = { "2HSharpMetal_onhit_audio", "cleaving_weapon", "construct", "has_one_hand_axe", "has_one_handed_melee", "medium_movement", "melee", "metal_armour", "not_dex", "not_int", "physical_affinity", "ranged", "undead", "ward_armour", },
+	monsterTags = { "cleaving_weapon", "construct", "has_one_hand_axe", "has_one_handed_melee", "medium_movement", "melee", "metal_armour", "not_dex", "not_int", "physical_affinity", "ranged", "Sword2H_onhit_audio", "undead", "ward_armour", },
 	life = 1.3,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -7636,7 +7633,6 @@ minions["Metadata/Monsters/LeagueExpeditionNew/MercurialArmour/MercurialArmourAx
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Axe",
-	weaponType2 = "Shield",
 	baseMovementSpeed = 37,
 	spectreReservation = 60,
 	companionReservation = 34.2,
@@ -7704,7 +7700,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Urchin/ExpeditionUrchin"] = {
 }
 
 minions["Metadata/Monsters/LeagueExpeditionNew/Arbalest/ExpeditionArbalest"] = {
-	name = "Black Scythe Arbalist",
+	name = "Black Scythe Arbalest",
 	monsterTags = { "allows_additional_projectiles", "bone_armour", "bones", "cold_affinity", "fire_affinity", "humanoid", "is_unarmed", "not_dex", "not_int", "puncturing_weapon", "ranged", "skeleton", "Unarmed_onhit_audio", "undead", "very_slow_movement", },
 	extraFlags = {
 		recommendedSpectre = true,
@@ -7752,7 +7748,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Arbalest/ExpeditionArbalest"] = {
 
 minions["Metadata/Monsters/LeagueExpeditionNew/DeathKnight/ExpeditionDeathKnight"] = {
 	name = "Knight of the Sun",
-	monsterTags = { "2HBluntWood_onhit_audio", "humanoid", "not_dex", "not_int", "undead", "very_slow_movement", "ward_armour", },
+	monsterTags = { "humanoid", "Mace2HWood_onhit_audio", "not_dex", "not_int", "undead", "very_slow_movement", "ward_armour", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.8,
@@ -7955,7 +7951,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/RatMonster/ExpeditionRat"] = {
 
 minions["Metadata/Monsters/LeagueExpeditionNew/ScytheHand/ExpeditionScytheHand_"] = {
 	name = "Black Scythe Mercenary",
-	monsterTags = { "1HSword_onhit_audio", "flesh_armour", "is_unarmed", "melee", "not_dex", "not_int", "physical_affinity", "slashing_weapon", "undead", "very_slow_movement", "ward_armour", },
+	monsterTags = { "flesh_armour", "is_unarmed", "melee", "not_dex", "not_int", "physical_affinity", "slashing_weapon", "Sword1H_onhit_audio", "undead", "very_slow_movement", "ward_armour", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.4,
@@ -8024,8 +8020,9 @@ minions["Metadata/Monsters/TwigMonsters/canopy/TwigMonster"] = {
 	monsterCategory = "Construct",
 	spawnLocation = {
 		"Freythorn (Act 1)",
+		"Menacing Ritual Site (Act 3)",
+		"Ominous Altar (Map)",
 		"Slash (Map)",
-		"Stones of Serle (Act 6)",
 		"The Ezomyte Megaliths (Map)",
 		"Found in Maps",
 	},
@@ -8105,7 +8102,6 @@ minions["Metadata/Monsters/DemonSpiders/MeleeSpider"] = {
 	companionReservation = 28.2,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Ashen Forest (Act 6)",
 		"Skull of the Titan (Act 2)",
 		"Spider Woods (Map)",
 		"Found in Maps",
@@ -8123,7 +8119,7 @@ minions["Metadata/Monsters/DemonSpiders/MeleeSpider"] = {
 }
 
 minions["Metadata/Monsters/DemonSpiders/SpiderSabre"] = {
-	name = "Sabre Spider",
+	name = "Cinder Spider",
 	monsterTags = { "beast", "cannot_be_monolith", "melee", "physical_affinity", "spider", "Unarmed_onhit_audio", "very_slow_movement", },
 	life = 0.9,
 	baseDamageIgnoresAttackSpeed = true,
@@ -8146,9 +8142,9 @@ minions["Metadata/Monsters/DemonSpiders/SpiderSabre"] = {
 	companionReservation = 28.2,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Ashen Forest (Act 6)",
+		"Deshar (Act 2)",
 		"Mastodon Badlands (Act 2)",
-		"The Khari Crossing (Act 6)",
+		"The Undercroft (Act 5)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -8159,6 +8155,7 @@ minions["Metadata/Monsters/DemonSpiders/SpiderSabre"] = {
 		"MeleeAtAnimationSpeed",
 		"EGSabreSpiderEmerge",
 		"DTTSabreSpiderLeap",
+		"GASabreSpiderLeap",
 	},
 	modList = {
 		mod("StunDuration", "OVERRIDE", 2.466, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2466]
@@ -8229,7 +8226,6 @@ minions["Metadata/Monsters/RamGiant/RamGiantQuarry"] = {
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Mawdun Quarry (Act 2)",
-		"The Galai Gates (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -8272,7 +8268,6 @@ minions["Metadata/Monsters/RamGiant/RottingRamGiant_"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Cenotes (Map)",
-		"Pools of Khatal (Act 6)",
 		"Sandswept Marsh (Act 3)",
 		"Found in Maps",
 		"Vastiri Outskirts (Act 2)",
@@ -8353,7 +8348,6 @@ minions["Metadata/Monsters/MaggotHusks/MaggotHusk"] = {
 	companionReservation = 30,
 	monsterCategory = "Undead",
 	spawnLocation = {
-		"Pools of Khatal (Act 6)",
 		"Found in Maps",
 		"Vastiri Outskirts (Act 2)",
 	},
@@ -8369,7 +8363,7 @@ minions["Metadata/Monsters/MaggotHusks/MaggotHusk"] = {
 
 minions["Metadata/Monsters/SerpentClanMonster/SerpentClan1"] = {
 	name = "Serpent Clan",
-	monsterTags = { "allows_inc_aoe", "Claw_onhit_audio", "fast_movement", "humanoid", "melee", "monster_applies_poison", "physical_affinity", "reptile_beast", },
+	monsterTags = { "allows_inc_aoe", "fast_movement", "humanoid", "melee", "monster_applies_poison", "physical_affinity", "reptile_beast", "Slice1HMetal_onhit_audio", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -8392,8 +8386,10 @@ minions["Metadata/Monsters/SerpentClanMonster/SerpentClan1"] = {
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Keth (Act 2)",
+		"Lazarin Castle",
 		"Ornate Chambers (Map)",
-		"Sel Khari Sanctuary  (Act 6)",
+		"Serpent Clan Stronghold (Act 2)",
+		"Serpent Territory (Map)",
 		"The Lost City (Act 2)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 1)",
@@ -8481,7 +8477,6 @@ minions["Metadata/Monsters/HyenaMonster/HyenaMonster"] = {
 	spawnLocation = {
 		"Mesa (Map)",
 		"Precursor Tower (Map)",
-		"Qimah (Act 6)",
 		"Savannah (Map)",
 		"The Bone Pits (Act 2)",
 		"Found in Maps",
@@ -8526,7 +8521,6 @@ minions["Metadata/Monsters/HyenaMonster/HyenaCentaurSpear"] = {
 	spawnLocation = {
 		"Mesa (Map)",
 		"Precursor Tower (Map)",
-		"Qimah (Act 6)",
 		"Savannah (Map)",
 		"The Bone Pits (Act 2)",
 		"Found in Maps",
@@ -8573,7 +8567,6 @@ minions["Metadata/Monsters/VultureRegurgitator/VultureRegurgitator_"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Deshar (Act 2)",
-		"The Khari Crossing (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -8621,7 +8614,6 @@ minions["Metadata/Monsters/VultureZombie/VultureDemonSpectre"] = {
 		"Deshar (Act 2)",
 		"Secluded Temple",
 		"Shrike Island (Act 4)",
-		"The Khari Crossing (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -8659,7 +8651,6 @@ minions["Metadata/Monsters/SandLeaper02/DesertLeaper1_"] = {
 	companionReservation = 23.1,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"The Khari Crossing (Act 6)",
 		"Found in Maps",
 		"Vastiri Outskirts (Act 2)",
 	},
@@ -8682,7 +8673,7 @@ minions["Metadata/Monsters/SandLeaper02/DesertLeaper1_"] = {
 
 minions["Metadata/Monsters/SkeletonGolemancer/SkeletonGolemancer"] = {
 	name = "Dread Servant",
-	monsterTags = { "1HBluntWood_onhit_audio", "allows_additional_projectiles", "bones", "caster", "fire_affinity", "medium_movement", "monster_barely_moves", "monster_summons_adds", "not_dex", "physical_affinity", "raises_dead", "skeleton", "undead", },
+	monsterTags = { "allows_additional_projectiles", "bones", "caster", "fire_affinity", "Mace1HWood_onhit_audio", "medium_movement", "monster_barely_moves", "monster_summons_adds", "not_dex", "physical_affinity", "raises_dead", "skeleton", "undead", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.2,
@@ -8755,8 +8746,7 @@ minions["Metadata/Monsters/SandGolemancer/SandGolemancer"] = {
 	spawnLocation = {
 		"Deserted (Map)",
 		"Keth (Act 2)",
-		"Sel Khari Sanctuary  (Act 6)",
-		"The Khari Crossing (Act 6)",
+		"Serpent Clan Stronghold (Act 2)",
 		"Found in Maps",
 		"Traitor's Passage (Act 2)",
 		"Trial of the Sekhemas (Floor 2)",
@@ -8805,7 +8795,6 @@ minions["Metadata/Monsters/MarAcolyte/MarAcolyte"] = {
 		"Buried Shrines (Act 2)",
 		"Channel (Map)",
 		"Marrow (Map)",
-		"Qimah (Act 6)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 2)",
 	},
@@ -8821,7 +8810,7 @@ minions["Metadata/Monsters/MarAcolyte/MarAcolyte"] = {
 
 minions["Metadata/Monsters/WingedFiend/WingedFiend"] = {
 	name = "Winged Fiend",
-	monsterTags = { "allows_additional_projectiles", "beast", "Claw_onhit_audio", "flying", "melee", "monster_applies_poison", "not_int", "not_str", "physical_affinity", "ranged", "red_blood", "very_slow_movement", },
+	monsterTags = { "allows_additional_projectiles", "beast", "flying", "melee", "monster_applies_poison", "not_int", "not_str", "physical_affinity", "ranged", "red_blood", "Slice1HMetal_onhit_audio", "very_slow_movement", },
 	life = 0.8,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.5,
@@ -8845,7 +8834,6 @@ minions["Metadata/Monsters/WingedFiend/WingedFiend"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Alpine Ridge (Map)",
-		"Qimah (Act 6)",
 		"The Spires of Deshar (Act 2)",
 		"Found in Maps",
 	},
@@ -8883,9 +8871,9 @@ minions["Metadata/Monsters/SkeletonSnake"] = {
 	companionReservation = 30,
 	monsterCategory = "Undead",
 	spawnLocation = {
+		"Lost Men Ritual Site (Act 4)",
 		"Mastodon Badlands (Act 2)",
 		"Penitentiary (Map)",
-		"Qimah (Act 6)",
 		"The Bone Pits (Act 2)",
 		"Found in Maps",
 		"Wayward Isle (Map)",
@@ -8924,10 +8912,9 @@ minions["Metadata/Monsters/PitifulFabrications/PitifulFabrication01"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Freythorn (Act 1)",
+		"Lost Men Ritual Site (Act 4)",
 		"Mastodon Badlands (Act 2)",
-		"Qimah (Act 6)",
-		"Scorched Farmlands (Act 6)",
-		"Sel Khari Sanctuary  (Act 6)",
+		"Serpent Clan Stronghold (Act 2)",
 		"The Bone Pits (Act 2)",
 		"Found in Maps",
 		"Wayward Isle (Map)",
@@ -8968,10 +8955,9 @@ minions["Metadata/Monsters/PitifulFabrications/Canopy/PitifulFabrication02"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Freythorn (Act 1)",
+		"Lost Men Ritual Site (Act 4)",
 		"Mastodon Badlands (Act 2)",
-		"Qimah (Act 6)",
-		"Scorched Farmlands (Act 6)",
-		"Sel Khari Sanctuary  (Act 6)",
+		"Serpent Clan Stronghold (Act 2)",
 		"The Bone Pits (Act 2)",
 		"Found in Maps",
 		"Wayward Isle (Map)",
@@ -9017,10 +9003,9 @@ minions["Metadata/Monsters/PitifulFabrications/PitifulFabrication02"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Freythorn (Act 1)",
+		"Lost Men Ritual Site (Act 4)",
 		"Mastodon Badlands (Act 2)",
-		"Qimah (Act 6)",
-		"Scorched Farmlands (Act 6)",
-		"Sel Khari Sanctuary  (Act 6)",
+		"Serpent Clan Stronghold (Act 2)",
 		"The Bone Pits (Act 2)",
 		"Found in Maps",
 		"Wayward Isle (Map)",
@@ -9060,10 +9045,9 @@ minions["Metadata/Monsters/PitifulFabrications/PitifulFabrication03_"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Freythorn (Act 1)",
+		"Lost Men Ritual Site (Act 4)",
 		"Mastodon Badlands (Act 2)",
-		"Qimah (Act 6)",
-		"Scorched Farmlands (Act 6)",
-		"Sel Khari Sanctuary  (Act 6)",
+		"Serpent Clan Stronghold (Act 2)",
 		"The Bone Pits (Act 2)",
 		"Found in Maps",
 		"Wayward Isle (Map)",
@@ -9100,6 +9084,7 @@ minions["Metadata/Monsters/Skeletons/TitanGrotto/SkeletonTitanGrottoUnarmed_"] =
 	companionReservation = 30,
 	monsterCategory = "Undead",
 	spawnLocation = {
+		"Ashlands (Map)",
 		"The Titan Grotto (Act 2)",
 		"Found in Maps",
 	},
@@ -9137,6 +9122,7 @@ minions["Metadata/Monsters/Skeletons/TitanGrotto/SkeletonTitanGrottoSword_"] = {
 	companionReservation = 30,
 	monsterCategory = "Undead",
 	spawnLocation = {
+		"Ashlands (Map)",
 		"The Titan Grotto (Act 2)",
 		"Found in Maps",
 	},
@@ -9173,6 +9159,7 @@ minions["Metadata/Monsters/Skeletons/TitanGrotto/SkeletonTitanGrottoCaster"] = {
 	companionReservation = 30,
 	monsterCategory = "Undead",
 	spawnLocation = {
+		"Ashlands (Map)",
 		"The Titan Grotto (Act 2)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 4)",
@@ -9216,7 +9203,6 @@ minions["Metadata/Monsters/PorcupineAnt/PorcupineAntSmall"] = {
 		"Confluence (Map)",
 		"Deshar (Act 2)",
 		"The Dreadnought's Wake (Act 2)",
-		"The Khari Crossing (Act 6)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 1)",
 		"Trial of the Sekhemas (Floor 3)",
@@ -9259,7 +9245,6 @@ minions["Metadata/Monsters/PorcupineAnt/PorcupineAntMedium"] = {
 		"Confluence (Map)",
 		"Deshar (Act 2)",
 		"The Dreadnought's Wake (Act 2)",
-		"The Khari Crossing (Act 6)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 1)",
 		"Trial of the Sekhemas (Floor 3)",
@@ -9302,7 +9287,6 @@ minions["Metadata/Monsters/PorcupineAnt/PorcupineAntLarge"] = {
 		"Confluence (Map)",
 		"Deshar (Act 2)",
 		"The Dreadnought's Wake (Act 2)",
-		"The Khari Crossing (Act 6)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 1)",
 		"Trial of the Sekhemas (Floor 3)",
@@ -9319,17 +9303,16 @@ minions["Metadata/Monsters/PorcupineAnt/PorcupineAntLarge"] = {
 
 minions["Metadata/Monsters/CaveDweller/CaveDweller"] = {
 	name = "Tombshrieker",
-	monsterTags = { "allows_inc_aoe", "beast", "Beast_onhit_audio", "mammal_beast", "medium_movement", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "allows_inc_aoe", "beast", "Beast_onhit_audio", "mammal_beast", "medium_movement", "melee", "physical_affinity", "red_blood", },
 	life = 1.35,
 	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.1,
 	fireResist = 0,
 	coldResist = 0,
-	lightningResist = 30,
+	lightningResist = -30,
 	chaosResist = 0,
 	companionFireResist = 0,
 	companionColdResist = 0,
-	companionLightningResist = 30,
+	companionLightningResist = -30,
 	companionChaosResist = 0,
 	damage = 1.35,
 	damageSpread = 0.2,
@@ -9344,10 +9327,10 @@ minions["Metadata/Monsters/CaveDweller/CaveDweller"] = {
 	spawnLocation = {
 		"Ancient Gateway (Map)",
 		"Eastern Gateway (Map)",
-		"Qimah Reservoir (Act 6)",
 		"Skull of the Titan (Act 2)",
 		"The Matriarch Halls (Map)",
 		"The Patriarch Halls (Map)",
+		"The Undercroft (Act 5)",
 		"Found in Maps",
 		"Traitor's Passage (Act 2)",
 		"Trial of the Sekhemas (Floor 1)",
@@ -9390,7 +9373,6 @@ minions["Metadata/Monsters/MineBat/MineBatDesertCaveNoEmerge"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Buried Shrines (Act 2)",
-		"Qimah Reservoir (Act 6)",
 		"Trial of the Sekhemas (Floor 3)",
 	},
 	skillList = {
@@ -9432,7 +9414,6 @@ minions["Metadata/Monsters/SummonedPhantasm/DesertPhantasm"] = {
 		"Arid Plains (Map)",
 		"Buried Shrines (Act 2)",
 		"Channel (Map)",
-		"Qimah Reservoir (Act 6)",
 		"The Lost City (Act 2)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 2)",
@@ -9452,7 +9433,7 @@ minions["Metadata/Monsters/SummonedPhantasm/DesertPhantasm"] = {
 
 minions["Metadata/Monsters/Kinarha/KinarhaSpectre"] = {
 	name = "Kinarha",
-	monsterTags = { "2HBluntWood_onhit_audio", "construct", "fast_movement", "melee", "mud_blood", "not_dex", "not_int", "physical_affinity", "ranged", },
+	monsterTags = { "construct", "fast_movement", "Mace2HWood_onhit_audio", "melee", "mud_blood", "not_dex", "not_int", "physical_affinity", "ranged", },
 	life = 1.2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 1,
@@ -9514,7 +9495,6 @@ minions["Metadata/Monsters/Zombies/Maraketh/MarakethZombie"] = {
 		"Canyon (Map)",
 		"Deshar (Act 2)",
 		"Path of Mourning (Act 2)",
-		"The Galai Gates (Act 6)",
 		"The Spires of Deshar (Act 2)",
 		"Found in Maps",
 	},
@@ -9532,7 +9512,7 @@ minions["Metadata/Monsters/Zombies/Maraketh/MarakethZombie"] = {
 
 minions["Metadata/Monsters/PlagueMorphs/PlagueMorph1"] = {
 	name = "Corrupted Corpse",
-	monsterTags = { "2HSharpMetal_onhit_audio", "demon", "melee", "monster_barely_moves", "physical_affinity", "undead", "very_slow_movement", },
+	monsterTags = { "demon", "melee", "monster_barely_moves", "physical_affinity", "Sword2H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = -30,
@@ -9556,7 +9536,6 @@ minions["Metadata/Monsters/PlagueMorphs/PlagueMorph1"] = {
 	spawnLocation = {
 		"Mawdun Mine (Act 2)",
 		"Mawdun Quarry (Act 2)",
-		"Pools of Khatal (Act 6)",
 		"The Dreadnought's Wake (Act 2)",
 		"Found in Maps",
 	},
@@ -9571,7 +9550,7 @@ minions["Metadata/Monsters/PlagueMorphs/PlagueMorph1"] = {
 minions["Metadata/Monsters/PlagueSwarm/PlagueSwarm"] = {
 	name = "Plague Swarm",
 	monsterTags = { "beast", "fast_movement", "insect", "melee", "not_int", "not_str", "physical_affinity", "Unarmed_onhit_audio", "very_fast_movement", },
-	life = 0.5,
+	life = 0.7,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.6,
 	fireResist = -30,
@@ -9582,20 +9561,19 @@ minions["Metadata/Monsters/PlagueSwarm/PlagueSwarm"] = {
 	companionColdResist = 0,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 0.5,
+	damage = 0.7,
 	damageSpread = 0.2,
 	attackTime = 1.005,
 	attackRange = 6,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 50,
-	spectreReservation = 29,
-	companionReservation = 21,
+	spectreReservation = 38,
+	companionReservation = 24.9,
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Dreadnought (Act 2)",
 		"Mawdun Quarry (Act 2)",
-		"Pools of Khatal (Act 6)",
 		"The Dreadnought's Wake (Act 2)",
 		"Found in Maps",
 	},
@@ -9633,9 +9611,8 @@ minions["Metadata/Monsters/PlagueNymph/PlagueNymph_"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Hive (Map)",
-		"Howling Caves (Act 6)",
 		"Mawdun Mine (Act 2)",
-		"Pools of Khatal (Act 6)",
+		"The Cisterns (Act 5)",
 		"The Dreadnought's Wake (Act 2)",
 		"Found in Maps",
 	},
@@ -9650,7 +9627,7 @@ minions["Metadata/Monsters/PlagueNymph/PlagueNymph_"] = {
 
 minions["Metadata/Monsters/PlagueBringer/PlagueBringer"] = {
 	name = "Plague Harvester",
-	monsterTags = { "beast", "Claw_onhit_audio", "fast_movement", "insect", "melee", "physical_affinity", "very_fast_movement", },
+	monsterTags = { "beast", "fast_movement", "insect", "melee", "physical_affinity", "Slice1HMetal_onhit_audio", "very_fast_movement", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = -30,
@@ -9674,7 +9651,6 @@ minions["Metadata/Monsters/PlagueBringer/PlagueBringer"] = {
 	spawnLocation = {
 		"Dreadnought (Act 2)",
 		"Mawdun Quarry (Act 2)",
-		"Pools of Khatal (Act 6)",
 		"The Dreadnought's Wake (Act 2)",
 		"Found in Maps",
 	},
@@ -9714,7 +9690,6 @@ minions["Metadata/Monsters/BrainWorm/DuneLurker_"] = {
 	companionReservation = 38.4,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"The Khari Crossing (Act 6)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 3)",
 		"Valley of the Titans (Act 2)",
@@ -9736,7 +9711,7 @@ minions["Metadata/Monsters/BrainWorm/DuneLurker_"] = {
 
 minions["Metadata/Monsters/WingedCreature/WingedCreature"] = {
 	name = "Winged Horror",
-	monsterTags = { "2HSharpMetal_onhit_audio", "allows_additional_projectiles", "beast", "flying", "lightning_affinity", "medium_movement", "melee", "physical_affinity", "ranged", "red_blood", },
+	monsterTags = { "beast", "flying", "medium_movement", "physical_affinity", "ranged", "red_blood", "Sword2H_onhit_audio", },
 	life = 1.35,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -9758,8 +9733,8 @@ minions["Metadata/Monsters/WingedCreature/WingedCreature"] = {
 	companionReservation = 34.8,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Qimah Reservoir (Act 6)",
 		"The Titan Grotto (Act 2)",
+		"The Undercroft (Act 5)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 4)",
 	},
@@ -9775,7 +9750,7 @@ minions["Metadata/Monsters/WingedCreature/WingedCreature"] = {
 
 minions["Metadata/Monsters/MantisRat/MantisRat"] = {
 	name = "Mantis Rat",
-	monsterTags = { "allows_inc_aoe", "beast", "insect", "lightning_affinity", "medium_movement", "melee", "MonsterStab_onhit_audio", "not_int", "not_str", },
+	monsterTags = { "beast", "insect", "medium_movement", "MonsterStab_onhit_audio", "not_int", "not_str", },
 	extraFlags = {
 		recommendedSpectre = true,
 		recommendedBeast = true,
@@ -9796,15 +9771,17 @@ minions["Metadata/Monsters/MantisRat/MantisRat"] = {
 	attackTime = 1.335,
 	attackRange = 13,
 	accuracy = 1,
-	critChance = 5,
+	critChance = 6,
 	baseMovementSpeed = 36,
 	spectreReservation = 50,
 	companionReservation = 30,
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Mawdun Mine (Act 2)",
-		"The Khari Crossing (Act 6)",
+		"The Cisterns (Act 5)",
+		"The Undercroft (Act 5)",
 		"Found in Maps",
+		"Valley of the Titans (Act 2)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -9818,7 +9795,7 @@ minions["Metadata/Monsters/MantisRat/MantisRat"] = {
 
 minions["Metadata/Monsters/MudGolem/MarshBruiser"] = {
 	name = "Swamp Golem",
-	monsterTags = { "2HBluntWood_onhit_audio", "allows_inc_aoe", "construct", "earth_elemental", "humanoid", "melee", "mud_blood", "not_dex", "not_int", "physical_affinity", "very_slow_movement", },
+	monsterTags = { "allows_inc_aoe", "construct", "earth_elemental", "humanoid", "Mace2HWood_onhit_audio", "melee", "mud_blood", "not_dex", "not_int", "physical_affinity", "very_slow_movement", },
 	life = 1.44,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 1,
@@ -9878,7 +9855,6 @@ minions["Metadata/Monsters/BogBodies/BogCorpseUnarmed"] = {
 	spawnLocation = {
 		"Burial Bog (Map)",
 		"Cenotes (Map)",
-		"Glacial Tarn (Act 6)",
 		"Sandswept Marsh (Act 3)",
 		"Found in Maps",
 	},
@@ -9893,7 +9869,7 @@ minions["Metadata/Monsters/BogBodies/BogCorpseUnarmed"] = {
 
 minions["Metadata/Monsters/BogBodies/BogCorpseOneHandAxe"] = {
 	name = "Bogfelled Commoner",
-	monsterTags = { "1HAxe_onhit_audio", "humanoid", "melee", "monster_barely_moves", "physical_affinity", "undead", "uses_suicide_explode", "very_slow_movement", "zombie", },
+	monsterTags = { "Axe1HMetal_onhit_audio", "humanoid", "melee", "monster_barely_moves", "physical_affinity", "undead", "uses_suicide_explode", "very_slow_movement", "zombie", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -9918,7 +9894,6 @@ minions["Metadata/Monsters/BogBodies/BogCorpseOneHandAxe"] = {
 	spawnLocation = {
 		"Burial Bog (Map)",
 		"Cenotes (Map)",
-		"Glacial Tarn (Act 6)",
 		"Sandswept Marsh (Act 3)",
 		"Found in Maps",
 	},
@@ -9959,7 +9934,6 @@ minions["Metadata/Monsters/TwigMonsters/DredgeFiend"] = {
 	monsterCategory = "Construct",
 	spawnLocation = {
 		"Burial Bog (Map)",
-		"Glacial Tarn (Act 6)",
 		"Sandswept Marsh (Act 3)",
 		"Found in Maps",
 	},
@@ -10062,7 +10036,7 @@ minions["Metadata/Monsters/VaalSavage/CannibalTribeSpearMelee"] = {
 
 minions["Metadata/Monsters/VaalSavage/CannibalTribeDagger"] = {
 	name = "Orok Throatcutter",
-	monsterTags = { "Claw_onhit_audio", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "very_fast_movement", },
+	monsterTags = { "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", "very_fast_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.5,
@@ -10145,7 +10119,7 @@ minions["Metadata/Monsters/VaalSavage/CannibalTribeShaman"] = {
 
 minions["Metadata/Monsters/VaalSavage/VaalSavageStalker"] = {
 	name = "Azak Stalker",
-	monsterTags = { "2HBluntWood_onhit_audio", "allows_inc_aoe", "fast_movement", "human", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "allows_inc_aoe", "fast_movement", "human", "humanoid", "Mace2HWood_onhit_audio", "melee", "not_int", "physical_affinity", "red_blood", },
 	life = 1.4,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.15,
@@ -10172,7 +10146,6 @@ minions["Metadata/Monsters/VaalSavage/VaalSavageStalker"] = {
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Reservoir (Map)",
-		"Scorched Farmlands (Act 6)",
 		"The Azak Bog (Act 3)",
 		"The Matlan Waterways (Act 3)",
 		"Found in Maps",
@@ -10220,8 +10193,9 @@ minions["Metadata/Monsters/VaalSavage/VaalSavageSpearThrower_"] = {
 	companionReservation = 31.2,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Azak Village (Act 3)",
+		"Merciless Tribe (Map)",
 		"Reservoir (Map)",
-		"Scorched Farmlands (Act 6)",
 		"The Azak Bog (Act 3)",
 		"The Matlan Waterways (Act 3)",
 		"Found in Maps",
@@ -10270,7 +10244,6 @@ minions["Metadata/Monsters/VaalSavage/VaalSavageSpearMelee"] = {
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Reservoir (Map)",
-		"Scorched Farmlands (Act 6)",
 		"The Azak Bog (Act 3)",
 		"The Matlan Waterways (Act 3)",
 		"Found in Maps",
@@ -10326,7 +10299,7 @@ minions["Metadata/Monsters/VaalSavage/VaalSavageBeastMaster"] = {
 
 minions["Metadata/Monsters/VaalSavage/VaalSavageDagger_"] = {
 	name = "Azak Throatcutter",
-	monsterTags = { "Claw_onhit_audio", "fast_movement", "human", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", "very_fast_movement", },
+	monsterTags = { "fast_movement", "human", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", "very_fast_movement", },
 	life = 1.05,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.2,
@@ -10351,8 +10324,9 @@ minions["Metadata/Monsters/VaalSavage/VaalSavageDagger_"] = {
 	companionReservation = 30.6,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Azak Village (Act 3)",
+		"Merciless Tribe (Map)",
 		"Reservoir (Map)",
-		"Scorched Farmlands (Act 6)",
 		"The Azak Bog (Act 3)",
 		"The Matlan Waterways (Act 3)",
 		"Found in Maps",
@@ -10392,7 +10366,8 @@ minions["Metadata/Monsters/VaalSavage/VaalSavageShaman"] = {
 	companionReservation = 42.3,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
-		"Scorched Farmlands (Act 6)",
+		"Azak Village (Act 3)",
+		"Merciless Tribe (Map)",
 		"The Azak Bog (Act 3)",
 		"The Matlan Waterways (Act 3)",
 		"Found in Maps",
@@ -10518,7 +10493,6 @@ minions["Metadata/Monsters/VaalSavage/VaalSavageTorchbearer"] = {
 	companionReservation = 30,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
-		"Scorched Farmlands (Act 6)",
 		"The Azak Bog (Act 3)",
 	},
 	skillList = {
@@ -10531,7 +10505,7 @@ minions["Metadata/Monsters/VaalSavage/VaalSavageTorchbearer"] = {
 
 minions["Metadata/Monsters/VaalSavage/VaalSavageGiant"] = {
 	name = "Azak Mauler",
-	monsterTags = { "2HBluntWood_onhit_audio", "allows_inc_aoe", "human", "humanoid", "medium_movement", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "allows_inc_aoe", "human", "humanoid", "Mace2HWood_onhit_audio", "medium_movement", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
 	life = 2.25,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 1,
@@ -10556,7 +10530,6 @@ minions["Metadata/Monsters/VaalSavage/VaalSavageGiant"] = {
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Reservoir (Map)",
-		"Scorched Farmlands (Act 6)",
 		"The Azak Bog (Act 3)",
 		"Found in Maps",
 	},
@@ -10600,7 +10573,6 @@ minions["Metadata/Monsters/PlagueSwarm/BloodDrone"] = {
 	companionReservation = 21,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Qimah (Act 6)",
 		"Sandswept Marsh (Act 3)",
 		"Found in Maps",
 	},
@@ -10616,7 +10588,7 @@ minions["Metadata/Monsters/PlagueSwarm/BloodDrone"] = {
 
 minions["Metadata/Monsters/IgguranRaider/BladeStalkerPale"] = {
 	name = "Pale-stitched Stalker",
-	monsterTags = { "1HSword_onhit_audio", "fast_movement", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "vaal", "very_fast_movement", },
+	monsterTags = { "fast_movement", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Sword1H_onhit_audio", "vaal", "very_fast_movement", },
 	life = 1.6,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.4,
@@ -10656,7 +10628,7 @@ minions["Metadata/Monsters/IgguranRaider/BladeStalkerPale"] = {
 
 minions["Metadata/Monsters/IgguranRaider/BladeStalker"] = {
 	name = "Adorned Miscreation",
-	monsterTags = { "1HSword_onhit_audio", "fast_movement", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "vaal", "very_fast_movement", },
+	monsterTags = { "fast_movement", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Sword1H_onhit_audio", "vaal", "very_fast_movement", },
 	life = 1.6,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.4,
@@ -10736,7 +10708,7 @@ minions["Metadata/Monsters/Anchorite/AnchoriteSpawn_"] = {
 
 minions["Metadata/Monsters/Anchorite/AnchoriteFlathead"] = {
 	name = "Flathead Clubber",
-	monsterTags = { "2HBluntWood_onhit_audio", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "humanoid", "Mace2HWood_onhit_audio", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "very_slow_movement", },
 	life = 0.95,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.15,
@@ -10781,7 +10753,7 @@ minions["Metadata/Monsters/Anchorite/AnchoriteFlathead"] = {
 
 minions["Metadata/Monsters/Anchorite/AnchoriteMother"] = {
 	name = "Pyromushroom Cultivator",
-	monsterTags = { "1HSword_onhit_audio", "humanoid", "not_dex", "red_blood", "very_slow_movement", },
+	monsterTags = { "humanoid", "not_dex", "red_blood", "Sword1H_onhit_audio", "very_slow_movement", },
 	life = 1.3,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.2,
@@ -10848,7 +10820,7 @@ minions["Metadata/Monsters/BaneSapling/BaneSapling"] = {
 	companionReservation = 33.3,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Glacial Tarn (Act 6)",
+		"Gardens of Cecilia (Act 5)",
 		"Infested Barrens (Act 3)",
 		"Jungle Ruins (Act 3)",
 	},
@@ -10945,10 +10917,9 @@ minions["Metadata/Monsters/ChawMongrel/ChawMongrel"] = {
 
 minions["Metadata/Monsters/ZombieTreasureHunters/IllFatedExplorer1"] = {
 	name = "Ill-fated Explorer",
-	monsterTags = { "1HSword_onhit_audio", "humanoid", "melee", "not_dex", "not_int", "physical_affinity", "skeleton", "undead", "very_slow_movement", },
+	monsterTags = { "humanoid", "melee", "physical_affinity", "skeleton", "Sword1H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.25,
 	fireResist = 0,
 	coldResist = 0,
 	lightningResist = 0,
@@ -10970,7 +10941,6 @@ minions["Metadata/Monsters/ZombieTreasureHunters/IllFatedExplorer1"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Chimeral Wetlands (Act 3)",
-		"Glacial Tarn (Act 6)",
 		"Infested Barrens (Act 3)",
 		"Sump (Map)",
 		"Found in Maps",
@@ -11048,8 +11018,9 @@ minions["Metadata/Monsters/SnakeHulk/SnakeHulk"] = {
 	companionReservation = 47.4,
 	monsterCategory = "Undead",
 	spawnLocation = {
+		"Commune of the Lost (Map)",
+		"Foreboding Village (Act 3)",
 		"Jungle Ruins (Act 3)",
-		"Kriar Village (Act 6)",
 		"Mystic Refuge (Act 3)",
 		"Overgrown (Map)",
 		"The Venom Crypts (Act 3)",
@@ -11090,7 +11061,6 @@ minions["Metadata/Monsters/SerpentHusk/SerpentHusk__"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Jungle Ruins (Act 3)",
-		"Kriar Village (Act 6)",
 		"Mystic Refuge (Act 3)",
 		"Overgrown (Map)",
 		"Ravine (Map)",
@@ -11135,7 +11105,6 @@ minions["Metadata/Monsters/GutViper/GutViper"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Bluff (Map)",
-		"Kriar Village (Act 6)",
 		"Mystic Refuge (Act 3)",
 		"The Venom Crypts (Act 3)",
 		"Found in Maps",
@@ -11176,7 +11145,6 @@ minions["Metadata/Monsters/SpittingSnake/SpittingSnake"] = {
 	spawnLocation = {
 		"Augury (Map)",
 		"Bluff (Map)",
-		"Kriar Village (Act 6)",
 		"The Venom Crypts (Act 3)",
 		"Found in Maps",
 	},
@@ -11217,7 +11185,6 @@ minions["Metadata/Monsters/ConstrictorCorpse/ConstrictorCorpse"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Jungle Ruins (Act 3)",
-		"Kriar Village (Act 6)",
 		"Mystic Refuge (Act 3)",
 		"Overgrown (Map)",
 		"Rockpools (Map)",
@@ -11260,8 +11227,9 @@ minions["Metadata/Monsters/ConstrictorCorpse/ConstrictorCorpseRanged_"] = {
 	spawnLocation = {
 		"Augury (Map)",
 		"Bluff (Map)",
+		"Commune of the Lost (Map)",
+		"Foreboding Village (Act 3)",
 		"Jungle Ruins (Act 3)",
-		"Kriar Village (Act 6)",
 		"Mystic Refuge (Act 3)",
 		"Overgrown (Map)",
 		"Ravine (Map)",
@@ -11305,7 +11273,10 @@ minions["Metadata/Monsters/SpiderMonkey/SpiderMonkey"] = {
 	companionReservation = 26.7,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Howling Caves (Act 6)",
+		"Commune of the Lost (Map)",
+		"Foreboding Village (Act 3)",
+		"Menacing Ritual Site (Act 3)",
+		"Ominous Altar (Map)",
 		"Overgrown (Map)",
 		"Riverside (Map)",
 		"Rupture (Map)",
@@ -11363,14 +11334,14 @@ minions["Metadata/Monsters/GoreCharger/GoreCharger"] = {
 		"GoreChargerCharge",
 	},
 	modList = {
-		mod("BleedChance", "BASE", 25, 1, 0), -- MonsterBleedOnHitChance [bleed_on_hit_with_attacks_% = 25]
+		mod("BleedChance", "BASE", 34, 1, 0), -- MonsterBleedOnHitChance [bleed_on_hit_with_attacks_% = 34]
 		mod("StunDuration", "OVERRIDE", 2.3, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2300]
 	},
 }
 
 minions["Metadata/Monsters/CrazedCannibalPicts/PictMaleAxe"] = {
 	name = "Cultist Warrior",
-	monsterTags = { "1HAxe_onhit_audio", "azmeri_cultist_monster", "cultist", "human", "humanoid", "melee", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "Axe1HMetal_onhit_audio", "azmeri_cultist_monster", "cultist", "human", "humanoid", "melee", "physical_affinity", "red_blood", "very_slow_movement", },
 	life = 1.1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -11410,7 +11381,7 @@ minions["Metadata/Monsters/CrazedCannibalPicts/PictMaleAxe"] = {
 
 minions["Metadata/Monsters/CrazedCannibalPicts/PictBigMale"] = {
 	name = "Cultist Brute",
-	monsterTags = { "2HSharpMetal_onhit_audio", "azmeri_cultist_monster", "cultist", "human", "humanoid", "melee", "monster_summons_adds", "not_dex", "not_int", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "azmeri_cultist_monster", "cultist", "human", "humanoid", "melee", "monster_summons_adds", "not_dex", "not_int", "physical_affinity", "red_blood", "Sword2H_onhit_audio", "very_slow_movement", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.25,
@@ -11538,7 +11509,7 @@ minions["Metadata/Monsters/Taniwha/RiverTaniwhaNoJank"] = {
 
 minions["Metadata/Monsters/VaalConstructs/Sentinel/VaalConstructSentinelNoEmerge_"] = {
 	name = "Stone Sentinel",
-	monsterTags = { "2HBluntWood_onhit_audio", "allows_inc_aoe", "cannot_be_monolith", "construct", "melee", "not_dex", "not_int", "physical_affinity", "stone_construct", "vaal", "very_slow_movement", },
+	monsterTags = { "allows_inc_aoe", "cannot_be_monolith", "construct", "Mace2HWood_onhit_audio", "melee", "not_dex", "not_int", "physical_affinity", "stone_construct", "vaal", "very_slow_movement", },
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 1,
@@ -11575,7 +11546,7 @@ minions["Metadata/Monsters/VaalConstructs/Sentinel/VaalConstructSentinelNoEmerge
 
 minions["Metadata/Monsters/VaalConstructs/Sentinel/VaalConstructSentinelGoldenNoEmerge"] = {
 	name = "Gold-Melted Sentinel",
-	monsterTags = { "2HBluntMetal_onhit_audio", "allows_inc_aoe", "cannot_be_monolith", "construct", "melee", "not_dex", "not_int", "physical_affinity", "stone_construct", "vaal", "very_slow_movement", },
+	monsterTags = { "allows_inc_aoe", "cannot_be_monolith", "construct", "Mace2HMetal_onhit_audio", "melee", "not_dex", "not_int", "physical_affinity", "stone_construct", "vaal", "very_slow_movement", },
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 1,
@@ -11615,7 +11586,7 @@ minions["Metadata/Monsters/VaalConstructs/Sentinel/VaalConstructSentinelGoldenNo
 
 minions["Metadata/Monsters/VaalConstructs/Pyramid/VaalConstructPyramidAncientActivated"] = {
 	name = "Rusted Reconstructor",
-	monsterTags = { "2HBluntMetal_onhit_audio", "caster", "construct", "golem", "lightning_affinity", "monster_barely_moves", "not_dex", "vaal", "very_slow_movement", },
+	monsterTags = { "caster", "construct", "golem", "lightning_affinity", "Mace2HMetal_onhit_audio", "monster_barely_moves", "not_dex", "vaal", "very_slow_movement", },
 	life = 1.1,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.15,
@@ -11639,7 +11610,6 @@ minions["Metadata/Monsters/VaalConstructs/Pyramid/VaalConstructPyramidAncientAct
 	companionReservation = 31.2,
 	monsterCategory = "Construct",
 	spawnLocation = {
-		"Etched Ravine (Act 6)",
 		"Jiquani's Machinarium (Act 3)",
 	},
 	skillList = {
@@ -11658,7 +11628,7 @@ minions["Metadata/Monsters/VaalConstructs/Pyramid/VaalConstructPyramidAncientAct
 
 minions["Metadata/Monsters/VaalConstructs/Pyramid/VaalConstructPyramidSpawned"] = {
 	name = "Reconstructor",
-	monsterTags = { "2HBluntMetal_onhit_audio", "bludgeoning_weapon", "caster", "construct", "golem", "is_unarmed", "lightning_affinity", "metal_armour", "monster_barely_moves", "not_dex", "slow_movement", "vaal", },
+	monsterTags = { "bludgeoning_weapon", "caster", "construct", "golem", "is_unarmed", "lightning_affinity", "Mace2HMetal_onhit_audio", "metal_armour", "monster_barely_moves", "not_dex", "slow_movement", "vaal", },
 	life = 1.1,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.15,
@@ -11700,7 +11670,7 @@ minions["Metadata/Monsters/VaalConstructs/Pyramid/VaalConstructPyramidSpawned"] 
 
 minions["Metadata/Monsters/VaalConstructs/Golem/VaalConstructGolem"] = {
 	name = "Shockblade Construct",
-	monsterTags = { "2HBluntMetal_onhit_audio", "allows_inc_aoe", "cannot_be_monolith", "construct", "fast_movement", "golem", "lightning_affinity", "melee", "mud_blood", "not_dex", "vaal", },
+	monsterTags = { "allows_inc_aoe", "cannot_be_monolith", "construct", "fast_movement", "golem", "lightning_affinity", "Mace2HMetal_onhit_audio", "melee", "mud_blood", "not_dex", "vaal", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.1,
@@ -11738,7 +11708,7 @@ minions["Metadata/Monsters/VaalConstructs/Golem/VaalConstructGolem"] = {
 
 minions["Metadata/Monsters/VaalConstructs/Golem/VaalConstructGolemAncient"] = {
 	name = "Rusted Dyna Golem",
-	monsterTags = { "2HBluntMetal_onhit_audio", "allows_inc_aoe", "cannot_be_monolith", "caster", "construct", "golem", "lightning_affinity", "medium_movement", "melee", "mud_blood", "not_dex", "vaal", },
+	monsterTags = { "allows_inc_aoe", "cannot_be_monolith", "caster", "construct", "golem", "lightning_affinity", "Mace2HMetal_onhit_audio", "medium_movement", "melee", "mud_blood", "not_dex", "vaal", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.1,
@@ -11762,7 +11732,6 @@ minions["Metadata/Monsters/VaalConstructs/Golem/VaalConstructGolemAncient"] = {
 	companionReservation = 32.1,
 	monsterCategory = "Construct",
 	spawnLocation = {
-		"Etched Ravine (Act 6)",
 		"Jiquani's Machinarium (Act 3)",
 		"The Assembly (Map)",
 		"Found in Maps",
@@ -11779,7 +11748,7 @@ minions["Metadata/Monsters/VaalConstructs/Golem/VaalConstructGolemAncient"] = {
 
 minions["Metadata/Monsters/VaalConstructs/Skitterbot/VaalConstructSkitterbot"] = {
 	name = "Crawler Sentinel",
-	monsterTags = { "2HBluntMetal_onhit_audio", "allows_inc_aoe", "cannot_be_monolith", "caster", "construct", "fire_affinity", "golem", "is_unarmed", "metal_armour", "mud_blood", "no_final_gasp", "no_shroud_walker", "not_dex", "ranged", "slow_movement", "uses_suicide_explode", "vaal", },
+	monsterTags = { "allows_inc_aoe", "cannot_be_monolith", "caster", "construct", "fire_affinity", "golem", "is_unarmed", "Mace2HMetal_onhit_audio", "metal_armour", "mud_blood", "no_final_gasp", "no_shroud_walker", "not_dex", "ranged", "slow_movement", "uses_suicide_explode", "vaal", },
 	life = 0.8,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.15,
@@ -11803,7 +11772,6 @@ minions["Metadata/Monsters/VaalConstructs/Skitterbot/VaalConstructSkitterbot"] =
 	companionReservation = 26.7,
 	monsterCategory = "Construct",
 	spawnLocation = {
-		"Etched Ravine (Act 6)",
 		"Jiquani's Machinarium (Act 3)",
 	},
 	skillList = {
@@ -11818,7 +11786,7 @@ minions["Metadata/Monsters/VaalConstructs/Skitterbot/VaalConstructSkitterbot"] =
 
 minions["Metadata/Monsters/VaalMonsters/Machinarium/VaalGuards/UndeadGuardDaggers"] = {
 	name = "Undead Vaal Bladedancer",
-	monsterTags = { "1HSword_onhit_audio", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "undead", "vaal", "very_fast_movement", },
+	monsterTags = { "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Sword1H_onhit_audio", "undead", "vaal", "very_fast_movement", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.4,
@@ -11844,7 +11812,6 @@ minions["Metadata/Monsters/VaalMonsters/Machinarium/VaalGuards/UndeadGuardDagger
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Jiquani's Sanctum (Act 3)",
-		"Kriar Peaks (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -11884,7 +11851,6 @@ minions["Metadata/Monsters/VaalMonsters/Machinarium/VaalGuards/UndeadGuardMortar
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Jiquani's Sanctum (Act 3)",
-		"Kriar Peaks (Act 6)",
 		"Slick (Map)",
 		"Found in Maps",
 	},
@@ -11902,7 +11868,7 @@ minions["Metadata/Monsters/VaalMonsters/Machinarium/VaalGuards/UndeadGuardMortar
 
 minions["Metadata/Monsters/Cenobite/CenobiteHighborn/CenobiteHighborn"] = {
 	name = "Foul Sage",
-	monsterTags = { "1HSword_onhit_audio", "caster", "humanoid", "melee", "monster_barely_moves", "not_dex", "not_str", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "caster", "humanoid", "melee", "monster_barely_moves", "not_dex", "not_str", "physical_affinity", "red_blood", "Sword1H_onhit_audio", "very_slow_movement", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.2,
@@ -11982,7 +11948,7 @@ minions["Metadata/Monsters/Cenobite/CenobiteHighborn/CenobitePawn"] = {
 
 minions["Metadata/Monsters/Cenobite/CenobiteLeash/CenobiteLeash"] = {
 	name = "Foul Blacksmith",
-	monsterTags = { "2HBluntWood_onhit_audio", "allows_additional_projectiles", "allows_inc_aoe", "humanoid", "melee", "physical_affinity", "ranged", "red_blood", "slow_movement", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "humanoid", "Mace2HWood_onhit_audio", "melee", "physical_affinity", "ranged", "red_blood", "slow_movement", },
 	life = 1.3,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -12027,7 +11993,7 @@ minions["Metadata/Monsters/Cenobite/CenobiteLeash/CenobiteLeash"] = {
 
 minions["Metadata/Monsters/Cenobite/CenobiteSlam/CenobiteSlam"] = {
 	name = "Foul Mauler",
-	monsterTags = { "1HSword_onhit_audio", "humanoid", "melee", "monster_barely_moves", "not_dex", "not_int", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "humanoid", "melee", "monster_barely_moves", "not_dex", "not_int", "physical_affinity", "red_blood", "Sword1H_onhit_audio", "very_slow_movement", },
 	life = 1.75,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.3,
@@ -12178,7 +12144,6 @@ minions["Metadata/Monsters/Cenobite/CenobiteBloater/CenobiteBloater"] = {
 	spawnLocation = {
 		"Apex of Filth (Act 3)",
 		"Backwash (Map)",
-		"Glacial Tarn (Act 6)",
 		"The Drowned City (Act 3)",
 		"Found in Maps",
 	},
@@ -12195,7 +12160,7 @@ minions["Metadata/Monsters/Cenobite/CenobiteBloater/CenobiteBloater"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersBlood"] = {
 	name = "Blood Zealot",
-	monsterTags = { "1HSword_onhit_audio", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "very_fast_movement", },
+	monsterTags = { "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Sword1H_onhit_audio", "very_fast_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.3,
@@ -12224,7 +12189,6 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersBlood"] = {
 		"Frigid Bluffs",
 		"Lost Towers (Map)",
 		"Sealed Vault (Map)",
-		"The Cuachic Vault (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -12237,7 +12201,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersBlood"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersChaos"] = {
 	name = "Chaotic Zealot",
-	monsterTags = { "1HSword_onhit_audio", "chaos_affinity", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "red_blood", "very_fast_movement", },
+	monsterTags = { "chaos_affinity", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "red_blood", "Sword1H_onhit_audio", "very_fast_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.3,
@@ -12264,7 +12228,6 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersChaos"] = {
 	spawnLocation = {
 		"Aggorat (Act 3)",
 		"Bazaar (Map)",
-		"The Cuachic Vault (Act 6)",
 		"Found in Maps",
 		"Utzaal (Act 3)",
 	},
@@ -12278,7 +12241,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersChaos"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersCold_"] = {
 	name = "Gelid Zealot",
-	monsterTags = { "1HSword_onhit_audio", "cold_affinity", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "red_blood", "very_fast_movement", },
+	monsterTags = { "cold_affinity", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "red_blood", "Sword1H_onhit_audio", "very_fast_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.3,
@@ -12305,7 +12268,6 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersCold_"] = {
 	spawnLocation = {
 		"Aggorat (Act 3)",
 		"Frigid Bluffs",
-		"The Cuachic Vault (Act 6)",
 		"Found in Maps",
 		"Utzaal (Act 3)",
 	},
@@ -12319,7 +12281,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersCold_"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersFire"] = {
 	name = "Fiery Zealot",
-	monsterTags = { "1HSword_onhit_audio", "cultist", "fast_movement", "fire_affinity", "human", "humanoid", "melee", "not_int", "not_str", "red_blood", "very_fast_movement", },
+	monsterTags = { "cultist", "fast_movement", "fire_affinity", "human", "humanoid", "melee", "not_int", "not_str", "red_blood", "Sword1H_onhit_audio", "very_fast_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.3,
@@ -12357,7 +12319,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersFire"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotSpearLightning"] = {
 	name = "Powered Zealot",
-	monsterTags = { "2HBluntWood_onhit_audio", "allows_additional_projectiles", "allows_inc_aoe", "caster", "cultist", "fast_movement", "human", "humanoid", "lightning_affinity", "melee", "not_str", "red_blood", "very_fast_movement", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "caster", "cultist", "fast_movement", "human", "humanoid", "lightning_affinity", "Mace2HWood_onhit_audio", "melee", "not_str", "red_blood", "very_fast_movement", },
 	extraFlags = {
 		recommendedSpectre = true,
 	},
@@ -12385,7 +12347,6 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotSpearLightning"] = {
 	companionReservation = 32.1,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
-		"Etched Ravine (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -12403,7 +12364,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotSpearLightning"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersLightning"] = {
 	name = "Powered Zealot",
-	monsterTags = { "1HSword_onhit_audio", "cultist", "fast_movement", "human", "humanoid", "lightning_affinity", "melee", "not_int", "not_str", "red_blood", "very_fast_movement", },
+	monsterTags = { "cultist", "fast_movement", "human", "humanoid", "lightning_affinity", "melee", "not_int", "not_str", "red_blood", "Sword1H_onhit_audio", "very_fast_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.3,
@@ -12428,7 +12389,6 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersLightning"] = {
 	companionReservation = 30,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
-		"Etched Ravine (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -12441,7 +12401,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersLightning"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersBannerPatrolSpectre"] = {
 	name = "Bannerbearing Zealot",
-	monsterTags = { "1HSword_onhit_audio", "cannot_be_monolith", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "red_blood", "very_fast_movement", },
+	monsterTags = { "cannot_be_monolith", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "red_blood", "Sword1H_onhit_audio", "very_fast_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.3,
@@ -12478,7 +12438,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersBannerPatrolSpe
 
 minions["Metadata/Monsters/VaalMonsters/Living/VaalGuardClawsLiving"] = {
 	name = "Vaal Excoriator",
-	monsterTags = { "Claw_onhit_audio", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", "very_slow_movement", },
 	life = 1.05,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.5,
@@ -12504,7 +12464,6 @@ minions["Metadata/Monsters/VaalMonsters/Living/VaalGuardClawsLiving"] = {
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Library of Kamasa (Act 3)",
-		"The Cuachic Vault (Act 6)",
 		"Found in Maps",
 		"Utzaal (Act 3)",
 	},
@@ -12522,7 +12481,7 @@ minions["Metadata/Monsters/VaalMonsters/Living/VaalGuardClawsLiving"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Living/VaalOverseerLiving_"] = {
 	name = "Vaal Overseer",
-	monsterTags = { "1HSword_onhit_audio", "allows_inc_aoe", "fast_movement", "human", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "allows_inc_aoe", "fast_movement", "human", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", "Sword1H_onhit_audio", },
 	life = 1.8,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.6,
@@ -12549,7 +12508,6 @@ minions["Metadata/Monsters/VaalMonsters/Living/VaalOverseerLiving_"] = {
 	spawnLocation = {
 		"Bazaar (Map)",
 		"Library of Kamasa (Act 3)",
-		"The Cuachic Vault (Act 6)",
 		"Found in Maps",
 		"Utzaal (Act 3)",
 	},
@@ -12589,8 +12547,6 @@ minions["Metadata/Monsters/VaalMonsters/Living/VaalGoliathLiving_"] = {
 	spawnLocation = {
 		"Aggorat (Act 3)",
 		"Bazaar (Map)",
-		"Etched Ravine (Act 6)",
-		"The Cuachic Vault (Act 6)",
 		"Found in Maps",
 		"Utzaal (Act 3)",
 		"Vaal Village (Map)",
@@ -12612,7 +12568,7 @@ minions["Metadata/Monsters/VaalMonsters/Living/VaalGoliathLiving_"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Living/VaalStormcaller"] = {
 	name = "Surgical Experimentalist",
-	monsterTags = { "1HSword_onhit_audio", "allows_additional_projectiles", "allows_inc_aoe", "caster", "cultist", "human", "humanoid", "lightning_affinity", "not_str", "red_blood", "very_slow_movement", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "caster", "cultist", "human", "humanoid", "lightning_affinity", "not_str", "red_blood", "Sword1H_onhit_audio", "very_slow_movement", },
 	extraFlags = {
 		recommendedSpectre = true,
 	},
@@ -12640,7 +12596,6 @@ minions["Metadata/Monsters/VaalMonsters/Living/VaalStormcaller"] = {
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Eastern Enigma Chamber (Map)",
-		"Etched Ravine (Act 6)",
 		"Mortuary (Map)",
 		"The Black Chambers (Act 3)",
 		"The Stone Citadel (Map)",
@@ -12658,7 +12613,7 @@ minions["Metadata/Monsters/VaalMonsters/Living/VaalStormcaller"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Living/VaalShapeshifter_"] = {
 	name = "Vaal Formshifter",
-	monsterTags = { "1HSword_onhit_audio", "caster", "cultist", "human", "humanoid", "medium_movement", "melee", "physical_affinity", "red_blood", },
+	monsterTags = { "caster", "cultist", "human", "humanoid", "medium_movement", "melee", "physical_affinity", "red_blood", "shapeshifting_monster", "Sword1H_onhit_audio", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.1,
@@ -12684,10 +12639,8 @@ minions["Metadata/Monsters/VaalMonsters/Living/VaalShapeshifter_"] = {
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Aggorat (Act 3)",
-		"Etched Ravine (Act 6)",
 		"Lost Towers (Map)",
 		"Sealed Vault (Map)",
-		"The Cuachic Vault (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -12705,7 +12658,7 @@ minions["Metadata/Monsters/VaalMonsters/Living/VaalShapeshifter_"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Living/VaalEagleKnightLiving"] = {
 	name = "Vaal Enforcer",
-	monsterTags = { "2HSharpMetal_onhit_audio", "human", "humanoid", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "human", "humanoid", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", "Sword2H_onhit_audio", "very_slow_movement", },
 	life = 1.7,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.75,
@@ -12793,7 +12746,7 @@ minions["Metadata/Monsters/VaalMonsters/Living/VaalArchivistLiving"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Living/Beasts/VaalJaguar"] = {
 	name = "Loyal Jaguar",
-	monsterTags = { "beast", "Claw_onhit_audio", "medium_movement", "melee", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "beast", "medium_movement", "melee", "not_int", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", },
 	life = 1.25,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.25,
@@ -12817,7 +12770,6 @@ minions["Metadata/Monsters/VaalMonsters/Living/Beasts/VaalJaguar"] = {
 	companionReservation = 33.3,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"The Cuachic Vault (Act 6)",
 		"Utzaal (Act 3)",
 	},
 	skillList = {
@@ -12832,7 +12784,7 @@ minions["Metadata/Monsters/VaalMonsters/Living/Beasts/VaalJaguar"] = {
 
 minions["Metadata/Monsters/Procession/ProcessionAxeShield"] = {
 	name = "Vaal Embalmed Axeman",
-	monsterTags = { "1HSword_onhit_audio", "humanoid", "medium_movement", "melee", "monster_blocks_damage", "not_dex", "not_int", "physical_affinity", "red_blood", "undead", },
+	monsterTags = { "humanoid", "medium_movement", "melee", "monster_blocks_damage", "not_dex", "not_int", "physical_affinity", "red_blood", "Sword1H_onhit_audio", "undead", },
 	life = 1.21,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -12851,7 +12803,6 @@ minions["Metadata/Monsters/Procession/ProcessionAxeShield"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Axe",
-	weaponType2 = "Shield",
 	baseMovementSpeed = 35,
 	spectreReservation = 53,
 	companionReservation = 31.2,
@@ -12872,7 +12823,7 @@ minions["Metadata/Monsters/Procession/ProcessionAxeShield"] = {
 
 minions["Metadata/Monsters/Procession/ProcessionSpear_"] = {
 	name = "Vaal Embalmed Spearman",
-	monsterTags = { "fast_movement", "humanoid", "melee", "physical_affinity", "red_blood", "Stab_onhit_audio", "undead", },
+	monsterTags = { "fast_movement", "humanoid", "melee", "physical_affinity", "red_blood", "Stab1HMetal_onhit_audio", "undead", },
 	life = 1.1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -12908,7 +12859,7 @@ minions["Metadata/Monsters/Procession/ProcessionSpear_"] = {
 
 minions["Metadata/Monsters/Procession/ProcessionDagger"] = {
 	name = "Vaal Embalmed Rogue",
-	monsterTags = { "fast_movement", "humanoid", "melee", "physical_affinity", "red_blood", "Stab_onhit_audio", "undead", },
+	monsterTags = { "fast_movement", "humanoid", "melee", "physical_affinity", "red_blood", "Stab1HMetal_onhit_audio", "undead", },
 	life = 1.1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -13023,7 +12974,7 @@ minions["Metadata/Monsters/Procession/ProcessionBannerSpectre"] = {
 
 minions["Metadata/Monsters/GoldenOnes/GoldenOnesTwoHandSword"] = {
 	name = "Gold-Melted Shambler",
-	monsterTags = { "2HSharpMetal_onhit_audio", "bones", "humanoid", "melee", "monster_barely_moves", "not_dex", "not_int", "physical_affinity", "skeleton", "undead", "very_slow_movement", },
+	monsterTags = { "bones", "humanoid", "melee", "monster_barely_moves", "not_dex", "not_int", "physical_affinity", "skeleton", "Sword2H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -13102,7 +13053,7 @@ minions["Metadata/Monsters/DrownedCrew/DrownedCrewGhost"] = {
 
 minions["Metadata/Monsters/VaalForgeMan/VaalForgeMan"] = {
 	name = "Gold-melted Blacksmith",
-	monsterTags = { "2HBluntWood_onhit_audio", "allows_inc_aoe", "construct", "fast_movement", "humanoid", "melee", "mud_blood", "not_dex", "not_int", "physical_affinity", "very_fast_movement", },
+	monsterTags = { "allows_inc_aoe", "construct", "fast_movement", "humanoid", "Mace2HWood_onhit_audio", "melee", "mud_blood", "not_dex", "not_int", "physical_affinity", "very_fast_movement", },
 	life = 1.8,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.75,
@@ -13183,7 +13134,7 @@ minions["Metadata/Monsters/LiquidElementals/LiquidElementalBlood"] = {
 
 minions["Metadata/Monsters/BloodBathers/BloodBatherDualWield/BloodBatherDualWield"] = {
 	name = "Bloodrite Guard",
-	monsterTags = { "2HSharpMetal_onhit_audio", "cultist", "human", "humanoid", "medium_movement", "melee", "not_int", "not_str", "physical_damage", "red_blood", },
+	monsterTags = { "cultist", "human", "humanoid", "medium_movement", "melee", "not_int", "not_str", "physical_damage", "red_blood", "Sword2H_onhit_audio", },
 	life = 1.1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.25,
@@ -13268,7 +13219,7 @@ minions["Metadata/Monsters/BloodBathers/VaalApparition/SunVaalApparition"] = {
 
 minions["Metadata/Monsters/BloodCultistDrones/BloodBatherMage"] = {
 	name = "Bloodrite Priest",
-	monsterTags = { "1HSword_onhit_audio", "allows_additional_projectiles", "caster", "cultist", "human", "humanoid", "medium_movement", "not_dex", "not_str", "physical_affinity", "red_blood", },
+	monsterTags = { "allows_additional_projectiles", "caster", "cultist", "human", "humanoid", "medium_movement", "not_dex", "not_str", "physical_affinity", "red_blood", "Sword1H_onhit_audio", },
 	extraFlags = {
 		recommendedSpectre = true,
 	},
@@ -13311,7 +13262,7 @@ minions["Metadata/Monsters/BloodCultistDrones/BloodBatherMage"] = {
 
 minions["Metadata/Monsters/AscendancyBatMonster/AscendancyBat"] = {
 	name = "Feral Bat",
-	monsterTags = { "beast", "Claw_onhit_audio", "fast_movement", "flying", "mammal_beast", "red_blood", },
+	monsterTags = { "beast", "fast_movement", "flying", "mammal_beast", "red_blood", "Slice1HMetal_onhit_audio", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -13344,7 +13295,7 @@ minions["Metadata/Monsters/AscendancyBatMonster/AscendancyBat"] = {
 
 minions["Metadata/Monsters/VaalConstructs/Ball/VaalBowlingBall"] = {
 	name = "Flame Sentry",
-	monsterTags = { "2HBluntMetal_onhit_audio", "construct", "fire_affinity", "medium_movement", "mud_blood", "not_dex", "ranged", },
+	monsterTags = { "construct", "fire_affinity", "Mace2HMetal_onhit_audio", "medium_movement", "mud_blood", "not_dex", "ranged", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.1,
@@ -13381,7 +13332,7 @@ minions["Metadata/Monsters/VaalConstructs/Ball/VaalBowlingBall"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Living/VaalAxeThrower_"] = {
 	name = "Vaal Axeman",
-	monsterTags = { "2HSharpMetal_onhit_audio", "allows_additional_projectiles", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "ranged", "red_blood", },
+	monsterTags = { "allows_additional_projectiles", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "ranged", "red_blood", "Sword2H_onhit_audio", },
 	life = 1.2,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.5,
@@ -13407,8 +13358,6 @@ minions["Metadata/Monsters/VaalMonsters/Living/VaalAxeThrower_"] = {
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Aggorat (Act 3)",
-		"Etched Ravine (Act 6)",
-		"The Cuachic Vault (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -13448,7 +13397,6 @@ minions["Metadata/Monsters/CauldronCrone/CauldronCrone"] = {
 	spawnLocation = {
 		"Apex of Filth (Act 3)",
 		"Backwash (Map)",
-		"Holten (Act 6)",
 		"Sinking Spire (Map)",
 		"The Drowned City (Act 3)",
 		"Found in Maps",
@@ -13511,7 +13459,7 @@ minions["Metadata/Monsters/VaalHumanoids/VaalHumanoidGoliathFist/VaalHumanoidGol
 
 minions["Metadata/Monsters/VaalHumanoids/VaalHumanoidPyramidHands/VaalPyramidHands"] = {
 	name = "Brutal Transcendent",
-	monsterTags = { "2HBluntWood_onhit_audio", "allows_additional_projectiles", "allows_inc_aoe", "construct", "humanoid", "lightning_affinity", "medium_movement", "not_dex", "ranged", "red_blood", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "construct", "humanoid", "lightning_affinity", "Mace2HWood_onhit_audio", "medium_movement", "not_dex", "ranged", "red_blood", },
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.08,
@@ -13553,7 +13501,7 @@ minions["Metadata/Monsters/VaalHumanoids/VaalHumanoidPyramidHands/VaalPyramidHan
 
 minions["Metadata/Monsters/VaalHumanoids/VaalHumanoidShieldLegs/VallHumanoidShieldLegs"] = {
 	name = "Shielded Transcendent",
-	monsterTags = { "1HSword_onhit_audio", "allows_additional_projectiles", "allows_inc_aoe", "construct", "humanoid", "lightning_affinity", "medium_movement", "not_dex", "ranged", "red_blood", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "construct", "humanoid", "lightning_affinity", "medium_movement", "not_dex", "ranged", "red_blood", "Sword1H_onhit_audio", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.2,
@@ -13598,7 +13546,7 @@ minions["Metadata/Monsters/VaalHumanoids/VaalHumanoidShieldLegs/VallHumanoidShie
 
 minions["Metadata/Monsters/VaalHumanoids/VaalHumanoidSwordShield/VaalHumanoidSwordShield_"] = {
 	name = "Fused Swordsman",
-	monsterTags = { "1HSword_onhit_audio", "construct", "humanoid", "medium_movement", "melee", "monster_blocks_damage", "not_dex", "physical_affinity", "red_blood", },
+	monsterTags = { "construct", "humanoid", "medium_movement", "melee", "monster_blocks_damage", "not_dex", "physical_affinity", "red_blood", "Sword1H_onhit_audio", },
 	life = 1.35,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.05,
@@ -13618,7 +13566,6 @@ minions["Metadata/Monsters/VaalHumanoids/VaalHumanoidSwordShield/VaalHumanoidSwo
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
-	weaponType2 = "Shield",
 	baseMovementSpeed = 32,
 	spectreReservation = 62,
 	companionReservation = 34.8,
@@ -13720,7 +13667,7 @@ minions["Metadata/Monsters/VaalHumanoids/VaalHumanoidCannon/VaalHumanoidCannonLi
 
 minions["Metadata/Monsters/VaalHumanoids/VaalHumanoidBladeHands/VaalHumanoidBladeHands"] = {
 	name = "Warrior Transcendent",
-	monsterTags = { "2HSharpMetal_onhit_audio", "construct", "fast_movement", "humanoid", "melee", "physical_affinity", "red_blood", "vaal", "very_fast_movement", },
+	monsterTags = { "construct", "fast_movement", "humanoid", "melee", "physical_affinity", "red_blood", "Sword2H_onhit_audio", "vaal", "very_fast_movement", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.1,
@@ -13761,7 +13708,7 @@ minions["Metadata/Monsters/VaalHumanoids/VaalHumanoidBladeHands/VaalHumanoidBlad
 
 minions["Metadata/Monsters/VaalHumanoids/VaalHumanoidStalker/VaalHumanoidStalker"] = {
 	name = "Bladelash Transcendent",
-	monsterTags = { "2HSharpMetal_onhit_audio", "construct", "fast_movement", "humanoid", "melee", "physical_affinity", "red_blood", "vaal", "very_fast_movement", },
+	monsterTags = { "construct", "fast_movement", "humanoid", "melee", "physical_affinity", "red_blood", "Sword2H_onhit_audio", "vaal", "very_fast_movement", },
 	extraFlags = {
 		recommendedSpectre = true,
 	},
@@ -13873,14 +13820,15 @@ minions["Metadata/Monsters/Baron/BaronWerewolfSummon"] = {
 	},
 	modList = {
 		-- MonsterNoDropsOrExperience [monster_no_drops_or_experience = 1]
-		-- BossMinionFlaskChargeIncrease400 [monster_slain_flask_charges_granted_+% = 400]
+		-- BossMinionFlaskChargeIncrease300 [monster_slain_flask_charges_granted_+% = 300]
+		-- MonsterInherentStealthDetectionRangeMinus80 [monster_inherent_stealth_detection_radius_+%_final = -80]
 		mod("StunDuration", "OVERRIDE", 2.633, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2633]
 	},
 }
 
 minions["Metadata/Monsters/ScarecrowBeast/ScarecrowBeast"] = {
 	name = "Scarecrow Beast",
-	monsterTags = { "2HSharpMetal_onhit_audio", "allows_inc_aoe", "beast", "humanoid", "mammal_beast", "melee", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "allows_inc_aoe", "beast", "humanoid", "mammal_beast", "melee", "physical_affinity", "red_blood", "Sword2H_onhit_audio", "very_slow_movement", },
 	life = 2.25,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -13905,7 +13853,6 @@ minions["Metadata/Monsters/ScarecrowBeast/ScarecrowBeast"] = {
 		"Farmlands Hideout (Map)",
 		"Ogham Farmlands (Act 1)",
 		"Plantation (Map)",
-		"Scorched Farmlands (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -13925,11 +13872,10 @@ minions["Metadata/Monsters/ScarecrowBeast/ScarecrowBeast"] = {
 
 minions["Metadata/Monsters/FallenGods/FallenGodsStalkerFoundry_"] = {
 	name = "Forgotten Stalker",
-	monsterTags = { "demon", "fast_movement", "melee", "not_int", "physical_affinity", "red_blood", "Unarmed_onhit_audio", "very_fast_movement", },
+	monsterTags = { "demon", "fast_movement", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Unarmed_onhit_audio", "very_fast_movement", },
 	life = 1.1,
 	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.2,
-	evasion = 0.65,
+	evasion = 0.3,
 	fireResist = 0,
 	coldResist = 0,
 	lightningResist = 0,
@@ -13949,8 +13895,9 @@ minions["Metadata/Monsters/FallenGods/FallenGodsStalkerFoundry_"] = {
 	companionReservation = 31.2,
 	monsterCategory = "Demon",
 	spawnLocation = {
+		"Cloister (Map)",
+		"Eternal Pantheon (Act 5)",
 		"Mawdun Mine (Act 2)",
-		"The Galai Gates (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -13969,7 +13916,7 @@ minions["Metadata/Monsters/FallenGods/FallenGodsCrawlerFoundry_"] = {
 	monsterTags = { "demon", "fast_movement", "lightning_affinity", "melee", "not_int", "not_str", "ranged", "red_blood", "Unarmed_onhit_audio", "very_fast_movement", },
 	life = 0.9,
 	baseDamageIgnoresAttackSpeed = true,
-	evasion = 0.7,
+	evasion = 0.3,
 	fireResist = 0,
 	coldResist = 0,
 	lightningResist = 30,
@@ -13989,8 +13936,8 @@ minions["Metadata/Monsters/FallenGods/FallenGodsCrawlerFoundry_"] = {
 	companionReservation = 28.2,
 	monsterCategory = "Demon",
 	spawnLocation = {
+		"Eternal Pantheon (Act 5)",
 		"Mawdun Mine (Act 2)",
-		"The Galai Gates (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -14006,11 +13953,10 @@ minions["Metadata/Monsters/FallenGods/FallenGodsCrawlerFoundry_"] = {
 
 minions["Metadata/Monsters/FallenGods/FallenHooksFoundry"] = {
 	name = "Forgotten Satyr",
-	monsterTags = { "Claw_onhit_audio", "demon", "fast_movement", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", "skeleton", },
-	life = 1.1,
+	monsterTags = { "demon", "fast_movement", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "skeleton", "Slice1HMetal_onhit_audio", },
+	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.25,
-	evasion = 0.3,
+	evasion = 0.15,
 	fireResist = 0,
 	coldResist = 0,
 	lightningResist = 0,
@@ -14019,19 +13965,19 @@ minions["Metadata/Monsters/FallenGods/FallenHooksFoundry"] = {
 	companionColdResist = 0,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 1.1,
+	damage = 1.15,
 	damageSpread = 0.2,
 	attackTime = 1.5,
-	attackRange = 11,
+	attackRange = 10,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 43,
-	spectreReservation = 53,
-	companionReservation = 31.2,
+	spectreReservation = 55,
+	companionReservation = 32.1,
 	monsterCategory = "Demon",
 	spawnLocation = {
+		"Eternal Pantheon (Act 5)",
 		"Mawdun Mine (Act 2)",
-		"The Galai Gates (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -14062,7 +14008,7 @@ minions["Metadata/Monsters/LeagueRitual/DryadFaction/DruidicFallenStag"] = {
 	damage = 2.25,
 	damageSpread = 0.2,
 	attackTime = 1.5,
-	attackRange = 18,
+	attackRange = 17,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 42,
@@ -14070,8 +14016,9 @@ minions["Metadata/Monsters/LeagueRitual/DryadFaction/DruidicFallenStag"] = {
 	companionReservation = 45,
 	monsterCategory = "Demon",
 	spawnLocation = {
-		"The Blackwood (Act 6)",
+		"Eternal Pantheon (Act 5)",
 		"The Viridian Wildwood (Map)",
+		"Found in Maps",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -14086,7 +14033,7 @@ minions["Metadata/Monsters/LeagueRitual/DryadFaction/DruidicFallenStag"] = {
 
 minions["Metadata/Monsters/SpinningWheelHag/SpinningWheelHag"] = {
 	name = "Wheelbound Hag",
-	monsterTags = { "Claw_onhit_audio", "humanoid", "melee", "not_dex", "not_str", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "humanoid", "melee", "not_dex", "not_str", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", "very_slow_movement", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.2,
@@ -14109,7 +14056,6 @@ minions["Metadata/Monsters/SpinningWheelHag/SpinningWheelHag"] = {
 	companionReservation = 36.6,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
-		"Holten (Act 6)",
 		"Mausoleum of the Praetor (Act 1)",
 	},
 	skillList = {
@@ -14121,11 +14067,11 @@ minions["Metadata/Monsters/SpinningWheelHag/SpinningWheelHag"] = {
 }
 
 minions["Metadata/Monsters/RabidFeralDogMonster/RabidDog"] = {
-	name = "Rabid Dog",
+	name = "Mangy Dog",
 	monsterTags = { "beast", "mammal_beast", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Snap_onhit_audio", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
-	evasion = 0.4,
+	evasion = 0.25,
 	fireResist = 0,
 	coldResist = 0,
 	lightningResist = 0,
@@ -14147,7 +14093,7 @@ minions["Metadata/Monsters/RabidFeralDogMonster/RabidDog"] = {
 	spawnLocation = {
 		"Ogham Farmlands (Act 1)",
 		"Riverhold (Map)",
-		"Scorched Farmlands (Act 6)",
+		"Slums of Theopolis (Act 5)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -14192,12 +14138,13 @@ minions["Metadata/Monsters/KaruiBoar/ExplosivePig"] = {
 		"WalkEmergeExplodingPig",
 	},
 	modList = {
+		mod("StunDuration", "OVERRIDE", 3.05, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 3050]
 	},
 }
 
 minions["Metadata/Monsters/Ghouls/FarudinCrawler"] = {
 	name = "Faridun Crawler",
-	monsterTags = { "Claw_onhit_audio", "fast_movement", "humanoid", "melee", "not_int", "physical_affinity", "undead", "very_fast_movement", "zombie", },
+	monsterTags = { "fast_movement", "humanoid", "melee", "not_int", "physical_affinity", "Slice1HMetal_onhit_audio", "undead", "very_fast_movement", "zombie", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.3,
@@ -14267,7 +14214,6 @@ minions["Metadata/Monsters/DrudgeMiners/DrudgeBedrockBlaster"] = {
 		"Mawdun Mine (Act 2)",
 		"Mawdun Quarry (Act 2)",
 		"Mineshaft (Map)",
-		"The Galai Gates (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -14307,7 +14253,8 @@ minions["Metadata/Monsters/TitanWalker/TitanWalker"] = {
 	companionReservation = 43.8,
 	monsterCategory = "Undead",
 	spawnLocation = {
-		"The Khari Crossing (Act 6)",
+		"Lost Men Ritual Site (Act 4)",
+		"Necromancer's Gathering (Map)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 3)",
 		"Trial of the Sekhemas (Floor 4)",
@@ -14326,7 +14273,7 @@ minions["Metadata/Monsters/TitanWalker/TitanWalker"] = {
 
 minions["Metadata/Monsters/SkeletalKnight/SkeletalKnight"] = {
 	name = "Eternal Knight",
-	monsterTags = { "2HSharpMetal_onhit_audio", "allows_additional_projectiles", "allows_inc_aoe", "bones", "humanoid", "melee", "monster_blocks_damage", "not_dex", "not_int", "physical_affinity", "skeleton", "undead", "very_slow_movement", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "bones", "humanoid", "melee", "monster_blocks_damage", "not_dex", "not_int", "physical_affinity", "skeleton", "Sword2H_onhit_audio", "undead", "very_slow_movement", },
 	life = 2.25,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.8,
@@ -14344,14 +14291,12 @@ minions["Metadata/Monsters/SkeletalKnight/SkeletalKnight"] = {
 	attackRange = 15,
 	accuracy = 1,
 	critChance = 5,
-	weaponType2 = "Shield",
 	baseMovementSpeed = 16,
 	spectreReservation = 91,
 	companionReservation = 45,
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Epitaph (Map)",
-		"Holten (Act 6)",
 		"Mausoleum of the Praetor (Act 1)",
 		"Found in Maps",
 		"Tomb of the Consort (Act 1)",
@@ -14372,7 +14317,7 @@ minions["Metadata/Monsters/SkeletalKnight/SkeletalKnight"] = {
 
 minions["Metadata/Monsters/SkeletalReaper/SkeletalReaper"] = {
 	name = "Knight-Gaunt",
-	monsterTags = { "1HSword_onhit_audio", "bones", "humanoid", "melee", "not_dex", "not_int", "physical_affinity", "skeleton", "undead", "very_slow_movement", },
+	monsterTags = { "bones", "humanoid", "melee", "not_dex", "not_int", "physical_affinity", "skeleton", "Sword1H_onhit_audio", "undead", "very_slow_movement", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.6,
@@ -14397,8 +14342,6 @@ minions["Metadata/Monsters/SkeletalReaper/SkeletalReaper"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Crypt (Map)",
-		"Holten (Act 6)",
-		"Stones of Serle (Act 6)",
 		"Found in Maps",
 		"Tomb of the Consort (Act 1)",
 	},
@@ -14437,6 +14380,7 @@ minions["Metadata/Monsters/VaseMonster/VaseMonsterSpectre"] = {
 	companionReservation = 39,
 	monsterCategory = "Construct",
 	spawnLocation = {
+		"Found in Maps",
 		"Trial of the Sekhemas (Floor 2)",
 		"Trial of the Sekhemas (Floor 3)",
 		"Trial of the Sekhemas (Floor 4)",
@@ -14480,7 +14424,6 @@ minions["Metadata/Monsters/UndeadMarakethPriest/UndeadMarakethPriest"] = {
 	spawnLocation = {
 		"Canyon (Map)",
 		"Path of Mourning (Act 2)",
-		"The Galai Gates (Act 6)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 2)",
 		"Trial of the Sekhemas (Floor 4)",
@@ -14535,27 +14478,27 @@ minions["Metadata/Monsters/Zombies/CourtGuardZombieAxe"] = {
 minions["Metadata/Monsters/ChaosGodRangedFodder/ChaosGodRangedFodder_"] = {
 	name = "Petulant Stonemaw",
 	monsterTags = { "beast", "mammal_beast", "melee", "not_int", "physical_affinity", "quest_null_monster_mods", "red_blood", "Unarmed_onhit_audio", "very_slow_movement", },
-	life = 1.1,
+	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.11,
 	evasion = 0.11,
-	fireResist = -30,
+	fireResist = 0,
 	coldResist = 0,
 	lightningResist = 0,
 	chaosResist = 0,
-	companionFireResist = -30,
+	companionFireResist = 0,
 	companionColdResist = 0,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 1.1,
+	damage = 1,
 	damageSpread = 0.2,
 	attackTime = 1.5,
 	attackRange = 6,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 17,
-	spectreReservation = 53,
-	companionReservation = 31.2,
+	spectreReservation = 50,
+	companionReservation = 30,
 	monsterCategory = "Beast",
 	spawnLocation = {
 	},
@@ -14573,26 +14516,26 @@ minions["Metadata/Monsters/ChaosGodRangedFodder/ChaosGodRangedFodder_"] = {
 minions["Metadata/Monsters/ChaosGodJaguar/ChaosGodJaguar_"] = {
 	name = "Scute Lizard",
 	monsterTags = { "beast", "Beast_onhit_audio", "feline_beast", "medium_movement", "melee", "not_int", "not_str", "physical_affinity", "quest_null_monster_mods", "red_blood", },
-	life = 1.85,
+	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
-	evasion = 0.33,
-	fireResist = -30,
+	evasion = 0.25,
+	fireResist = 0,
 	coldResist = 0,
 	lightningResist = 0,
 	chaosResist = 0,
-	companionFireResist = -30,
+	companionFireResist = 0,
 	companionColdResist = 0,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 1.85,
+	damage = 1.5,
 	damageSpread = 0.2,
 	attackTime = 1.5,
 	attackRange = 15,
 	accuracy = 1,
 	critChance = 6,
 	baseMovementSpeed = 37,
-	spectreReservation = 79,
-	companionReservation = 40.8,
+	spectreReservation = 67,
+	companionReservation = 36.6,
 	monsterCategory = "Beast",
 	spawnLocation = {
 	},
@@ -14607,34 +14550,32 @@ minions["Metadata/Monsters/ChaosGodJaguar/ChaosGodJaguar_"] = {
 
 minions["Metadata/Monsters/ChaosGodTriHeadBat/ChaosGodTri-headBat_"] = {
 	name = "Cerberic Bat",
-	monsterTags = { "allows_inc_aoe", "beast", "mammal_beast", "melee", "not_str", "physical_affinity", "quest_null_monster_mods", "ranged", "red_blood", "Unarmed_onhit_audio", "very_slow_movement", },
+	monsterTags = { "allows_inc_aoe", "beast", "mammal_beast", "melee", "not_dex", "not_str", "physical_affinity", "quest_null_monster_mods", "ranged", "red_blood", "Unarmed_onhit_audio", "very_slow_movement", },
 	extraFlags = {
 		recommendedBeast = true,
 	},
-	life = 1.85,
+	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
-	energyShield = 0.11,
-	evasion = 0.33,
+	energyShield = 0.13,
 	fireResist = 0,
-	coldResist = 30,
+	coldResist = 75,
 	lightningResist = 0,
 	chaosResist = 0,
 	companionFireResist = 0,
-	companionColdResist = 30,
+	companionColdResist = 50,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 1.85,
+	damage = 2,
 	damageSpread = 0.2,
 	attackTime = 1.5,
 	attackRange = 10,
 	accuracy = 1,
 	critChance = 6,
 	baseMovementSpeed = 16,
-	spectreReservation = 79,
-	companionReservation = 40.8,
+	spectreReservation = 84,
+	companionReservation = 42.3,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Kriar Peaks (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -14659,7 +14600,7 @@ minions["Metadata/Monsters/ChaosGodGorilla/ChaosGodGorilla_"] = {
 	monsterTags = { "allows_inc_aoe", "beast", "fast_movement", "melee", "MonsterBlunt_onhit_audio", "not_dex", "not_int", "physical_affinity", "primate_beast", "quest_null_monster_mods", "red_blood", },
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.66,
+	armour = 0.7,
 	fireResist = 0,
 	coldResist = 0,
 	lightningResist = 0,
@@ -14668,7 +14609,7 @@ minions["Metadata/Monsters/ChaosGodGorilla/ChaosGodGorilla_"] = {
 	companionColdResist = 0,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 2.5,
+	damage = 2.38,
 	damageSpread = 0.2,
 	attackTime = 1.5,
 	attackRange = 15,
@@ -14679,7 +14620,6 @@ minions["Metadata/Monsters/ChaosGodGorilla/ChaosGodGorilla_"] = {
 	companionReservation = 47.4,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Kriar Peaks (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -14696,7 +14636,7 @@ minions["Metadata/Monsters/ChaosGodGorilla/ChaosGodGorilla_"] = {
 minions["Metadata/Monsters/ChaosGodTriceratops/ChaosGodTriceratops_"] = {
 	name = "Crested Behemoth",
 	monsterTags = { "allows_inc_aoe", "beast", "Beast_onhit_audio", "lightning_affinity", "melee", "not_dex", "not_int", "quest_null_monster_mods", "red_blood", "very_slow_movement", },
-	life = 3.3,
+	life = 3.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 1,
 	fireResist = 0,
@@ -14707,15 +14647,15 @@ minions["Metadata/Monsters/ChaosGodTriceratops/ChaosGodTriceratops_"] = {
 	companionColdResist = 0,
 	companionLightningResist = 30,
 	companionChaosResist = 0,
-	damage = 3.3,
+	damage = 2.98,
 	damageSpread = 0.2,
 	attackTime = 3,
 	attackRange = 20,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 12,
-	spectreReservation = 122,
-	companionReservation = 54.3,
+	spectreReservation = 127,
+	companionReservation = 56.1,
 	monsterCategory = "Beast",
 	spawnLocation = {
 	},
@@ -14726,6 +14666,7 @@ minions["Metadata/Monsters/ChaosGodTriceratops/ChaosGodTriceratops_"] = {
 		"EASChaosGodTriceratopsGigaBeam",
 		"TCChaosGodTriceratops",
 		"GSChaosGodTriceratopsGigaBeam",
+		"GAChaosGodTriceratopsCharge",
 	},
 	modList = {
 		mod("StunDuration", "OVERRIDE", 2.916, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2916]
@@ -14734,7 +14675,7 @@ minions["Metadata/Monsters/ChaosGodTriceratops/ChaosGodTriceratops_"] = {
 
 minions["Metadata/Monsters/Breach/BreachEliteFallenLunarisMonster__"] = {
 	name = "It That Hates",
-	monsterTags = { "allows_additional_projectiles", "caster", "chaos_affinity", "demon", "fast_movement", "melee", "not_dex", "not_str", "red_blood", "Stab_onhit_audio", },
+	monsterTags = { "allows_additional_projectiles", "caster", "chaos_affinity", "demon", "fast_movement", "melee", "not_dex", "not_str", "red_blood", "Stab1HMetal_onhit_audio", },
 	extraFlags = {
 		recommendedSpectre = true,
 	},
@@ -14780,7 +14721,7 @@ minions["Metadata/Monsters/Breach/BreachEliteFallenLunarisMonster__"] = {
 
 minions["Metadata/Monsters/Breach/BreachEliteCorruptedEliteBloater__"] = {
 	name = "It That Lashes",
-	monsterTags = { "allows_inc_aoe", "Claw_onhit_audio", "demon", "humanoid", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "allows_inc_aoe", "demon", "humanoid", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", "very_slow_movement", },
 	life = 2.3,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -14821,7 +14762,7 @@ minions["Metadata/Monsters/Breach/BreachEliteCorruptedEliteBloater__"] = {
 
 minions["Metadata/Monsters/Breach/BreachFodderCorruptedEliteRanger"] = {
 	name = "It That Hunts",
-	monsterTags = { "caster", "chaos_affinity", "Claw_onhit_audio", "demon", "humanoid", "medium_movement", "melee", "not_int", "not_str", "red_blood", },
+	monsterTags = { "caster", "chaos_affinity", "demon", "humanoid", "medium_movement", "melee", "not_int", "not_str", "red_blood", "Slice1HMetal_onhit_audio", },
 	life = 1.2,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.75,
@@ -14861,7 +14802,7 @@ minions["Metadata/Monsters/Breach/BreachFodderCorruptedEliteRanger"] = {
 
 minions["Metadata/Monsters/Breach/BreachFodderCorruptedEliteToothy__"] = {
 	name = "It That Shreds",
-	monsterTags = { "allows_inc_aoe", "Claw_onhit_audio", "demon", "fast_movement", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", "very_fast_movement", },
+	monsterTags = { "allows_inc_aoe", "demon", "fast_movement", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", "very_fast_movement", },
 	life = 1.2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.2,
@@ -14894,7 +14835,7 @@ minions["Metadata/Monsters/Breach/BreachFodderCorruptedEliteToothy__"] = {
 		"GSBreachFodderToothZone",
 	},
 	modList = {
-		mod("BleedChance", "BASE", 25, 1, 0), -- MonsterBleedOnHitChance [bleed_on_hit_with_attacks_% = 25]
+		mod("BleedChance", "BASE", 34, 1, 0), -- MonsterBleedOnHitChance [bleed_on_hit_with_attacks_% = 34]
 		-- set_is_breach_monster [set_is_breach_monster = 1]
 		-- set_monster_beyond_portal_chance_+%_final [set_monster_beyond_portal_chance_+%_final = -50]
 		mod("StunDuration", "OVERRIDE", 2.6, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2600]
@@ -14943,7 +14884,7 @@ minions["Metadata/Monsters/Breach/BreachEliteCorruptedEliteGuard"] = {
 
 minions["Metadata/Monsters/Breach/BreachElitePaleElite1"] = {
 	name = "It That Controls",
-	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "animal_claw_weapon", "bone_armour", "caster", "Claw_onhit_audio", "demon", "fire_affinity", "humanoid", "is_unarmed", "lightning_affinity", "medium_movement", "not_str", "red_blood", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "animal_claw_weapon", "bone_armour", "caster", "demon", "fire_affinity", "humanoid", "is_unarmed", "lightning_affinity", "medium_movement", "not_str", "red_blood", "Slice1HMetal_onhit_audio", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.25,
@@ -14993,7 +14934,7 @@ minions["Metadata/Monsters/Breach/BreachElitePaleElite1"] = {
 
 minions["Metadata/Monsters/Breach/Monsters/FingerDemon/FingerDemon"] = {
 	name = "It That Grasps",
-	monsterTags = { "Claw_onhit_audio", "demon", "fast_movement", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "very_fast_movement", },
+	monsterTags = { "demon", "fast_movement", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", "very_fast_movement", },
 	life = 1.1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.25,
@@ -15030,7 +14971,7 @@ minions["Metadata/Monsters/Breach/Monsters/FingerDemon/FingerDemon"] = {
 
 minions["Metadata/Monsters/Breach/Monsters/HandSpider/HandSpider"] = {
 	name = "It That Crawls",
-	monsterTags = { "Claw_onhit_audio", "demon", "fast_movement", "insect", "melee", "not_int", "not_str", "physical_affinity", "red_blood", },
+	monsterTags = { "demon", "fast_movement", "insect", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.25,
@@ -15107,7 +15048,7 @@ minions["Metadata/Monsters/Breach/Monsters/FingersBat/FingersBat"] = {
 
 minions["Metadata/Monsters/Breach/BreachFodderDemonicSpikeThrower"] = {
 	name = "It That Creeps",
-	monsterTags = { "allows_additional_projectiles", "Claw_onhit_audio", "demon", "humanoid", "lightning_affinity", "melee", "ranged", "red_blood", "very_slow_movement", },
+	monsterTags = { "allows_additional_projectiles", "demon", "humanoid", "lightning_affinity", "melee", "ranged", "red_blood", "Slice1HMetal_onhit_audio", "very_slow_movement", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -15146,7 +15087,7 @@ minions["Metadata/Monsters/Breach/BreachFodderDemonicSpikeThrower"] = {
 
 minions["Metadata/Monsters/Breach/BreachElitePaleElite2"] = {
 	name = "It That Stalks",
-	monsterTags = { "animal_claw_weapon", "bone_armour", "caster", "Claw_onhit_audio", "demon", "is_unarmed", "lightning_affinity", "medium_movement", "melee", "not_int", "not_str", "red_blood", },
+	monsterTags = { "animal_claw_weapon", "bone_armour", "caster", "demon", "is_unarmed", "lightning_affinity", "medium_movement", "melee", "not_int", "not_str", "red_blood", "Slice1HMetal_onhit_audio", },
 	life = 1.8,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.33,
@@ -15195,9 +15136,9 @@ minions["Metadata/Monsters/Breach/BreachElitePaleElite2"] = {
 minions["Metadata/Monsters/ChaosGodTriHeadLizard/ChaosGodTriHeadLizard_"] = {
 	name = "Saurian Servant",
 	monsterTags = { "demon", "not_dex", "not_str", "quest_null_monster_mods", "red_blood", "Unarmed_onhit_audio", "very_slow_movement", },
-	life = 2.2,
+	life = 3,
 	baseDamageIgnoresAttackSpeed = true,
-	energyShield = 0.22,
+	energyShield = 0.23,
 	fireResist = 0,
 	coldResist = 0,
 	lightningResist = 0,
@@ -15206,15 +15147,15 @@ minions["Metadata/Monsters/ChaosGodTriHeadLizard/ChaosGodTriHeadLizard_"] = {
 	companionColdResist = 0,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 2.2,
+	damage = 2.7,
 	damageSpread = 0.2,
 	attackTime = 1.5,
 	attackRange = 14,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 12,
-	spectreReservation = 90,
-	companionReservation = 44.4,
+	spectreReservation = 113,
+	companionReservation = 51.9,
 	monsterCategory = "Demon",
 	spawnLocation = {
 	},
@@ -15252,7 +15193,6 @@ minions["Metadata/Monsters/LeagueRitual/DryadFaction/FungalZombie/DruidicFungusZ
 	companionReservation = 30,
 	monsterCategory = "Undead",
 	spawnLocation = {
-		"The Blackwood (Act 6)",
 		"The Viridian Wildwood (Map)",
 	},
 	skillList = {
@@ -15269,10 +15209,9 @@ minions["Metadata/Monsters/LeagueRitual/DryadFaction/FungalZombie/DruidicFungusZ
 
 minions["Metadata/Monsters/LeagueRitual/DryadFaction/SplitMonster/SplitMonsterSpectre"] = {
 	name = "Treant Splitbeast",
-	monsterTags = { "demon", "fast_movement", "MonsterStab_onhit_audio", "not_dex", "not_int", "red_blood", },
+	monsterTags = { "demon", "fast_movement", "MonsterStab_onhit_audio", "red_blood", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.35,
 	fireResist = 0,
 	coldResist = 0,
 	lightningResist = 0,
@@ -15281,10 +15220,10 @@ minions["Metadata/Monsters/LeagueRitual/DryadFaction/SplitMonster/SplitMonsterSp
 	companionColdResist = 0,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 1.65,
+	damage = 1.43,
 	damageSpread = 0.2,
 	attackTime = 1.5,
-	attackRange = 11,
+	attackRange = 14,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 45,
@@ -15304,14 +15243,13 @@ minions["Metadata/Monsters/LeagueRitual/DryadFaction/SplitMonster/SplitMonsterSp
 
 minions["Metadata/Monsters/LeagueRitual/DryadFaction/HooksMonster/HooksMonster"] = {
 	name = "Treant Hookhorror",
-	monsterTags = { "Claw_onhit_audio", "demon", "fast_movement", "humanoid", "melee", "not_int", "red_blood", "skeleton", },
+	monsterTags = { "demon", "fast_movement", "humanoid", "melee", "not_int", "not_str", "red_blood", "skeleton", "Slice1HMetal_onhit_audio", },
 	extraFlags = {
 		recommendedSpectre = true,
 	},
-	life = 1.1,
+	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.25,
-	evasion = 0.3,
+	evasion = 0.15,
 	fireResist = 0,
 	coldResist = 0,
 	lightningResist = 0,
@@ -15320,18 +15258,17 @@ minions["Metadata/Monsters/LeagueRitual/DryadFaction/HooksMonster/HooksMonster"]
 	companionColdResist = 0,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 1.1,
+	damage = 1.15,
 	damageSpread = 0.2,
 	attackTime = 1.5,
-	attackRange = 11,
+	attackRange = 10,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 43,
-	spectreReservation = 53,
-	companionReservation = 31.2,
+	spectreReservation = 55,
+	companionReservation = 32.1,
 	monsterCategory = "Demon",
 	spawnLocation = {
-		"The Blackwood (Act 6)",
 		"The Viridian Wildwood (Map)",
 	},
 	skillList = {
@@ -15351,7 +15288,7 @@ minions["Metadata/Monsters/LeagueRitual/DryadFaction/RootMonster/RootBehemoth"] 
 	monsterTags = { "beast", "humanoid", "insect", "not_dex", "not_int", "Unarmed_onhit_audio", "very_slow_movement", },
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.75,
+	armour = 0.5,
 	fireResist = 0,
 	coldResist = 0,
 	lightningResist = 0,
@@ -15371,7 +15308,6 @@ minions["Metadata/Monsters/LeagueRitual/DryadFaction/RootMonster/RootBehemoth"] 
 	companionReservation = 47.4,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"The Blackwood (Act 6)",
 		"The Viridian Wildwood (Map)",
 	},
 	skillList = {
@@ -15414,7 +15350,6 @@ minions["Metadata/Monsters/LeagueRitual/DryadFaction/RootMonster/TwigMonsterMele
 	companionReservation = 34.2,
 	monsterCategory = "Construct",
 	spawnLocation = {
-		"The Blackwood (Act 6)",
 		"The Viridian Wildwood (Map)",
 	},
 	skillList = {
@@ -15455,7 +15390,6 @@ minions["Metadata/Monsters/LeagueRitual/DryadFaction/RootMonster/TwigMonsterCast
 	companionReservation = 34.2,
 	monsterCategory = "Construct",
 	spawnLocation = {
-		"The Blackwood (Act 6)",
 		"The Viridian Wildwood (Map)",
 	},
 	skillList = {
@@ -15497,7 +15431,6 @@ minions["Metadata/Monsters/LeagueRitual/DryadFaction/RootMonster/TwigMonsterCast
 	companionReservation = 34.2,
 	monsterCategory = "Construct",
 	spawnLocation = {
-		"The Blackwood (Act 6)",
 		"The Viridian Wildwood (Map)",
 	},
 	skillList = {
@@ -15514,17 +15447,16 @@ minions["Metadata/Monsters/LeagueRitual/DryadFaction/RootMonster/TwigMonsterCast
 
 minions["Metadata/Monsters/LeagueRitual/DemonFaction/CaveDweller_"] = {
 	name = "Nameless Dweller",
-	monsterTags = { "allows_inc_aoe", "beast", "Beast_onhit_audio", "mammal_beast", "medium_movement", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "allows_inc_aoe", "beast", "Beast_onhit_audio", "mammal_beast", "medium_movement", "melee", "physical_affinity", "red_blood", },
 	life = 1.7,
 	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.1,
 	fireResist = 0,
 	coldResist = 0,
-	lightningResist = 30,
+	lightningResist = -30,
 	chaosResist = 0,
 	companionFireResist = 0,
 	companionColdResist = 0,
-	companionLightningResist = 30,
+	companionLightningResist = -30,
 	companionChaosResist = 0,
 	damage = 1.7,
 	damageSpread = 0.2,
@@ -15537,7 +15469,6 @@ minions["Metadata/Monsters/LeagueRitual/DemonFaction/CaveDweller_"] = {
 	companionReservation = 39,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"The Blackwood (Act 6)",
 		"The Viridian Wildwood (Map)",
 	},
 	skillList = {
@@ -15554,14 +15485,13 @@ minions["Metadata/Monsters/LeagueRitual/DemonFaction/CaveDweller_"] = {
 
 minions["Metadata/Monsters/LeagueRitual/DemonFaction/PrimordialMonster3_"] = {
 	name = "Nameless Horror",
-	monsterTags = { "beast", "Claw_onhit_audio", "fast_movement", "not_int", "red_blood", },
+	monsterTags = { "beast", "fast_movement", "not_int", "not_str", "red_blood", "Slice1HMetal_onhit_audio", },
 	extraFlags = {
 		recommendedSpectre = true,
 		recommendedBeast = true,
 	},
-	life = 1,
+	life = 1.35,
 	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.35,
 	evasion = 0.25,
 	fireResist = 0,
 	coldResist = 0,
@@ -15571,18 +15501,17 @@ minions["Metadata/Monsters/LeagueRitual/DemonFaction/PrimordialMonster3_"] = {
 	companionColdResist = 0,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 1.2,
+	damage = 1.35,
 	damageSpread = 0.2,
 	attackTime = 1.5,
 	attackRange = 16,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 44,
-	spectreReservation = 50,
-	companionReservation = 30,
+	spectreReservation = 62,
+	companionReservation = 34.8,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"The Blackwood (Act 6)",
 		"The Viridian Wildwood (Map)",
 	},
 	skillList = {
@@ -15620,7 +15549,6 @@ minions["Metadata/Monsters/LeagueRitual/DemonFaction/DemonRhoa"] = {
 	companionReservation = 34.2,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"The Blackwood (Act 6)",
 		"The Viridian Wildwood (Map)",
 	},
 	skillList = {
@@ -15660,7 +15588,6 @@ minions["Metadata/Monsters/LeagueRitual/DemonFaction/DemonRat"] = {
 	companionReservation = 25.8,
 	monsterCategory = "Undead",
 	spawnLocation = {
-		"The Blackwood (Act 6)",
 		"The Viridian Wildwood (Map)",
 	},
 	skillList = {
@@ -15697,7 +15624,6 @@ minions["Metadata/Monsters/LeagueRitual/DemonFaction/DemonBurrower"] = {
 	companionReservation = 47.4,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"The Blackwood (Act 6)",
 		"The Viridian Wildwood (Map)",
 	},
 	skillList = {
@@ -15744,7 +15670,6 @@ minions["Metadata/Monsters/LeagueRitual/DemonFaction/DemonHulk_"] = {
 	companionReservation = 42.3,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"The Blackwood (Act 6)",
 		"The Viridian Wildwood (Map)",
 	},
 	skillList = {
@@ -15795,7 +15720,7 @@ minions["Metadata/Monsters/LeagueRitual/DemonFaction/DemonMonkey"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedDaggersBloodUltimatium"] = {
 	name = "Chaos Zealot",
-	monsterTags = { "1HSword_onhit_audio", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "quest_null_monster_mods", "red_blood", "very_fast_movement", },
+	monsterTags = { "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "quest_null_monster_mods", "red_blood", "Sword1H_onhit_audio", "very_fast_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.3,
@@ -15820,6 +15745,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedDaggersBloodUltimatium
 	companionReservation = 30,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Necromancer's Gathering (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -15831,7 +15757,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedDaggersBloodUltimatium
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedKnifestickBloodUltimatium"] = {
 	name = "Chaos Zealot",
-	monsterTags = { "1HSword_onhit_audio", "allows_inc_aoe", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "quest_null_monster_mods", "red_blood", },
+	monsterTags = { "allows_inc_aoe", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "quest_null_monster_mods", "red_blood", "Sword1H_onhit_audio", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.4,
@@ -15855,6 +15781,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedKnifestickBloodUltimat
 	companionReservation = 32.1,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Necromancer's Gathering (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -15867,7 +15794,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedKnifestickBloodUltimat
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedKnifestickChaosUltimatium"] = {
 	name = "Chaos Zealot",
-	monsterTags = { "1HSword_onhit_audio", "allows_inc_aoe", "chaos_affinity", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "quest_null_monster_mods", "red_blood", },
+	monsterTags = { "allows_inc_aoe", "chaos_affinity", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "quest_null_monster_mods", "red_blood", "Sword1H_onhit_audio", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.4,
@@ -15891,6 +15818,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedKnifestickChaosUltimat
 	companionReservation = 32.1,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Necromancer's Gathering (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -15903,7 +15831,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedKnifestickChaosUltimat
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedKnifestickColdUltimatium"] = {
 	name = "Chaos Zealot",
-	monsterTags = { "1HSword_onhit_audio", "allows_inc_aoe", "cold_affinity", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "quest_null_monster_mods", "red_blood", },
+	monsterTags = { "allows_inc_aoe", "cold_affinity", "cultist", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "quest_null_monster_mods", "red_blood", "Sword1H_onhit_audio", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.4,
@@ -15927,6 +15855,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedKnifestickColdUltimati
 	companionReservation = 32.1,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Necromancer's Gathering (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -15939,7 +15868,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedKnifestickColdUltimati
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedKnifestickFireUltimatium"] = {
 	name = "Chaos Zealot",
-	monsterTags = { "1HSword_onhit_audio", "allows_inc_aoe", "cultist", "fast_movement", "fire_affinity", "human", "humanoid", "melee", "not_int", "not_str", "quest_null_monster_mods", "red_blood", },
+	monsterTags = { "allows_inc_aoe", "cultist", "fast_movement", "fire_affinity", "human", "humanoid", "melee", "not_int", "not_str", "quest_null_monster_mods", "red_blood", "Sword1H_onhit_audio", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.4,
@@ -15963,6 +15892,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedKnifestickFireUltimati
 	companionReservation = 32.1,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Necromancer's Gathering (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -15975,7 +15905,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedKnifestickFireUltimati
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedKnifestickLightning__Ultimatium"] = {
 	name = "Chaos Zealot",
-	monsterTags = { "1HSword_onhit_audio", "allows_inc_aoe", "cultist", "fast_movement", "human", "humanoid", "lightning_affinity", "melee", "not_int", "not_str", "quest_null_monster_mods", "red_blood", },
+	monsterTags = { "allows_inc_aoe", "cultist", "fast_movement", "human", "humanoid", "lightning_affinity", "melee", "not_int", "not_str", "quest_null_monster_mods", "red_blood", "Sword1H_onhit_audio", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.4,
@@ -15999,6 +15929,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedKnifestickLightning__U
 	companionReservation = 32.1,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Necromancer's Gathering (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -16011,7 +15942,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedKnifestickLightning__U
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedSpearBloodUltimatium"] = {
 	name = "Chaos Zealot",
-	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "caster", "cultist", "fast_movement", "human", "humanoid", "not_str", "physical_affinity", "quest_null_monster_mods", "red_blood", "Stab_onhit_audio", "very_fast_movement", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "caster", "cultist", "fast_movement", "human", "humanoid", "not_str", "physical_affinity", "quest_null_monster_mods", "red_blood", "Stab1HMetal_onhit_audio", "very_fast_movement", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.2,
@@ -16036,6 +15967,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedSpearBloodUltimatium"]
 	companionReservation = 32.1,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Necromancer's Gathering (Map)",
 	},
 	skillList = {
 		"MMSVaalZealotBloodMortar",
@@ -16049,7 +15981,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedSpearBloodUltimatium"]
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedSpearChaosUltimatium"] = {
 	name = "Chaos Zealot",
-	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "caster", "chaos_affinity", "cultist", "fast_movement", "human", "humanoid", "not_str", "quest_null_monster_mods", "red_blood", "Stab_onhit_audio", "very_fast_movement", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "caster", "chaos_affinity", "cultist", "fast_movement", "human", "humanoid", "not_str", "quest_null_monster_mods", "red_blood", "Stab1HMetal_onhit_audio", "very_fast_movement", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.2,
@@ -16074,6 +16006,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedSpearChaosUltimatium"]
 	companionReservation = 32.1,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Necromancer's Gathering (Map)",
 	},
 	skillList = {
 		"MMSVaalZealotChaosMortar",
@@ -16087,7 +16020,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedSpearChaosUltimatium"]
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedSpearColdUltimatium"] = {
 	name = "Chaos Zealot",
-	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "caster", "cold_affinity", "cultist", "fast_movement", "human", "humanoid", "not_str", "quest_null_monster_mods", "red_blood", "Stab_onhit_audio", "very_fast_movement", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "caster", "cold_affinity", "cultist", "fast_movement", "human", "humanoid", "not_str", "quest_null_monster_mods", "red_blood", "Stab1HMetal_onhit_audio", "very_fast_movement", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.2,
@@ -16112,6 +16045,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedSpearColdUltimatium"] 
 	companionReservation = 32.1,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Necromancer's Gathering (Map)",
 	},
 	skillList = {
 		"MPSVaalZealotColdProjectile",
@@ -16125,7 +16059,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedSpearColdUltimatium"] 
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedSpearFireUltimatium"] = {
 	name = "Chaos Zealot",
-	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "caster", "cultist", "fast_movement", "fire_affinity", "human", "humanoid", "not_str", "quest_null_monster_mods", "red_blood", "Stab_onhit_audio", "very_fast_movement", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "caster", "cultist", "fast_movement", "fire_affinity", "human", "humanoid", "not_str", "quest_null_monster_mods", "red_blood", "Stab1HMetal_onhit_audio", "very_fast_movement", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.2,
@@ -16150,6 +16084,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedSpearFireUltimatium"] 
 	companionReservation = 32.1,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Necromancer's Gathering (Map)",
 	},
 	skillList = {
 		"GTVaalZealotSpearFireStorm",
@@ -16164,7 +16099,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedSpearFireUltimatium"] 
 
 minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedSpearLightningUltimatium_"] = {
 	name = "Chaos Zealot",
-	monsterTags = { "2HBluntWood_onhit_audio", "allows_additional_projectiles", "allows_inc_aoe", "caster", "cultist", "fast_movement", "human", "humanoid", "lightning_affinity", "not_str", "quest_null_monster_mods", "red_blood", "very_fast_movement", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "caster", "cultist", "fast_movement", "human", "humanoid", "lightning_affinity", "Mace2HWood_onhit_audio", "not_str", "quest_null_monster_mods", "red_blood", "very_fast_movement", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.2,
@@ -16189,6 +16124,7 @@ minions["Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedSpearLightningUltimati
 	companionReservation = 32.1,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Necromancer's Gathering (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeedLightning",
@@ -16247,7 +16183,7 @@ minions["Metadata/Monsters/KaruiSpiritTortoise/SpiritTortoise_"] = {
 
 minions["Metadata/Monsters/PlagueBringer/TwilightOrderPlagueBringer"] = {
 	name = "Gargantuan Wasp",
-	monsterTags = { "beast", "Claw_onhit_audio", "fast_movement", "insect", "melee", "physical_affinity", "very_fast_movement", },
+	monsterTags = { "beast", "fast_movement", "insect", "melee", "physical_affinity", "Slice1HMetal_onhit_audio", "very_fast_movement", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = -30,
@@ -16270,7 +16206,6 @@ minions["Metadata/Monsters/PlagueBringer/TwilightOrderPlagueBringer"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Arastas (Act 4)",
-		"Ashen Forest (Act 6)",
 		"Mournful Cliffside",
 		"Found in Maps",
 		"Trenches (Map)",
@@ -16288,7 +16223,7 @@ minions["Metadata/Monsters/PlagueBringer/TwilightOrderPlagueBringer"] = {
 
 minions["Metadata/Monsters/DrownedCrew/DrownedCrewSword_"] = {
 	name = "Drowned Explorer",
-	monsterTags = { "1HSword_onhit_audio", "humanoid", "melee", "melee_mod", "monster_barely_moves", "physical_affinity", "skeleton", "undead", "very_slow_movement", },
+	monsterTags = { "humanoid", "melee", "melee_mod", "monster_barely_moves", "physical_affinity", "skeleton", "Sword1H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -16313,7 +16248,6 @@ minions["Metadata/Monsters/DrownedCrew/DrownedCrewSword_"] = {
 	spawnLocation = {
 		"Castaway (Map)",
 		"Flotsam (Map)",
-		"Glacial Tarn (Act 6)",
 		"Journey's End (Act 4)",
 		"Kedge Bay (Act 4)",
 		"Port (Map)",
@@ -16523,6 +16457,7 @@ minions["Metadata/Monsters/Pirates/PirateCannon"] = {
 		"Castaway (Map)",
 		"Flotsam (Map)",
 		"Journey's End (Act 4)",
+		"Oriath Harbour (Act 5)",
 		"Port (Map)",
 		"Found in Maps",
 	},
@@ -16563,6 +16498,7 @@ minions["Metadata/Monsters/Pirates/PirateBarrel"] = {
 		"Castaway (Map)",
 		"Flotsam (Map)",
 		"Journey's End (Act 4)",
+		"Oriath Harbour (Act 5)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -16602,6 +16538,7 @@ minions["Metadata/Monsters/GullGoliath/GullGoliath_"] = {
 	companionReservation = 42.3,
 	monsterCategory = "Beast",
 	spawnLocation = {
+		"Colony (Map)",
 		"Secluded Temple",
 		"Shrike Island (Act 4)",
 		"Found in Maps",
@@ -16648,6 +16585,7 @@ minions["Metadata/Monsters/GullMen/GullMen"] = {
 	companionReservation = 31.2,
 	monsterCategory = "Beast",
 	spawnLocation = {
+		"Colony (Map)",
 		"Secluded Temple",
 		"Shrike Island (Act 4)",
 		"Found in Maps",
@@ -16719,6 +16657,7 @@ minions["Metadata/Monsters/WingedFiend/CrawGull"] = {
 	companionReservation = 26.7,
 	monsterCategory = "Beast",
 	spawnLocation = {
+		"Kinfolk Bestiary (Act 4)",
 		"Secluded Temple",
 		"Shrike Island (Act 4)",
 		"Found in Maps",
@@ -16846,7 +16785,7 @@ minions["Metadata/Monsters/HarpyMonster/GullHarpy"] = {
 
 minions["Metadata/Monsters/CageSkeleton/CageSkeleton_"] = {
 	name = "Rattling Gibbet",
-	monsterTags = { "1HSword_onhit_audio", "allows_inc_aoe", "melee", "not_dex", "not_int", "physical_affinity", "skeleton", "undead", "very_slow_movement", },
+	monsterTags = { "allows_inc_aoe", "melee", "not_dex", "not_int", "physical_affinity", "skeleton", "Sword1H_onhit_audio", "undead", "very_slow_movement", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.7,
@@ -16872,7 +16811,6 @@ minions["Metadata/Monsters/CageSkeleton/CageSkeleton_"] = {
 		"Abandoned Prison (Act 4)",
 		"Stronghold (Map)",
 		"Found in Maps",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeedComboTEMP",
@@ -16885,7 +16823,7 @@ minions["Metadata/Monsters/CageSkeleton/CageSkeleton_"] = {
 
 minions["Metadata/Monsters/PrisonTorturerZombieMonster/ZombieTorturer"] = {
 	name = "Eternal Torturer",
-	monsterTags = { "2HSharpMetal_onhit_audio", "fast_movement", "humanoid", "melee", "not_int", "physical_affinity", "undead", "zombie", },
+	monsterTags = { "fast_movement", "humanoid", "melee", "not_int", "physical_affinity", "Sword2H_onhit_audio", "undead", "zombie", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.15,
@@ -16911,9 +16849,9 @@ minions["Metadata/Monsters/PrisonTorturerZombieMonster/ZombieTorturer"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Abandoned Prison (Act 4)",
+		"Ogham Prison (Act 1)",
 		"Prison Hideout (Map)",
 		"Found in Maps",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -16927,11 +16865,10 @@ minions["Metadata/Monsters/PrisonTorturerZombieMonster/ZombieTorturer"] = {
 
 minions["Metadata/Monsters/NecromancerRemakeBook/SpinedNecromancer"] = {
 	name = "Spined Necromancer",
-	monsterTags = { "allows_inc_aoe", "caster", "flying", "not_str", "physical_affinity", "red_blood", "slow_movement", "Unarmed_onhit_audio", "undead", },
+	monsterTags = { "allows_inc_aoe", "caster", "flying", "not_dex", "not_str", "physical_affinity", "red_blood", "slow_movement", "Unarmed_onhit_audio", "undead", },
 	life = 1.49,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.3,
-	evasion = 0.25,
 	fireResist = 30,
 	coldResist = 30,
 	lightningResist = 30,
@@ -16952,9 +16889,12 @@ minions["Metadata/Monsters/NecromancerRemakeBook/SpinedNecromancer"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Abandoned Prison (Act 4)",
+		"Crimson Cemetery (Act 1)",
+		"Fortified Penitentiary (Map)",
+		"Noble Necropolis (Map)",
+		"Ogham Prison (Act 1)",
 		"Solitary Confinement (Act 4)",
 		"Found in Maps",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -16970,22 +16910,21 @@ minions["Metadata/Monsters/NecromancerRemakeBook/SpinedNecromancer"] = {
 
 minions["Metadata/Monsters/SkeletonProwler/SkeletonProwler_"] = {
 	name = "Prowling Skeleton",
-	monsterTags = { "bones", "fast_movement", "melee", "not_dex", "not_int", "physical_affinity", "skeleton", "Unarmed_onhit_audio", "undead", },
+	monsterTags = { "bones", "fast_movement", "melee", "physical_affinity", "skeleton", "Unarmed_onhit_audio", "undead", },
 	life = 1.25,
 	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.5,
 	fireResist = 0,
-	coldResist = 0,
+	coldResist = 30,
 	lightningResist = 0,
 	chaosResist = 0,
 	companionFireResist = 0,
-	companionColdResist = 0,
+	companionColdResist = 30,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
 	damage = 1.25,
 	damageSpread = 0.2,
 	attackTime = 1.32,
-	attackRange = 12,
+	attackRange = 13,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 41,
@@ -16994,9 +16933,7 @@ minions["Metadata/Monsters/SkeletonProwler/SkeletonProwler_"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Abandoned Prison (Act 4)",
-		"Holten (Act 6)",
 		"Solitary Confinement (Act 4)",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -17034,7 +16971,6 @@ minions["Metadata/Monsters/RatMonster/RatMonsterPrison"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Abandoned Prison (Act 4)",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -17073,7 +17009,6 @@ minions["Metadata/Monsters/Zombies/UpperPrison/PrisonZombieUnarmed_"] = {
 	spawnLocation = {
 		"Abandoned Prison (Act 4)",
 		"Found in Maps",
-		"Wolvenhold (Act 6)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -17110,7 +17045,6 @@ minions["Metadata/Monsters/PaleWalker/PaleWalkerWave"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Frozen Falls (Map)",
-		"Glacial Tarn (Act 6)",
 		"Solitary Confinement (Act 4)",
 		"Found in Maps",
 	},
@@ -17149,7 +17083,6 @@ minions["Metadata/Monsters/PaleWalker/PaleWalkerMirage"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Frozen Falls (Map)",
-		"Glacial Tarn (Act 6)",
 		"Solitary Confinement (Act 4)",
 		"Found in Maps",
 	},
@@ -17188,7 +17121,6 @@ minions["Metadata/Monsters/PaleWalker/PaleWalkerShield_"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Frozen Falls (Map)",
-		"Glacial Tarn (Act 6)",
 		"Solitary Confinement (Act 4)",
 		"Found in Maps",
 	},
@@ -17203,7 +17135,7 @@ minions["Metadata/Monsters/PaleWalker/PaleWalkerShield_"] = {
 
 minions["Metadata/Monsters/PrisonStalker/UpperPrisonStalker"] = {
 	name = "Eternal Guard",
-	monsterTags = { "Claw_onhit_audio", "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "undead", "very_fast_movement", },
+	monsterTags = { "fast_movement", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", "undead", "very_fast_movement", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.4,
@@ -17227,6 +17159,8 @@ minions["Metadata/Monsters/PrisonStalker/UpperPrisonStalker"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Abandoned Prison (Act 4)",
+		"Fortified Penitentiary (Map)",
+		"Ogham Prison (Act 1)",
 		"Solitary Confinement (Act 4)",
 		"Found in Maps",
 	},
@@ -17266,7 +17200,6 @@ minions["Metadata/Monsters/TarHulk/PaleHulk_"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Frozen Falls (Map)",
-		"Glacial Tarn (Act 6)",
 		"Solitary Confinement (Act 4)",
 		"Found in Maps",
 	},
@@ -17344,7 +17277,6 @@ minions["Metadata/Monsters/RumCarrier/PaleCrawler_"] = {
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Frozen Falls (Map)",
-		"Glacial Tarn (Act 6)",
 		"Solitary Confinement (Act 4)",
 		"Found in Maps",
 	},
@@ -17425,7 +17357,6 @@ minions["Metadata/Monsters/ElephantRhino/ElephantRhino"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Azmerian Ranges (Map)",
-		"Kriar Village (Act 6)",
 		"Shoreline Hideout (Act 4)",
 		"Found in Maps",
 		"Whakapanu Island (Act 4)",
@@ -17455,7 +17386,7 @@ minions["Metadata/Monsters/ElephantRhino/ElephantRhino"] = {
 
 minions["Metadata/Monsters/DeepDwellerBoss/SpikedDweller"] = {
 	name = "Spiked Scuttler",
-	monsterTags = { "allows_inc_aoe", "beast", "Claw_onhit_audio", "cold_affinity", "crustacean_beast", "melee", "not_dex", "not_int", "physical_affinity", "very_slow_movement", },
+	monsterTags = { "allows_inc_aoe", "beast", "cold_affinity", "crustacean_beast", "melee", "not_dex", "not_int", "physical_affinity", "Slice1HMetal_onhit_audio", "very_slow_movement", },
 	life = 2.25,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 1,
@@ -17523,7 +17454,6 @@ minions["Metadata/Monsters/StonebackRhoa/StonebackRhoa"] = {
 		"Azmerian Ranges (Map)",
 		"Shoreline Hideout (Act 4)",
 		"Sprawling Jungle",
-		"The Khari Crossing (Act 6)",
 		"Found in Maps",
 		"Whakapanu Island (Act 4)",
 	},
@@ -17574,7 +17504,7 @@ minions["Metadata/Monsters/StonebackRhoa/GoblinStonebackRhoa"] = {
 
 minions["Metadata/Monsters/Goblins/GoblinStabber"] = {
 	name = "Skulltop Kin",
-	monsterTags = { "fast_movement", "humanoid", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", "Stab_onhit_audio", },
+	monsterTags = { "fast_movement", "humanoid", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", "Stab1HMetal_onhit_audio", },
 	life = 0.7,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.4,
@@ -17600,6 +17530,7 @@ minions["Metadata/Monsters/Goblins/GoblinStabber"] = {
 	spawnLocation = {
 		"Caldera (Map)",
 		"Isle of Kin (Act 4)",
+		"Kinfolk Bestiary (Act 4)",
 		"Found in Maps",
 		"Volcanic Warrens (Act 4)",
 	},
@@ -17614,7 +17545,7 @@ minions["Metadata/Monsters/Goblins/GoblinStabber"] = {
 
 minions["Metadata/Monsters/Goblins/GoblinStabberNoSkull"] = {
 	name = "Feral Kin",
-	monsterTags = { "fast_movement", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Stab_onhit_audio", },
+	monsterTags = { "fast_movement", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Stab1HMetal_onhit_audio", },
 	life = 0.7,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.4,
@@ -17640,6 +17571,7 @@ minions["Metadata/Monsters/Goblins/GoblinStabberNoSkull"] = {
 	spawnLocation = {
 		"Caldera (Map)",
 		"Isle of Kin (Act 4)",
+		"Kinfolk Bestiary (Act 4)",
 		"Found in Maps",
 		"Volcanic Warrens (Act 4)",
 	},
@@ -17654,7 +17586,7 @@ minions["Metadata/Monsters/Goblins/GoblinStabberNoSkull"] = {
 
 minions["Metadata/Monsters/Goblins/GoblinSpearman/GoblinSpearman"] = {
 	name = "Spearbearer Kin",
-	monsterTags = { "allows_additional_projectiles", "humanoid", "medium_movement", "melee", "not_int", "physical_affinity", "ranged", "red_blood", "Stab_onhit_audio", },
+	monsterTags = { "allows_additional_projectiles", "humanoid", "medium_movement", "melee", "not_int", "physical_affinity", "ranged", "red_blood", "Stab1HMetal_onhit_audio", },
 	life = 0.75,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -17681,6 +17613,7 @@ minions["Metadata/Monsters/Goblins/GoblinSpearman/GoblinSpearman"] = {
 	spawnLocation = {
 		"Caldera (Map)",
 		"Isle of Kin (Act 4)",
+		"Kinfolk Bestiary (Act 4)",
 		"Found in Maps",
 		"Volcanic Warrens (Act 4)",
 	},
@@ -17715,7 +17648,6 @@ minions["Metadata/Monsters/Goblins/GoblinStiltsFighter/GoblinStiltsFighter"] = {
 	accuracy = 1,
 	critChance = 6,
 	weaponType1 = "Spear",
-	weaponType2 = "Shield",
 	baseMovementSpeed = 32,
 	spectreReservation = 46,
 	companionReservation = 28.2,
@@ -17723,6 +17655,7 @@ minions["Metadata/Monsters/Goblins/GoblinStiltsFighter/GoblinStiltsFighter"] = {
 	spawnLocation = {
 		"Caldera (Map)",
 		"Isle of Kin (Act 4)",
+		"Kinfolk Bestiary (Act 4)",
 		"Found in Maps",
 		"Volcanic Warrens (Act 4)",
 	},
@@ -17768,6 +17701,7 @@ minions["Metadata/Monsters/Goblins/GoblinDrummer/GoblinDrummer"] = {
 	spawnLocation = {
 		"Caldera (Map)",
 		"Isle of Kin (Act 4)",
+		"Kinfolk Bestiary (Act 4)",
 		"Found in Maps",
 		"Volcanic Warrens (Act 4)",
 	},
@@ -17811,6 +17745,7 @@ minions["Metadata/Monsters/Goblins/GoblinTusker/GoblinTusker"] = {
 	spawnLocation = {
 		"Caldera (Map)",
 		"Isle of Kin (Act 4)",
+		"Kinfolk Bestiary (Act 4)",
 		"Found in Maps",
 		"Volcanic Warrens (Act 4)",
 	},
@@ -17850,6 +17785,7 @@ minions["Metadata/Monsters/Goblins/GoblinShaman/GoblinShaman"] = {
 	spawnLocation = {
 		"Caldera (Map)",
 		"Isle of Kin (Act 4)",
+		"Kinfolk Bestiary (Act 4)",
 		"Found in Maps",
 		"Volcanic Warrens (Act 4)",
 	},
@@ -17891,8 +17827,7 @@ minions["Metadata/Monsters/HarpyMonster/MagmaHarpy/MagmaHarpy"] = {
 	companionReservation = 33.3,
 	monsterCategory = "Demon",
 	spawnLocation = {
-		"The Galai Gates (Act 6)",
-		"The Khari Crossing (Act 6)",
+		"Raucous Menagerie (Map)",
 		"Found in Maps",
 		"Volcanic Warrens (Act 4)",
 	},
@@ -18127,7 +18062,6 @@ minions["Metadata/Monsters/TentacleDemonFemale/TentacleWhipper"] = {
 	companionReservation = 32.7,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
-		"Howling Caves (Act 6)",
 		"Singing Caverns (Act 4)",
 		"Found in Maps",
 	},
@@ -18264,7 +18198,6 @@ minions["Metadata/Monsters/BrineMaiden/BrineMaiden"] = {
 	companionReservation = 33.3,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Howling Caves (Act 6)",
 		"Singing Caverns (Act 4)",
 		"Found in Maps",
 	},
@@ -18342,7 +18275,10 @@ minions["Metadata/Monsters/KaruiTuatara/KaruiTuatara_"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Eye of Hinekora (Act 4)",
+		"Frenzied Village (Map)",
+		"Morukoa Castle",
 		"Sinkhole (Map)",
+		"Tavakai's Dream (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -18356,8 +18292,8 @@ minions["Metadata/Monsters/KaruiTuatara/KaruiTuatara_"] = {
 
 minions["Metadata/Monsters/KaruiSoulCaster/KaruiSoulCaster_"] = {
 	name = "Ancestral Channeler",
-	monsterTags = { "human", "humanoid", "medium_movement", "not_dex", "not_str", "red_blood", "Unarmed_onhit_audio", },
-	life = 0.5,
+	monsterTags = { "fast_movement", "ghost", "human", "humanoid", "karui", "not_dex", "not_str", "red_blood", "Unarmed_onhit_audio", },
+	life = 1.25,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.3,
 	fireResist = 0,
@@ -18374,12 +18310,14 @@ minions["Metadata/Monsters/KaruiSoulCaster/KaruiSoulCaster_"] = {
 	attackRange = 14,
 	accuracy = 1,
 	critChance = 5,
-	baseMovementSpeed = 32,
+	baseMovementSpeed = 43,
 	spectreReservation = 59,
 	companionReservation = 33.3,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Frenzied Village (Map)",
 		"Halls of the Dead (Act 4)",
+		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
 	},
@@ -18424,7 +18362,9 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiArcher_______"] = {
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Halls of the Dead (Act 4)",
+		"Morukoa Castle",
 		"Sinkhole (Map)",
+		"Tavakai's Dream (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -18441,7 +18381,7 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiArcher_______"] = {
 
 minions["Metadata/Monsters/FallenKarui/FallenKaruiShieldAxe"] = {
 	name = "Ancestral Guardian",
-	monsterTags = { "1HAxe_onhit_audio", "fast_movement", "human", "humanoid", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "Axe1HMetal_onhit_audio", "fast_movement", "human", "humanoid", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.75,
@@ -18460,13 +18400,14 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiShieldAxe"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Axe",
-	weaponType2 = "Shield",
 	baseMovementSpeed = 41,
 	spectreReservation = 67,
 	companionReservation = 36.6,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Frenzied Village (Map)",
 		"Halls of the Dead (Act 4)",
+		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
 	},
@@ -18482,7 +18423,7 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiShieldAxe"] = {
 
 minions["Metadata/Monsters/FallenKarui/FallenKaruiTwoHandAxe"] = {
 	name = "Ancestral Warrior",
-	monsterTags = { "2HAxe_onhit_audio", "allows_inc_aoe", "human", "humanoid", "medium_movement", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "allows_inc_aoe", "Axe2HMetal_onhit_audio", "human", "humanoid", "medium_movement", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
 	life = 1.6,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -18501,12 +18442,14 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiTwoHandAxe"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "Two Hand Axe",
-	baseMovementSpeed = 32,
+	baseMovementSpeed = 37,
 	spectreReservation = 71,
 	companionReservation = 37.8,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Frenzied Village (Map)",
 		"Halls of the Dead (Act 4)",
+		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
 	},
@@ -18521,7 +18464,7 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiTwoHandAxe"] = {
 
 minions["Metadata/Monsters/FallenKarui/FallenKaruiOneHandMace"] = {
 	name = "Ancestral Headtaker",
-	monsterTags = { "1HBluntStone_onhit_audio", "human", "humanoid", "medium_movement", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "human", "humanoid", "Mace1HStone_onhit_audio", "medium_movement", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -18540,12 +18483,14 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiOneHandMace"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Mace",
-	baseMovementSpeed = 32,
+	baseMovementSpeed = 37,
 	spectreReservation = 67,
 	companionReservation = 36.6,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Frenzied Village (Map)",
 		"Halls of the Dead (Act 4)",
+		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
 	},
@@ -18618,6 +18563,7 @@ minions["Metadata/Monsters/LeagueAncestral/StandaloneNgamahu/BlackbarkDemolisher
 	companionReservation = 38.4,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Morukoa Castle",
 	},
 	skillList = {
 		"GABlackbarkDemolisherFireSlam",
@@ -18655,6 +18601,7 @@ minions["Metadata/Monsters/LeagueAncestral/StandaloneTasalio/SpearfisherStandalo
 	companionReservation = 34.2,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Morukoa Castle",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeedColdCombo35",
@@ -18729,6 +18676,7 @@ minions["Metadata/Monsters/LeagueAncestral/StandaloneTasalio/TrawlerStandalone_"
 	companionReservation = 32.7,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Morukoa Castle",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -18748,7 +18696,7 @@ minions["Metadata/Monsters/LeagueAncestral/StandaloneTasalio/TrawlerStandalone_"
 minions["Metadata/Monsters/PlagueSwarm/TwilightOrderPlagueSwarm"] = {
 	name = "Swarming Wasp",
 	monsterTags = { "beast", "fast_movement", "insect", "melee", "not_int", "not_str", "physical_affinity", "Unarmed_onhit_audio", "very_fast_movement", },
-	life = 0.5,
+	life = 0.7,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.6,
 	fireResist = -30,
@@ -18759,19 +18707,18 @@ minions["Metadata/Monsters/PlagueSwarm/TwilightOrderPlagueSwarm"] = {
 	companionColdResist = 0,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 0.5,
+	damage = 0.7,
 	damageSpread = 0.2,
 	attackTime = 1.005,
 	attackRange = 6,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 50,
-	spectreReservation = 29,
-	companionReservation = 21,
+	spectreReservation = 38,
+	companionReservation = 24.9,
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Arastas (Act 4)",
-		"Ashen Forest (Act 6)",
 		"Mournful Cliffside",
 		"Found in Maps",
 		"Trenches (Map)",
@@ -18823,7 +18770,7 @@ minions["Metadata/Monsters/PlagueSwarm/LargeParasiticCrab"] = {
 
 minions["Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Cleaver/ExcavatorCleaver"] = {
 	name = "Zealous Guard",
-	monsterTags = { "1HBluntStone_onhit_audio", "allows_inc_aoe", "fast_movement", "humanoid", "lightning_affinity", "melee", "physical_affinity", "red_blood", },
+	monsterTags = { "allows_inc_aoe", "fast_movement", "humanoid", "lightning_affinity", "Mace1HStone_onhit_audio", "melee", "physical_affinity", "red_blood", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -18846,6 +18793,7 @@ minions["Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Cleaver/Excavat
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Digsite (Map)",
+		"Enslavement Quarry (Act 5)",
 		"The Excavation (Act 4)",
 		"Found in Maps",
 	},
@@ -18861,7 +18809,7 @@ minions["Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Cleaver/Excavat
 
 minions["Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Maul/ExcavatorMaulSpectre"] = {
 	name = "Zealous Pillarcrusher",
-	monsterTags = { "2HBluntMetal_onhit_audio", "allows_inc_aoe", "humanoid", "lightning_affinity", "melee", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "allows_inc_aoe", "humanoid", "lightning_affinity", "Mace2HMetal_onhit_audio", "melee", "physical_affinity", "red_blood", "very_slow_movement", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -18884,6 +18832,7 @@ minions["Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Maul/ExcavatorM
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Digsite (Map)",
+		"Enslavement Quarry (Act 5)",
 		"The Excavation (Act 4)",
 		"Found in Maps",
 	},
@@ -18900,7 +18849,7 @@ minions["Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Maul/ExcavatorM
 
 minions["Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Orb/ExcavatorOrb"] = {
 	name = "Zealous Excavator",
-	monsterTags = { "2HBluntMetal_onhit_audio", "allows_inc_aoe", "cannot_be_monolith", "humanoid", "lightning_affinity", "melee", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "allows_inc_aoe", "cannot_be_monolith", "humanoid", "lightning_affinity", "Mace2HMetal_onhit_audio", "melee", "physical_affinity", "red_blood", "very_slow_movement", },
 	life = 1.3,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -18923,6 +18872,7 @@ minions["Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Orb/ExcavatorOr
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Digsite (Map)",
+		"Enslavement Quarry (Act 5)",
 		"The Excavation (Act 4)",
 		"Found in Maps",
 	},
@@ -18938,7 +18888,7 @@ minions["Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Orb/ExcavatorOr
 
 minions["Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Raptor/ExcavatorRaptor"] = {
 	name = "Zealous Courser",
-	monsterTags = { "2HBluntMetal_onhit_audio", "allows_inc_aoe", "humanoid", "lightning_affinity", "melee", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "allows_inc_aoe", "humanoid", "lightning_affinity", "Mace2HMetal_onhit_audio", "melee", "physical_affinity", "red_blood", "very_slow_movement", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -18961,6 +18911,7 @@ minions["Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Raptor/Excavato
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Digsite (Map)",
+		"Enslavement Quarry (Act 5)",
 		"The Excavation (Act 4)",
 		"Found in Maps",
 	},
@@ -18974,7 +18925,7 @@ minions["Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Raptor/Excavato
 
 minions["Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Sceptre/ExcavatorSceptre"] = {
 	name = "Zealous Shockwarden",
-	monsterTags = { "1HBluntMetal_onhit_audio", "allows_inc_aoe", "humanoid", "lightning_affinity", "melee", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "allows_inc_aoe", "humanoid", "lightning_affinity", "Mace1HMetal_onhit_audio", "melee", "physical_affinity", "red_blood", "very_slow_movement", },
 	life = 1.3,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -18997,6 +18948,7 @@ minions["Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Sceptre/Excavat
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Digsite (Map)",
+		"Enslavement Quarry (Act 5)",
 		"The Excavation (Act 4)",
 		"Found in Maps",
 	},
@@ -19010,7 +18962,7 @@ minions["Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Sceptre/Excavat
 
 minions["Metadata/Monsters/Anchorman/BloatedAnchorman"] = {
 	name = "Bloated Anchorman",
-	monsterTags = { "2HBluntMetal_onhit_audio", "humanoid", "melee", "not_dex", "not_int", "physical_affinity", "undead", "very_slow_movement", "zombie", },
+	monsterTags = { "humanoid", "Mace2HMetal_onhit_audio", "melee", "not_dex", "not_int", "physical_affinity", "undead", "very_slow_movement", "zombie", },
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.7,
@@ -19055,7 +19007,7 @@ minions["Metadata/Monsters/Anchorman/BloatedAnchorman"] = {
 
 minions["Metadata/Monsters/KelpDreg/KelpDregSword"] = {
 	name = "Searot Skeleton",
-	monsterTags = { "1HSword_onhit_audio", "melee", "not_dex", "not_int", "physical_affinity", "skeleton", "undead", "very_slow_movement", },
+	monsterTags = { "melee", "not_dex", "not_int", "physical_affinity", "skeleton", "Sword1H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.3,
@@ -19111,7 +19063,7 @@ minions["Metadata/Monsters/KelpDreg/KelpDregCrossbowSniper"] = {
 	attackRange = 55,
 	accuracy = 1,
 	critChance = 5,
-	weaponType1 = "Bow",
+	weaponType1 = "Crossbow",
 	baseMovementSpeed = 11,
 	spectreReservation = 50,
 	companionReservation = 30,
@@ -19150,7 +19102,7 @@ minions["Metadata/Monsters/KelpDreg/KelpDregCrossbowEnsarer"] = {
 	attackRange = 55,
 	accuracy = 1,
 	critChance = 5,
-	weaponType1 = "Bow",
+	weaponType1 = "Crossbow",
 	baseMovementSpeed = 11,
 	spectreReservation = 50,
 	companionReservation = 30,
@@ -19185,7 +19137,7 @@ minions["Metadata/Monsters/KelpDreg/KelpDregCrossbowIceShot"] = {
 	attackRange = 55,
 	accuracy = 1,
 	critChance = 5,
-	weaponType1 = "Bow",
+	weaponType1 = "Crossbow",
 	baseMovementSpeed = 11,
 	spectreReservation = 50,
 	companionReservation = 30,
@@ -19206,7 +19158,7 @@ minions["Metadata/Monsters/KelpDreg/KelpDregCrossbowIceShot"] = {
 
 minions["Metadata/Monsters/BloodFeverKarui/BloodFeverDrunk"] = {
 	name = "Blood-fevered Brew-breather",
-	monsterTags = { "2HBluntWood_onhit_audio", "allows_inc_aoe", "human", "humanoid", "karui", "melee", "monster_has_on_death_mechanic", "not_dex", "not_int", "physical_affinity", "red_blood", "slow_movement", },
+	monsterTags = { "allows_inc_aoe", "human", "humanoid", "karui", "Mace2HWood_onhit_audio", "melee", "monster_has_on_death_mechanic", "not_dex", "not_int", "physical_affinity", "red_blood", "slow_movement", },
 	life = 1.6,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.6,
@@ -19231,6 +19183,7 @@ minions["Metadata/Monsters/BloodFeverKarui/BloodFeverDrunk"] = {
 	spawnLocation = {
 		"Heart of the Tribe (Act 4)",
 		"Ngakanu (Act 4)",
+		"Raider Village (Act 4)",
 		"The Jade Isles (Map)",
 		"Found in Maps",
 	},
@@ -19250,7 +19203,7 @@ minions["Metadata/Monsters/BloodFeverKarui/BloodFeverDrunk"] = {
 
 minions["Metadata/Monsters/BloodFeverKarui/BloodFeverHook"] = {
 	name = "Blood-fevered Hookman",
-	monsterTags = { "2HBluntStone_onhit_audio", "human", "humanoid", "karui", "medium_movement", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "human", "humanoid", "karui", "Mace2HStone_onhit_audio", "medium_movement", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
 	life = 1.2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.3,
@@ -19275,6 +19228,7 @@ minions["Metadata/Monsters/BloodFeverKarui/BloodFeverHook"] = {
 	spawnLocation = {
 		"Heart of the Tribe (Act 4)",
 		"Ngakanu (Act 4)",
+		"Raider Village (Act 4)",
 		"The Jade Isles (Map)",
 		"Found in Maps",
 	},
@@ -19313,6 +19267,7 @@ minions["Metadata/Monsters/BloodFeverKarui/BloodFeverSpear"] = {
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Heart of the Tribe (Act 4)",
+		"Raider Village (Act 4)",
 		"The Jade Isles (Map)",
 		"Found in Maps",
 	},
@@ -19327,7 +19282,7 @@ minions["Metadata/Monsters/BloodFeverKarui/BloodFeverSpear"] = {
 
 minions["Metadata/Monsters/BloodFeverKarui/BloodFeverKarui1HAxe_"] = {
 	name = "Blood-fevered Axeman",
-	monsterTags = { "1HAxe_onhit_audio", "fast_movement", "human", "humanoid", "karui", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "Axe1HMetal_onhit_audio", "fast_movement", "human", "humanoid", "karui", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
 	life = 1.05,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.3,
@@ -19353,6 +19308,7 @@ minions["Metadata/Monsters/BloodFeverKarui/BloodFeverKarui1HAxe_"] = {
 	spawnLocation = {
 		"Heart of the Tribe (Act 4)",
 		"Ngakanu (Act 4)",
+		"Raider Village (Act 4)",
 		"The Jade Isles (Map)",
 		"Found in Maps",
 	},
@@ -19367,7 +19323,7 @@ minions["Metadata/Monsters/BloodFeverKarui/BloodFeverKarui1HAxe_"] = {
 
 minions["Metadata/Monsters/BloodFeverKarui/BloodFeverKarui2HAxe"] = {
 	name = "Blood-fevered Warrior",
-	monsterTags = { "2HAxe_onhit_audio", "human", "humanoid", "karui", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "Axe2HMetal_onhit_audio", "human", "humanoid", "karui", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", "very_slow_movement", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.6,
@@ -19393,6 +19349,7 @@ minions["Metadata/Monsters/BloodFeverKarui/BloodFeverKarui2HAxe"] = {
 	spawnLocation = {
 		"Heart of the Tribe (Act 4)",
 		"Ngakanu (Act 4)",
+		"Raider Village (Act 4)",
 		"The Jade Isles (Map)",
 		"Found in Maps",
 	},
@@ -19410,7 +19367,7 @@ minions["Metadata/Monsters/BloodFeverKarui/BloodFeverKarui2HAxe"] = {
 
 minions["Metadata/Monsters/BloodFeverKarui/BloodFeverKarui1HMace"] = {
 	name = "Blood-fevered Maceman",
-	monsterTags = { "1HAxe_onhit_audio", "fast_movement", "human", "humanoid", "karui", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "Axe1HMetal_onhit_audio", "fast_movement", "human", "humanoid", "karui", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.3,
@@ -19436,6 +19393,7 @@ minions["Metadata/Monsters/BloodFeverKarui/BloodFeverKarui1HMace"] = {
 	spawnLocation = {
 		"Heart of the Tribe (Act 4)",
 		"Ngakanu (Act 4)",
+		"Raider Village (Act 4)",
 		"The Jade Isles (Map)",
 		"Found in Maps",
 	},
@@ -19474,6 +19432,7 @@ minions["Metadata/Monsters/BloodFeverKarui/BloodFeverBoar"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Ngakanu (Act 4)",
+		"Raider Village (Act 4)",
 		"The Jade Isles (Map)",
 		"Found in Maps",
 	},
@@ -19484,6 +19443,7 @@ minions["Metadata/Monsters/BloodFeverKarui/BloodFeverBoar"] = {
 		"BloodFeverBoarChargeTopple",
 	},
 	modList = {
+		mod("StunDuration", "OVERRIDE", 3.05, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 3050]
 	},
 }
 
@@ -19514,6 +19474,7 @@ minions["Metadata/Monsters/BloodFeverKarui/BloodFeverMedicineWoman"] = {
 	spawnLocation = {
 		"Heart of the Tribe (Act 4)",
 		"Ngakanu (Act 4)",
+		"Raider Village (Act 4)",
 		"The Jade Isles (Map)",
 		"Found in Maps",
 	},
@@ -19530,7 +19491,7 @@ minions["Metadata/Monsters/BloodFeverKarui/BloodFeverMedicineWoman"] = {
 
 minions["Metadata/Monsters/KaruiWarriorHorn/KaruiWarriorHorn_"] = {
 	name = "Ancestral Hornbearer",
-	monsterTags = { "2HBluntWood_onhit_audio", "human", "humanoid", "not_dex", "not_int", "red_blood", "very_slow_movement", },
+	monsterTags = { "human", "humanoid", "Mace2HWood_onhit_audio", "not_dex", "not_int", "red_blood", "very_slow_movement", },
 	life = 1.65,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -19553,7 +19514,9 @@ minions["Metadata/Monsters/KaruiWarriorHorn/KaruiWarriorHorn_"] = {
 	companionReservation = 38.4,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
+		"Frenzied Village (Map)",
 		"Halls of the Dead (Act 4)",
+		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
 	},
@@ -19594,6 +19557,7 @@ minions["Metadata/Monsters/BloodFeverKarui/BloodFeverBloater"] = {
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Heart of the Tribe (Act 4)",
+		"Raider Village (Act 4)",
 		"The Jade Isles (Map)",
 		"Found in Maps",
 	},
@@ -19614,9 +19578,10 @@ minions["Metadata/Monsters/BloodFeverKarui/BloodFeverBloater"] = {
 
 minions["Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataAxe_"] = {
 	name = "Righteous Axewielder",
-	monsterTags = { "2HSharpMetal_onhit_audio", "allows_inc_aoe", "fast_movement", "human", "humanoid", "karui", "melee", "physical_affinity", "red_blood", },
-	life = 1.1,
+	monsterTags = { "allows_inc_aoe", "cultist", "fast_movement", "human", "humanoid", "karui", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", "Sword2H_onhit_audio", },
+	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
+	armour = 0.4,
 	fireResist = 0,
 	coldResist = 0,
 	lightningResist = 0,
@@ -19625,7 +19590,7 @@ minions["Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataAxe_"] = {
 	companionColdResist = 0,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 1.1,
+	damage = 1.15,
 	damageSpread = 0.2,
 	attackTime = 1.5,
 	attackRange = 10,
@@ -19633,14 +19598,19 @@ minions["Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataAxe_"] = {
 	critChance = 5,
 	weaponType1 = "Two Hand Axe",
 	baseMovementSpeed = 45,
-	spectreReservation = 53,
-	companionReservation = 31.2,
+	spectreReservation = 55,
+	companionReservation = 32.1,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Arastas (Act 4)",
+		"Archives (Map)",
 		"Cliffside (Map)",
+		"Cradle of the Nine (Act 5)",
+		"Square of the Saviour (Act 5)",
 		"The Excavation (Act 4)",
+		"The Procession Hall (Act 5)",
 		"Found in Maps",
+		"Treacherous Dig Site (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -19648,16 +19618,16 @@ minions["Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataAxe_"] = {
 		"GSTwilightOrderConvertRighteousFireExplosion",
 	},
 	modList = {
+		mod("StunDuration", "OVERRIDE", 2.233, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2233]
 	},
 }
 
 minions["Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataMace_"] = {
 	name = "Faithful Warrior",
-	monsterTags = { "2HBluntMetal_onhit_audio", "allows_inc_aoe", "fast_movement", "human", "humanoid", "karui", "melee", "not_int", "physical_affinity", "red_blood", },
-	life = 1.1,
+	monsterTags = { "allows_inc_aoe", "cultist", "fast_movement", "human", "humanoid", "karui", "Mace2HMetal_onhit_audio", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", },
+	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.5,
-	evasion = 0.15,
+	armour = 0.4,
 	fireResist = 0,
 	coldResist = 0,
 	lightningResist = 0,
@@ -19666,7 +19636,7 @@ minions["Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataMace_"] = 
 	companionColdResist = 0,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 1.1,
+	damage = 1.15,
 	damageSpread = 0.2,
 	attackTime = 1.5,
 	attackRange = 11,
@@ -19674,14 +19644,20 @@ minions["Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataMace_"] = 
 	critChance = 5,
 	weaponType1 = "Two Hand Mace",
 	baseMovementSpeed = 42,
-	spectreReservation = 53,
-	companionReservation = 31.2,
+	spectreReservation = 55,
+	companionReservation = 32.1,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Arastas (Act 4)",
 		"Cliffside (Map)",
+		"Cradle of the Nine (Act 5)",
+		"Mezzanine (Map)",
+		"Noble Terraces (Act 5)",
+		"Square of the Saviour (Act 5)",
 		"The Excavation (Act 4)",
+		"The Procession Hall (Act 5)",
 		"Found in Maps",
+		"Treacherous Dig Site (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -19691,16 +19667,16 @@ minions["Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataMace_"] = 
 		"SOTwilightKaruiEarthquake",
 	},
 	modList = {
+		mod("StunDuration", "OVERRIDE", 2.833, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2833]
 	},
 }
 
 minions["Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataArcher_"] = {
 	name = "Faithful Archer",
-	monsterTags = { "allows_additional_projectiles", "human", "humanoid", "karui", "medium_movement", "not_int", "physical_affinity", "ranged", "red_blood", "Unarmed_onhit_audio", },
+	monsterTags = { "allows_additional_projectiles", "human", "humanoid", "karui", "medium_movement", "not_int", "not_str", "physical_affinity", "ranged", "red_blood", "Unarmed_onhit_audio", },
 	life = 1.1,
 	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.15,
-	evasion = 0.4,
+	evasion = 0.25,
 	fireResist = 0,
 	coldResist = 0,
 	lightningResist = 0,
@@ -19723,11 +19699,19 @@ minions["Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataArcher_"] 
 	spawnLocation = {
 		"Arastas (Act 4)",
 		"Cliffside (Map)",
+		"Neglected Lighthouse (Map)",
+		"Noble Terraces (Act 5)",
+		"Square of the Saviour (Act 5)",
 		"The Excavation (Act 4)",
 		"Found in Maps",
+		"Treacherous Dig Site (Map)",
+		"Twilight Watchtower (Act 5)",
 	},
 	skillList = {
-		"MeleeAtAnimationSpeed",
+		"MPWTwilightStigmataArcherBasicArrow",
+		"GTTwilightStigmataArcherRainArrow",
+		"GATwilightStigmataArcherRainArrowExplode",
+		"SOTwilightStigmataArcherRainArrow",
 	},
 	modList = {
 	},
@@ -19735,18 +19719,17 @@ minions["Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataArcher_"] 
 
 minions["Metadata/Monsters/TwilightOrderSorceror/TwilightOrderSorcerer"] = {
 	name = "Twilight Order Oathsworn",
-	monsterTags = { "2HBluntWood_onhit_audio", "allows_additional_projectiles", "allows_inc_aoe", "caster", "human", "humanoid", "not_str", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "caster", "cultist", "human", "humanoid", "Mace2HWood_onhit_audio", "not_dex", "not_str", "physical_affinity", "red_blood", "very_slow_movement", },
 	life = 1.2,
 	baseDamageIgnoresAttackSpeed = true,
-	energyShield = 0.15,
-	evasion = 0.25,
-	fireResist = 30,
-	coldResist = 30,
-	lightningResist = 30,
+	energyShield = 0.2,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
 	chaosResist = 0,
-	companionFireResist = 30,
-	companionColdResist = 30,
-	companionLightningResist = 30,
+	companionFireResist = 0,
+	companionColdResist = 0,
+	companionLightningResist = 0,
 	companionChaosResist = 0,
 	damage = 1.2,
 	damageSpread = 0.2,
@@ -19762,6 +19745,8 @@ minions["Metadata/Monsters/TwilightOrderSorceror/TwilightOrderSorcerer"] = {
 	spawnLocation = {
 		"Arastas (Act 4)",
 		"Cliffside (Map)",
+		"Cradle of the Nine (Act 5)",
+		"Square of the Saviour (Act 5)",
 		"The Excavation (Act 4)",
 		"Found in Maps",
 	},
@@ -19778,9 +19763,9 @@ minions["Metadata/Monsters/TwilightOrderSorceror/TwilightOrderSorcerer"] = {
 minions["Metadata/Monsters/TwilightOrderCleric/TwilightOrderCleric"] = {
 	name = "Twilight Order Priest",
 	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "caster", "cultist", "human", "humanoid", "not_dex", "not_str", "physical_affinity", "red_blood", "Unarmed_onhit_audio", "very_slow_movement", },
-	life = 1.1,
+	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
-	energyShield = 0.3,
+	energyShield = 0.2,
 	fireResist = 30,
 	coldResist = 30,
 	lightningResist = 30,
@@ -19789,25 +19774,29 @@ minions["Metadata/Monsters/TwilightOrderCleric/TwilightOrderCleric"] = {
 	companionColdResist = 30,
 	companionLightningResist = 30,
 	companionChaosResist = 0,
-	damage = 1.1,
+	damage = 1.5,
 	damageSpread = 0.2,
 	attackTime = 1.5,
 	attackRange = 14,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 17,
-	spectreReservation = 53,
-	companionReservation = 31.2,
+	spectreReservation = 67,
+	companionReservation = 36.6,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Arastas (Act 4)",
+		"Archives (Map)",
 		"Cliffside (Map)",
+		"Cradle of the Nine (Act 5)",
+		"Neglected Lighthouse (Map)",
+		"The Procession Hall (Act 5)",
 		"Found in Maps",
 	},
 	skillList = {
 		"EDSTwilightClericDelayedBlast",
-		"EDSTwilightClericDelayedBlastChaos",
-		"SSMTwilightClericProximityShield",
+		"EDSTwilightClericDelayedBlastCorrupted",
+		"SOTwilightOrderClericBubbleBarrier",
 		"MPSTwilightClericProjectile",
 	},
 	modList = {
@@ -19919,43 +19908,9 @@ minions["Metadata/Monsters/LeagueAncestral/StandaloneTawhoa/MedicineWoman/Tawhoa
 	},
 }
 
-minions["Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionAxeThrowerIncursion"] = {
-	name = "Vaal Embalmed Berserker",
-	monsterTags = { "2HSharpMetal_onhit_audio", "fast_movement", "humanoid", "red_blood", "undead", },
-	life = 1,
-	baseDamageIgnoresAttackSpeed = true,
-	fireResist = 0,
-	coldResist = 0,
-	lightningResist = 0,
-	chaosResist = 0,
-	companionFireResist = 0,
-	companionColdResist = 0,
-	companionLightningResist = 0,
-	companionChaosResist = 0,
-	damage = 1.2,
-	damageSpread = 0.2,
-	attackTime = 1.5,
-	attackRange = 14,
-	accuracy = 1,
-	critChance = 5,
-	weaponType1 = "One Hand Axe",
-	weaponType2 = "One Hand Axe",
-	baseMovementSpeed = 41,
-	spectreReservation = 50,
-	companionReservation = 30,
-	monsterCategory = "Undead",
-	spawnLocation = {
-	},
-	skillList = {
-		"MeleeAtAnimationSpeed",
-	},
-	modList = {
-	},
-}
-
 minions["Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionSwordShieldIncursion"] = {
 	name = "Vaal Embalmed Warrior",
-	monsterTags = { "1HSword_onhit_audio", "humanoid", "medium_movement", "melee", "monster_blocks_damage", "not_dex", "not_int", "physical_affinity", "red_blood", "undead", },
+	monsterTags = { "humanoid", "medium_movement", "melee", "monster_blocks_damage", "not_dex", "not_int", "physical_affinity", "red_blood", "Sword1H_onhit_audio", "undead", },
 	life = 1.21,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -19974,7 +19929,6 @@ minions["Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionSwordShieldIncurs
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
-	weaponType2 = "Shield",
 	baseMovementSpeed = 32,
 	spectreReservation = 53,
 	companionReservation = 31.2,
@@ -19987,39 +19941,6 @@ minions["Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionSwordShieldIncurs
 	modList = {
 		mod("BlockChance", "BASE", 30, 0, 0), -- MonsterAttackBlock30Bypass15 [monster_base_block_% = 30]
 		mod("BlockEffect", "BASE", 15, 0, 0), -- MonsterAttackBlock30Bypass15 [base_block_%_damage_taken = 15]
-	},
-}
-
-minions["Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionCasterIncursion"] = {
-	name = "Vaal Embalmed Mage",
-	monsterTags = { "fast_movement", "humanoid", "not_dex", "not_str", "red_blood", "Unarmed_onhit_audio", "undead", },
-	life = 1,
-	baseDamageIgnoresAttackSpeed = true,
-	energyShield = 0.15,
-	fireResist = 0,
-	coldResist = 0,
-	lightningResist = 0,
-	chaosResist = 0,
-	companionFireResist = 0,
-	companionColdResist = 0,
-	companionLightningResist = 0,
-	companionChaosResist = 0,
-	damage = 1,
-	damageSpread = 0.2,
-	attackTime = 1.5,
-	attackRange = 14,
-	accuracy = 1,
-	critChance = 5,
-	baseMovementSpeed = 41,
-	spectreReservation = 50,
-	companionReservation = 30,
-	monsterCategory = "Undead",
-	spawnLocation = {
-	},
-	skillList = {
-		"MeleeAtAnimationSpeed",
-	},
-	modList = {
 	},
 }
 
@@ -20100,40 +20021,6 @@ minions["Metadata/Monsters/LeagueIncursionNew/Transcended/VaalHumanoidCannonLigh
 	},
 }
 
-minions["Metadata/Monsters/LeagueIncursionNew/Constructs/VaalBowlingPinIncursion"] = {
-	name = "Vaal Construct",
-	monsterTags = { "2HBluntMetal_onhit_audio", "construct", "medium_movement", "mud_blood", "not_dex", },
-	life = 1.15,
-	baseDamageIgnoresAttackSpeed = true,
-	energyShield = 0.1,
-	armour = 1,
-	fireResist = 0,
-	coldResist = 0,
-	lightningResist = 0,
-	chaosResist = 0,
-	companionFireResist = 0,
-	companionColdResist = 0,
-	companionLightningResist = 0,
-	companionChaosResist = 0,
-	damage = 1.15,
-	damageSpread = 0.2,
-	attackTime = 1.5,
-	attackRange = 14,
-	accuracy = 1,
-	critChance = 5,
-	baseMovementSpeed = 32,
-	spectreReservation = 55,
-	companionReservation = 32.1,
-	monsterCategory = "Construct",
-	spawnLocation = {
-	},
-	skillList = {
-		"MeleeAtAnimationSpeed",
-	},
-	modList = {
-	},
-}
-
 minions["Metadata/Monsters/LeagueIncursionNew/Thaumaturge/MonkeyExperiment"] = {
 	name = "Experimental Primate",
 	monsterTags = { "animal_claw_weapon", "beast", "cannot_be_map_archnemesis", "fast_movement", "flesh_armour", "is_unarmed", "mammal_beast", "melee", "not_int", "not_str", "physical_affinity", "primate_beast", "ranged", "red_blood", "small_height", "Unarmed_onhit_audio", },
@@ -20162,7 +20049,6 @@ minions["Metadata/Monsters/LeagueIncursionNew/Thaumaturge/MonkeyExperiment"] = {
 	},
 	skillList = {
 		"MeleeAtAnimationSpeedComboTEMP",
-		"ScavengerThrow",
 		"EASJungleMonkeyTaunt",
 		"GSIncursionExperimentMonkeyFlameBreath",
 		"EASIncursionExperimentMonkeyFlameBreath",
@@ -20204,7 +20090,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/Thaumaturge/GoreChargerExperiment"
 		"CGESpiritTurtleChilledGround",
 	},
 	modList = {
-		mod("BleedChance", "BASE", 25, 1, 0), -- MonsterBleedOnHitChance [bleed_on_hit_with_attacks_% = 25]
+		mod("BleedChance", "BASE", 34, 1, 0), -- MonsterBleedOnHitChance [bleed_on_hit_with_attacks_% = 34]
 		mod("StunDuration", "OVERRIDE", 2.3, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2300]
 	},
 }
@@ -20447,7 +20333,7 @@ minions["Metadata/Monsters/PrecursorCentipedeTrain/PrecursorCentipedeTrainHead"]
 
 minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/AntFaction/AntCarrierExpedition"] = {
 	name = "Dezzic Soldier",
-	monsterTags = { "beast", "expedition_monster", "insect", "not_dex", "not_int", "physical_affinity", "slow_movement", "Stab_onhit_audio", },
+	monsterTags = { "beast", "expedition_monster", "insect", "not_dex", "not_int", "physical_affinity", "Stab1HMetal_onhit_audio", "very_slow_movement", },
 	life = 2.25,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -20464,8 +20350,8 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/AntFaction/AntCarrier
 	attackTime = 1.5,
 	attackRange = 18,
 	accuracy = 1,
-	critChance = 6,
-	baseMovementSpeed = 22,
+	critChance = 5,
+	baseMovementSpeed = 18,
 	spectreReservation = 91,
 	companionReservation = 45,
 	monsterCategory = "Beast",
@@ -20592,7 +20478,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/AntFaction/NettleAntE
 
 minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/ArachnidFaction/ShakariExpedition"] = {
 	name = "Krell Fleshgouger",
-	monsterTags = { "beast", "Claw_onhit_audio", "expedition_monster", "fire_affinity", "insect", "medium_movement", "not_dex", "not_int", },
+	monsterTags = { "beast", "expedition_monster", "fire_affinity", "insect", "medium_movement", "not_dex", "not_int", "Slice1HMetal_onhit_audio", },
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.7,
@@ -20631,7 +20517,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/ArachnidFaction/Shaka
 
 minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/ArachnidFaction/TumourSpiderExpedition"] = {
 	name = "Krell Throatgnasher",
-	monsterTags = { "Claw_onhit_audio", "demon", "expedition_monster", "fast_movement", "fire_affinity", "not_int", "spider", },
+	monsterTags = { "demon", "expedition_monster", "fast_movement", "fire_affinity", "not_int", "Slice1HMetal_onhit_audio", "spider", },
 	life = 1.1,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.35,
@@ -20658,6 +20544,8 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/ArachnidFaction/Tumou
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
+		"DTTTumourSpiderLeap",
+		"GATumourSpiderLeapImpact",
 	},
 	modList = {
 		mod("StunDuration", "OVERRIDE", 2.349, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2349]
@@ -20782,7 +20670,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/HumanoidFaction/IceCa
 
 minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/HumanoidFaction/MassGoldSkeletonExpedition"] = {
 	name = "Gold-melted Bonemass",
-	monsterTags = { "2HSharpMetal_onhit_audio", "bones", "medium_movement", "not_dex", "not_int", "undead", },
+	monsterTags = { "bones", "medium_movement", "not_dex", "not_int", "Sword2H_onhit_audio", "undead", },
 	life = 1.8,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 1,
@@ -20886,7 +20774,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/ParasiteFaction/Octop
 
 minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/ParasiteFaction/ParasiteHostMonsterExpedition"] = {
 	name = "Ylth Spewer",
-	monsterTags = { "beast", "Claw_onhit_audio", "cold_affinity", "expedition_monster", "not_dex", "not_int", "very_slow_movement", },
+	monsterTags = { "beast", "cold_affinity", "expedition_monster", "not_dex", "not_int", "Slice1HMetal_onhit_audio", "very_slow_movement", },
 	life = 3,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.75,
@@ -20925,53 +20813,9 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/ParasiteFaction/Paras
 	},
 }
 
-minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/Cocoon3Expedition"] = {
-	name = "Starlit Defiler",
-	monsterTags = { "beast", "Claw_onhit_audio", "expedition_monster", "insect", "medium_movement", "not_dex", "not_int", },
-	life = 1.2,
-	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.6,
-	fireResist = 0,
-	coldResist = 0,
-	lightningResist = 0,
-	chaosResist = 0,
-	companionFireResist = 0,
-	companionColdResist = 0,
-	companionLightningResist = 0,
-	companionChaosResist = 0,
-	damage = 1.2,
-	damageSpread = 0.2,
-	attackTime = 1.5,
-	attackRange = 22,
-	accuracy = 1,
-	critChance = 5,
-	baseMovementSpeed = 29,
-	spectreReservation = 57,
-	companionReservation = 32.7,
-	monsterCategory = "Beast",
-	spawnLocation = {
-	},
-	skillList = {
-		"MeleeAtAnimationSpeed",
-		"MPSAbyssCocoon3BallSpit",
-		"GSAbyssCocoon3BallSpitImpact",
-		"GSAbyssCocoon3BallSpitImpactWall",
-		"CGEAbyssCocoon3FlameGeyser",
-		"GTAbyssCocoon3FlameGeyser",
-		"MPSAbyssCocoon3BallSpitSmall",
-		"GSAbyssCocoon3BallSpitSmallImpact",
-		"GSAbyssCocoon3BallSpitSmallImpactWall",
-		"MMSAbyssCocoon3ChargedMortar",
-		"EASAbyssCocoon3ChargedMortar",
-	},
-	modList = {
-		mod("StunDuration", "OVERRIDE", 3, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 3000]
-	},
-}
-
 minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/PlagueBringerExpedition"] = {
 	name = "Starlit Harvester",
-	monsterTags = { "beast", "Claw_onhit_audio", "expedition_monster", "fast_movement", "insect", "melee", "physical_affinity", "very_fast_movement", },
+	monsterTags = { "beast", "expedition_monster", "fast_movement", "insect", "melee", "physical_affinity", "Slice1HMetal_onhit_audio", "very_fast_movement", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = -30,
@@ -21007,7 +20851,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/PlagueBringerE
 
 minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/PlagueMorph1Expedition"] = {
 	name = "Starlit Bladeflesh",
-	monsterTags = { "2HSharpMetal_onhit_audio", "demon", "expedition_monster", "melee", "monster_barely_moves", "physical_affinity", "undead", "very_slow_movement", },
+	monsterTags = { "demon", "expedition_monster", "melee", "monster_barely_moves", "physical_affinity", "Sword2H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = -30,
@@ -21040,7 +20884,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/PlagueMorph1Ex
 
 minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/PlagueMorph2Expedition_"] = {
 	name = "Starlit Pincerflesh",
-	monsterTags = { "2HSharpMetal_onhit_audio", "demon", "expedition_monster", "melee", "monster_barely_moves", "physical_affinity", "undead", "very_slow_movement", },
+	monsterTags = { "demon", "expedition_monster", "melee", "monster_barely_moves", "physical_affinity", "Sword2H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = -30,
@@ -21073,7 +20917,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/PlagueMorph2Ex
 
 minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/PlagueMorph3Expedition"] = {
 	name = "Starlit Reaperflesh",
-	monsterTags = { "2HSharpMetal_onhit_audio", "demon", "expedition_monster", "melee", "monster_barely_moves", "physical_affinity", "undead", "very_slow_movement", },
+	monsterTags = { "demon", "expedition_monster", "melee", "monster_barely_moves", "physical_affinity", "Sword2H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = -30,
@@ -21106,7 +20950,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/PlagueMorph3Ex
 
 minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/PlagueMorph4Expedition"] = {
 	name = "Starlit Faceless",
-	monsterTags = { "2HSharpMetal_onhit_audio", "demon", "expedition_monster", "melee", "monster_barely_moves", "physical_affinity", "undead", "very_slow_movement", },
+	monsterTags = { "demon", "expedition_monster", "melee", "monster_barely_moves", "physical_affinity", "Sword2H_onhit_audio", "undead", "very_slow_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = -30,
@@ -21174,11 +21018,11 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/PlagueNymphExp
 
 minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/TumourStatue2Expedition"] = {
 	name = "Starlit Grotesque",
-	monsterTags = { "1HSword_onhit_audio", "demon", "expedition_monster", "humanoid", "melee", "not_int", "physical_affinity", "slow_movement", },
+	monsterTags = { "demon", "expedition_monster", "humanoid", "melee", "not_int", "physical_affinity", "slow_movement", "Sword1H_onhit_audio", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.75,
-	evasion = 0.25,
+	armour = 0.35,
+	evasion = 0.15,
 	fireResist = 0,
 	coldResist = 30,
 	lightningResist = 0,
@@ -21209,10 +21053,10 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/TumourStatue2E
 
 minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/TumourStatueSnakeExpedition"] = {
 	name = "Starlit Statuesque",
-	monsterTags = { "1HSword_onhit_audio", "demon", "expedition_monster", "humanoid", "medium_movement", "melee", "not_dex", "not_int", "physical_affinity", },
-	life = 1.5,
+	monsterTags = { "demon", "expedition_monster", "humanoid", "medium_movement", "melee", "not_dex", "not_int", "physical_affinity", "Sword1H_onhit_audio", },
+	life = 1.6,
 	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.75,
+	armour = 0.65,
 	fireResist = 0,
 	coldResist = 30,
 	lightningResist = 0,
@@ -21221,22 +21065,23 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/TumourStatueSn
 	companionColdResist = 30,
 	companionLightningResist = 0,
 	companionChaosResist = 0,
-	damage = 1.5,
+	damage = 1.6,
 	damageSpread = 0.2,
 	attackTime = 1.5,
 	attackRange = 17,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 35,
-	spectreReservation = 67,
-	companionReservation = 36.6,
+	spectreReservation = 71,
+	companionReservation = 37.8,
 	monsterCategory = "Demon",
 	spawnLocation = {
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
 		"GATumourSnakeSlam",
-		"MASExtraAttackDistance9",
+		"GATumourSnakeStatueStabLance",
+		"MeleeAtAnimationSpeed3",
 	},
 	modList = {
 		mod("StunDuration", "OVERRIDE", 2.8, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2800]
@@ -21245,7 +21090,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/TumourStatueSn
 
 minions["Metadata/Monsters/CorpseWheel/PlagueCorpseWheel"] = {
 	name = "The Punished",
-	monsterTags = { "2HBluntWood_onhit_audio", "bones", "medium_movement", "skeleton", "undead", },
+	monsterTags = { "bones", "Mace2HWood_onhit_audio", "medium_movement", "skeleton", "undead", },
 	life = 1,
 	fireResist = 0,
 	coldResist = 0,
@@ -21419,7 +21264,6 @@ minions["Metadata/Monsters/BloodClan/BloodClanVaulter"] = {
 	},
 }
 
-
 minions["Metadata/Monsters/BloodClan/BloodClanKina"] = {
 	name = "Sea-tribe Pouchbearer",
 	monsterTags = { "humanoid", "not_int", "not_str", "red_blood", "Unarmed_onhit_audio", "very_slow_movement", },
@@ -21562,7 +21406,7 @@ minions["Metadata/Monsters/BloodClan/BloodClanBird"] = {
 
 minions["Metadata/Monsters/VaalConstructs/Monkey/VaalConstructMonkey"] = {
 	name = "Constructed Monkey",
-	monsterTags = { "caster", "Claw_onhit_audio", "construct", "golem", "is_unarmed", "medium_movement", "metal_armour", "not_dex", "vaal", },
+	monsterTags = { "caster", "construct", "golem", "is_unarmed", "medium_movement", "metal_armour", "not_dex", "Slice1HMetal_onhit_audio", "vaal", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.1,
@@ -21596,7 +21440,7 @@ minions["Metadata/Monsters/VaalConstructs/Monkey/VaalConstructMonkey"] = {
 
 minions["Metadata/Monsters/VaalConstructs/Monkey/VaalConstructMonkeyHead"] = {
 	name = "Constructed Monkey Head",
-	monsterTags = { "caster", "Claw_onhit_audio", "construct", "golem", "immobile", "is_unarmed", "metal_armour", "not_dex", "vaal", },
+	monsterTags = { "caster", "construct", "golem", "immobile", "is_unarmed", "metal_armour", "not_dex", "Slice1HMetal_onhit_audio", "vaal", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.1,
@@ -21632,7 +21476,7 @@ minions["Metadata/Monsters/VaalConstructs/Monkey/VaalConstructMonkeyHead"] = {
 
 minions["Metadata/Monsters/VaalMonsters/ViperNapuatzi/ViperNapuatziSnakeMinion"] = {
 	name = "Viper Servant",
-	monsterTags = { "beast", "fast_movement", "not_int", "not_str", "reptile_beast", "Stab_onhit_audio", },
+	monsterTags = { "beast", "fast_movement", "not_int", "not_str", "reptile_beast", "Stab1HMetal_onhit_audio", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.5,
@@ -21667,7 +21511,7 @@ minions["Metadata/Monsters/VaalMonsters/ViperNapuatzi/ViperNapuatziSnakeMinion"]
 
 minions["Metadata/Monsters/VaalMonsters/Living/Minions/VaalJaguarMinion"] = {
 	name = "Jaguar Familiar",
-	monsterTags = { "beast", "Claw_onhit_audio", "medium_movement", "melee", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "beast", "medium_movement", "melee", "not_int", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", },
 	life = 1.44,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.3,
@@ -21704,7 +21548,7 @@ minions["Metadata/Monsters/VaalMonsters/Living/Minions/VaalJaguarMinion"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Living/Minions/VaalSnakeMinion"] = {
 	name = "Serpentine Familiar",
-	monsterTags = { "beast", "fast_movement", "not_int", "not_str", "red_blood", "reptile_beast", "Stab_onhit_audio", },
+	monsterTags = { "beast", "fast_movement", "not_int", "not_str", "red_blood", "reptile_beast", "Stab1HMetal_onhit_audio", },
 	life = 0.8,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.5,
@@ -21738,7 +21582,7 @@ minions["Metadata/Monsters/VaalMonsters/Living/Minions/VaalSnakeMinion"] = {
 
 minions["Metadata/Monsters/VaalMonsters/Living/Minions/VaalMonkeyMinion_"] = {
 	name = "Primal Familiar",
-	monsterTags = { "animal_claw_weapon", "beast", "cannot_be_map_archnemesis", "Claw_onhit_audio", "fast_movement", "flesh_armour", "is_unarmed", "mammal_beast", "melee", "not_int", "not_str", "physical_affinity", "ranged", "red_blood", "small_height", },
+	monsterTags = { "animal_claw_weapon", "beast", "cannot_be_map_archnemesis", "fast_movement", "flesh_armour", "is_unarmed", "mammal_beast", "melee", "not_int", "not_str", "physical_affinity", "ranged", "red_blood", "Slice1HMetal_onhit_audio", "small_height", },
 	life = 0.8,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.25,
@@ -21764,7 +21608,6 @@ minions["Metadata/Monsters/VaalMonsters/Living/Minions/VaalMonkeyMinion_"] = {
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
-		"ScavengerThrow",
 		"EASJungleMonkeyTaunt",
 	},
 	modList = {
@@ -21774,7 +21617,7 @@ minions["Metadata/Monsters/VaalMonsters/Living/Minions/VaalMonkeyMinion_"] = {
 
 minions["Metadata/Monsters/SerpentHusk/snakes/SerpentHuskSnake"] = {
 	name = "Snake",
-	monsterTags = { "beast", "not_int", "not_str", "red_blood", "reptile_beast", "Stab_onhit_audio", "very_slow_movement", },
+	monsterTags = { "beast", "not_int", "not_str", "red_blood", "reptile_beast", "Stab1HMetal_onhit_audio", "very_slow_movement", },
 	life = 0.5,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.5,
@@ -21808,7 +21651,7 @@ minions["Metadata/Monsters/SerpentHusk/snakes/SerpentHuskSnake"] = {
 
 minions["Metadata/Monsters/LeagueDelirium/DeliriumMinion1"] = {
 	name = "Rage",
-	monsterTags = { "Claw_onhit_audio", "demon", "fast_movement", },
+	monsterTags = { "demon", "fast_movement", "Slice1HMetal_onhit_audio", },
 	life = 1.3,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -21842,7 +21685,7 @@ minions["Metadata/Monsters/LeagueDelirium/DeliriumMinion1"] = {
 
 minions["Metadata/Monsters/LeagueDelirium/DeliriumMinion2"] = {
 	name = "Spite",
-	monsterTags = { "Claw_onhit_audio", "demon", "medium_movement", "not_dex", "not_str", },
+	monsterTags = { "demon", "medium_movement", "not_dex", "not_str", "Slice1HMetal_onhit_audio", },
 	life = 0.75,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.15,
@@ -21877,7 +21720,7 @@ minions["Metadata/Monsters/LeagueDelirium/DeliriumMinion2"] = {
 
 minions["Metadata/Monsters/LeagueDelirium/DeliriumMinion3"] = {
 	name = "Disgust",
-	monsterTags = { "Claw_onhit_audio", "demon", "very_slow_movement", },
+	monsterTags = { "demon", "Slice1HMetal_onhit_audio", "very_slow_movement", },
 	life = 1.6,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -21917,7 +21760,7 @@ minions["Metadata/Monsters/LeagueDelirium/DeliriumMinion3"] = {
 
 minions["Metadata/Monsters/LeagueDelirium/DeliriumMinion4"] = {
 	name = "Malice",
-	monsterTags = { "Claw_onhit_audio", "demon", "fast_movement", "not_int", "not_str", },
+	monsterTags = { "demon", "fast_movement", "not_int", "not_str", "Slice1HMetal_onhit_audio", },
 	life = 0.8,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.5,
@@ -21990,7 +21833,7 @@ minions["Metadata/Monsters/LeagueDelirium/DeliriumMinion5_"] = {
 
 minions["Metadata/Monsters/LeagueDelirium/DeliriumMinion6_"] = {
 	name = "Turmoil",
-	monsterTags = { "Claw_onhit_audio", "demon", "medium_movement", },
+	monsterTags = { "demon", "medium_movement", "Slice1HMetal_onhit_audio", },
 	life = 0.75,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -22022,7 +21865,7 @@ minions["Metadata/Monsters/LeagueDelirium/DeliriumMinion6_"] = {
 
 minions["Metadata/Monsters/LeagueDelirium/DeliriumDemonColdIceSpear"] = {
 	name = "Manifested Demon",
-	monsterTags = { "affliction_daemon", "construct", "immobile", "Stab_onhit_audio", },
+	monsterTags = { "affliction_daemon", "construct", "immobile", "Stab1HMetal_onhit_audio", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -22149,7 +21992,8 @@ minions["Metadata/Monsters/SkeletonSnake/SandSkeletonSnake"] = {
 	companionReservation = 30,
 	monsterCategory = "Undead",
 	spawnLocation = {
-		"Sel Khari Sanctuary  (Act 6)",
+		"Necromancer's Gathering (Map)",
+		"Serpent Clan Stronghold (Act 2)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -22160,7 +22004,7 @@ minions["Metadata/Monsters/SkeletonSnake/SandSkeletonSnake"] = {
 
 minions["Metadata/Monsters/DeliriumTangmazu/Minions/DeliriumMinionDisgust"] = {
 	name = "Disgust",
-	monsterTags = { "Claw_onhit_audio", "demon", "very_fast_movement", },
+	monsterTags = { "demon", "Slice1HMetal_onhit_audio", "very_fast_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -22196,7 +22040,7 @@ minions["Metadata/Monsters/DeliriumTangmazu/Minions/DeliriumMinionDisgust"] = {
 
 minions["Metadata/Monsters/DeliriumTangmazu/Minions/DeliriumMinionFury"] = {
 	name = "Fury",
-	monsterTags = { "Claw_onhit_audio", "demon", "very_fast_movement", },
+	monsterTags = { "demon", "Slice1HMetal_onhit_audio", "very_fast_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -22234,7 +22078,7 @@ minions["Metadata/Monsters/DeliriumTangmazu/Minions/DeliriumMinionFury"] = {
 
 minions["Metadata/Monsters/DeliriumTangmazu/Minions/DeliriumMinionMalice"] = {
 	name = "Malice",
-	monsterTags = { "Claw_onhit_audio", "demon", "very_fast_movement", },
+	monsterTags = { "demon", "Slice1HMetal_onhit_audio", "very_fast_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -22269,7 +22113,7 @@ minions["Metadata/Monsters/DeliriumTangmazu/Minions/DeliriumMinionMalice"] = {
 
 minions["Metadata/Monsters/DeliriumTangmazu/Minions/DeliriumMinionRage"] = {
 	name = "Rage",
-	monsterTags = { "Claw_onhit_audio", "demon", "very_fast_movement", },
+	monsterTags = { "demon", "Slice1HMetal_onhit_audio", "very_fast_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -22305,7 +22149,7 @@ minions["Metadata/Monsters/DeliriumTangmazu/Minions/DeliriumMinionRage"] = {
 
 minions["Metadata/Monsters/DeliriumTangmazu/Minions/DeliriumMinionSpite"] = {
 	name = "Spite",
-	monsterTags = { "Claw_onhit_audio", "demon", "very_fast_movement", },
+	monsterTags = { "demon", "Slice1HMetal_onhit_audio", "very_fast_movement", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -22336,48 +22180,9 @@ minions["Metadata/Monsters/DeliriumTangmazu/Minions/DeliriumMinionSpite"] = {
 	},
 }
 
-minions["Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionBannerIncursion"] = {
-	name = "Vaal Embalmed Bearer",
-	monsterTags = { "aura_bearer", "humanoid", "medium_movement", "not_dex", "not_str", "physical_affinity", "red_blood", "Unarmed_onhit_audio", "undead", },
-	life = 1.2,
-	baseDamageIgnoresAttackSpeed = true,
-	energyShield = 0.25,
-	fireResist = 0,
-	coldResist = 0,
-	lightningResist = 0,
-	chaosResist = 0,
-	companionFireResist = 0,
-	companionColdResist = 0,
-	companionLightningResist = 0,
-	companionChaosResist = 0,
-	damage = 1.2,
-	damageSpread = 0.2,
-	attackTime = 1.5,
-	attackRange = 14,
-	accuracy = 1,
-	critChance = 5,
-	baseMovementSpeed = 31,
-	spectreReservation = 57,
-	companionReservation = 32.7,
-	monsterCategory = "Undead",
-	spawnLocation = {
-		"The Molten Vault (Act 3)",
-		"Found in Maps",
-	},
-	skillList = {
-		"ABTTProcessionBannerInactive",
-		"ABTTProcessionBannerRegen",
-		"ABTTProcessionBannerDrain",
-	},
-	modList = {
-		mod("StunDuration", "OVERRIDE", 2.888, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2888]
-		-- strafe_distance_+% [strafe_distance_+% = 60]
-	},
-}
-
 minions["Metadata/Monsters/LeagueIncursionNew/Smithy/VaalForgemanIncursion"] = {
 	name = "Coztic, the Forgehand",
-	monsterTags = { "2HBluntWood_onhit_audio", "allows_inc_aoe", "construct", "fast_movement", "humanoid", "incursion_rare_forgehand", "melee", "mud_blood", "not_dex", "not_int", "physical_affinity", "very_fast_movement", },
+	monsterTags = { "allows_inc_aoe", "construct", "fast_movement", "humanoid", "incursion_rare_forgehand", "Mace2HWood_onhit_audio", "melee", "mud_blood", "not_dex", "not_int", "physical_affinity", "very_fast_movement", },
 	life = 1.8,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.75,
@@ -22455,7 +22260,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/Doctor/DoctorIncursionTier1_"] = {
 
 minions["Metadata/Monsters/LeagueIncursionNew/CommanderNew/VaalGuardClawsIncursion"] = {
 	name = "Vaal Excoriator",
-	monsterTags = { "Claw_onhit_audio", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Slice1HMetal_onhit_audio", "very_slow_movement", },
 	life = 1.05,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.5,
@@ -22481,7 +22286,6 @@ minions["Metadata/Monsters/LeagueIncursionNew/CommanderNew/VaalGuardClawsIncursi
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Library of Kamasa (Act 3)",
-		"The Cuachic Vault (Act 6)",
 		"Found in Maps",
 		"Utzaal (Act 3)",
 	},
@@ -22500,7 +22304,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/CommanderNew/VaalGuardClawsIncursi
 
 minions["Metadata/Monsters/LeagueIncursionNew/CommanderNew/VaalGuardSpearIncursion"] = {
 	name = "Vaal Guard",
-	monsterTags = { "2HSharpMetal_onhit_audio", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Sword2H_onhit_audio", "very_slow_movement", },
 	life = 1.1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.5,
@@ -22525,7 +22329,6 @@ minions["Metadata/Monsters/LeagueIncursionNew/CommanderNew/VaalGuardSpearIncursi
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Library of Kamasa (Act 3)",
-		"The Cuachic Vault (Act 6)",
 		"Found in Maps",
 		"Utzaal (Act 3)",
 	},
@@ -22542,7 +22345,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/CommanderNew/VaalGuardSpearIncursi
 
 minions["Metadata/Monsters/LeagueIncursionNew/CommanderOld/UndeadVaalGuardSpearIncursion"] = {
 	name = "Undead Vaal Guard",
-	monsterTags = { "2HSharpMetal_onhit_audio", "allows_inc_aoe", "human", "humanoid", "medium_movement", "melee", "not_int", "physical_affinity", "red_blood", "undead", "vaal", },
+	monsterTags = { "allows_inc_aoe", "human", "humanoid", "medium_movement", "melee", "not_int", "physical_affinity", "red_blood", "Sword2H_onhit_audio", "undead", "vaal", },
 	life = 1.25,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.6,
@@ -22568,7 +22371,6 @@ minions["Metadata/Monsters/LeagueIncursionNew/CommanderOld/UndeadVaalGuardSpearI
 	monsterCategory = "Undead",
 	spawnLocation = {
 		"Jiquani's Sanctum (Act 3)",
-		"Kriar Peaks (Act 6)",
 		"Slick (Map)",
 		"Found in Maps",
 	},
@@ -22582,55 +22384,9 @@ minions["Metadata/Monsters/LeagueIncursionNew/CommanderOld/UndeadVaalGuardSpearI
 	},
 }
 
-minions["Metadata/Monsters/LeagueIncursionNew/Garrison/VaalOverseerLivingIncursion"] = {
-	name = "Vaal Overseer",
-	monsterTags = { "1HSword_onhit_audio", "allows_inc_aoe", "fast_movement", "human", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", },
-	life = 1.8,
-	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.6,
-	evasion = 0.4,
-	fireResist = 0,
-	coldResist = 0,
-	lightningResist = 0,
-	chaosResist = 0,
-	companionFireResist = 0,
-	companionColdResist = 0,
-	companionLightningResist = 0,
-	companionChaosResist = 0,
-	damage = 1.8,
-	damageSpread = 0.2,
-	attackTime = 2.25,
-	attackRange = 14,
-	accuracy = 1,
-	critChance = 5,
-	weaponType1 = "One Hand Sword",
-	weaponType2 = "Shield",
-	baseMovementSpeed = 46,
-	spectreReservation = 77,
-	companionReservation = 40.2,
-	monsterCategory = "Humanoid",
-	spawnLocation = {
-		"Bazaar (Map)",
-		"Library of Kamasa (Act 3)",
-		"The Cuachic Vault (Act 6)",
-		"Found in Maps",
-		"Utzaal (Act 3)",
-	},
-	skillList = {
-		"MeleeAtAnimationSpeedComboTEMP",
-		"EGGarrisonCommanderCallToArms",
-		"MeleeAtAnimationSpeed2",
-		"MAASIncursionVaalOverseerFrontStab",
-		"MAASIncursionVaalOverseerCleave",
-	},
-	modList = {
-		mod("StunDuration", "OVERRIDE", 2.45, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2450]
-	},
-}
-
 minions["Metadata/Monsters/LeagueIncursionNew/Garrison/VaalOverseerLivingIncursionRare"] = {
 	name = "Temoc, Drill Overseer",
-	monsterTags = { "1HSword_onhit_audio", "allows_inc_aoe", "fast_movement", "human", "humanoid", "incursion_rare_drill_sergeant", "melee", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "allows_inc_aoe", "fast_movement", "human", "humanoid", "incursion_rare_drill_sergeant", "melee", "not_int", "physical_affinity", "red_blood", "Sword1H_onhit_audio", },
 	life = 1.8,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.6,
@@ -22650,7 +22406,6 @@ minions["Metadata/Monsters/LeagueIncursionNew/Garrison/VaalOverseerLivingIncursi
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
-	weaponType2 = "Shield",
 	baseMovementSpeed = 46,
 	spectreReservation = 77,
 	companionReservation = 40.2,
@@ -22670,7 +22425,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/Garrison/VaalOverseerLivingIncursi
 
 minions["Metadata/Monsters/LeagueIncursionNew/Transcended/VaalHumanoidBladeHandsIncursion"] = {
 	name = "Warrior Transcendent",
-	monsterTags = { "2HSharpMetal_onhit_audio", "construct", "fast_movement", "humanoid", "melee", "physical_affinity", "red_blood", "vaal", "very_fast_movement", },
+	monsterTags = { "construct", "fast_movement", "humanoid", "melee", "physical_affinity", "red_blood", "Sword2H_onhit_audio", "vaal", "very_fast_movement", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.1,
@@ -22712,7 +22467,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/Transcended/VaalHumanoidBladeHands
 
 minions["Metadata/Monsters/LeagueIncursionNew/Transcended/VaalHumanoidStalkerIncursion"] = {
 	name = "Bladelash Transcendent",
-	monsterTags = { "2HSharpMetal_onhit_audio", "construct", "fast_movement", "humanoid", "melee", "physical_affinity", "red_blood", "vaal", "very_fast_movement", },
+	monsterTags = { "construct", "fast_movement", "humanoid", "melee", "physical_affinity", "red_blood", "Sword2H_onhit_audio", "vaal", "very_fast_movement", },
 	life = 1.3,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.05,
@@ -22755,7 +22510,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/Transcended/VaalHumanoidStalkerInc
 
 minions["Metadata/Monsters/LeagueIncursionNew/ViperLegionnaire/ViperLegionnaireSwordIncursion"] = {
 	name = "Viper Legionnaire",
-	monsterTags = { "2HSharpMetal_onhit_audio", "fast_movement", "human", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", },
+	monsterTags = { "fast_movement", "human", "humanoid", "melee", "not_int", "physical_affinity", "red_blood", "Sword2H_onhit_audio", },
 	life = 1.6,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.33,
@@ -22794,7 +22549,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/ViperLegionnaire/ViperLegionnaireS
 
 minions["Metadata/Monsters/LeagueIncursionNew/Constructs/VaalConstructPyramidIncursion"] = {
 	name = "Reconstructor",
-	monsterTags = { "2HBluntMetal_onhit_audio", "bludgeoning_weapon", "caster", "construct", "golem", "is_unarmed", "lightning_affinity", "metal_armour", "monster_barely_moves", "not_dex", "vaal", "very_slow_movement", },
+	monsterTags = { "bludgeoning_weapon", "caster", "construct", "golem", "is_unarmed", "lightning_affinity", "Mace2HMetal_onhit_audio", "metal_armour", "monster_barely_moves", "not_dex", "vaal", "very_slow_movement", },
 	life = 1.1,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.15,
@@ -22836,7 +22591,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/Constructs/VaalConstructPyramidInc
 
 minions["Metadata/Monsters/LeagueIncursionNew/Constructs/VaalConstructSkitterbotIncursion"] = {
 	name = "Crawler Sentinel",
-	monsterTags = { "2HBluntMetal_onhit_audio", "allows_inc_aoe", "cannot_be_monolith", "caster", "construct", "fire_affinity", "golem", "is_unarmed", "metal_armour", "mud_blood", "no_final_gasp", "no_shroud_walker", "not_dex", "ranged", "slow_movement", "uses_suicide_explode", "vaal", },
+	monsterTags = { "allows_inc_aoe", "cannot_be_monolith", "caster", "construct", "fire_affinity", "golem", "is_unarmed", "Mace2HMetal_onhit_audio", "metal_armour", "mud_blood", "no_final_gasp", "no_shroud_walker", "not_dex", "ranged", "slow_movement", "uses_suicide_explode", "vaal", },
 	life = 0.8,
 	baseDamageIgnoresAttackSpeed = true,
 	energyShield = 0.15,
@@ -22860,7 +22615,6 @@ minions["Metadata/Monsters/LeagueIncursionNew/Constructs/VaalConstructSkitterbot
 	companionReservation = 26.7,
 	monsterCategory = "Construct",
 	spawnLocation = {
-		"Etched Ravine (Act 6)",
 		"Jiquani's Machinarium (Act 3)",
 	},
 	skillList = {
@@ -22879,7 +22633,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/Constructs/VaalConstructSkitterbot
 
 minions["Metadata/Monsters/LeagueIncursionNew/Thaumaturge/VaalThaumaturgeSpear"] = {
 	name = "Vaal Guard",
-	monsterTags = { "2HSharpMetal_onhit_audio", "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "very_slow_movement", },
+	monsterTags = { "human", "humanoid", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "Sword2H_onhit_audio", "very_slow_movement", },
 	life = 1.35,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.5,
@@ -22904,7 +22658,6 @@ minions["Metadata/Monsters/LeagueIncursionNew/Thaumaturge/VaalThaumaturgeSpear"]
 	monsterCategory = "Humanoid",
 	spawnLocation = {
 		"Library of Kamasa (Act 3)",
-		"The Cuachic Vault (Act 6)",
 		"Found in Maps",
 		"Utzaal (Act 3)",
 	},
@@ -22920,7 +22673,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/Thaumaturge/VaalThaumaturgeSpear"]
 
 minions["Metadata/Monsters/LeagueIncursionNew/MiniBosses/SoulCoreQuadrillaBoss/SoulCoreQuadrillaMinion"] = {
 	name = "Quadrilla Sergeant",
-	monsterTags = { "2HBluntStone_onhit_audio", "beast", "fast_movement", "humanoid", "incursion_unique_quadrilla", "not_dex", "not_int", "red_blood", "very_fast_movement", },
+	monsterTags = { "beast", "fast_movement", "humanoid", "incursion_unique_quadrilla", "Mace2HStone_onhit_audio", "not_dex", "not_int", "red_blood", "very_fast_movement", },
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.66,
@@ -22937,7 +22690,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/MiniBosses/SoulCoreQuadrillaBoss/S
 	attackTime = 1.995,
 	attackRange = 27,
 	accuracy = 1,
-	critChance = 25,
+	critChance = 15,
 	baseMovementSpeed = 55,
 	spectreReservation = 84,
 	companionReservation = 42.3,
@@ -22957,7 +22710,6 @@ minions["Metadata/Monsters/LeagueIncursionNew/MiniBosses/SoulCoreQuadrillaBoss/S
 		"CTS1BossFightStart",
 	},
 	modList = {
-		mod("CritMultiplier", "INC", 150, 0, 0), -- TamedMonsterCritDamage [base_critical_strike_multiplier_+ = 150]
 		-- set_corpse_cannot_be_destroyed [set_corpse_cannot_be_destroyed = 1]
 		mod("StunDuration", "OVERRIDE", 4, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 4000]
 		-- set_use_boss_incremental_stats [set_use_boss_incremental_stats = 1]
@@ -22966,7 +22718,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/MiniBosses/SoulCoreQuadrillaBoss/S
 
 minions["Metadata/Monsters/LeagueIncursionNew/MiniBosses/IncursionChainedBeastBoss/ChainedBeastBossMinion_"] = {
 	name = "Unchained Beast",
-	monsterTags = { "beast", "Claw_onhit_audio", "incursion_unique_chained_beast", "mammal_beast", "medium_movement", "not_dex", "not_int", "red_blood", },
+	monsterTags = { "beast", "incursion_unique_chained_beast", "mammal_beast", "medium_movement", "not_dex", "not_int", "red_blood", "Slice1HMetal_onhit_audio", },
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.66,
@@ -23050,7 +22802,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/HumanoidFaction/Golde
 
 minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/HumanoidFaction/VaalForgeManExpedition"] = {
 	name = "Gold-melted Blacksmith",
-	monsterTags = { "2HBluntWood_onhit_audio", "allows_inc_aoe", "construct", "fast_movement", "humanoid", "melee", "mud_blood", "not_dex", "not_int", "physical_affinity", "very_fast_movement", },
+	monsterTags = { "allows_inc_aoe", "construct", "fast_movement", "humanoid", "Mace2HWood_onhit_audio", "melee", "mud_blood", "not_dex", "not_int", "physical_affinity", "very_fast_movement", },
 	life = 1.8,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.75,
@@ -23380,7 +23132,7 @@ minions["Metadata/Monsters/MudBurrower/MudBurrowerHeadBossMinion2"] = {
 
 minions["Metadata/Monsters/ChimeraWetlandsBoss/ChimeraWetlandsBossMinion1"] = {
 	name = "Xyclucian, the Chimera",
-	monsterTags = { "beast", "Claw_onhit_audio", "flying", "mammal_beast", "red_blood", "slow_movement", },
+	monsterTags = { "beast", "flying", "mammal_beast", "red_blood", "Slice1HMetal_onhit_audio", "slow_movement", },
 	extraFlags = {
 		recommendedBeast = true,
 	},
@@ -23397,7 +23149,7 @@ minions["Metadata/Monsters/ChimeraWetlandsBoss/ChimeraWetlandsBossMinion1"] = {
 	damage = 2.5,
 	damageSpread = 0.2,
 	attackTime = 1.5,
-	attackRange = 18,
+	attackRange = 20,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 20,
@@ -23454,7 +23206,7 @@ minions["Metadata/Monsters/ChimeraWetlandsBoss/ChimeraWetlandsBossMinion1"] = {
 
 minions["Metadata/Monsters/ChimeraWetlandsBoss/ChimeraWetlandsBossMinion2"] = {
 	name = "Xilozoma, the Maw-Beast",
-	monsterTags = { "beast", "Claw_onhit_audio", "flying", "mammal_beast", "red_blood", "slow_movement", },
+	monsterTags = { "beast", "flying", "mammal_beast", "red_blood", "Slice1HMetal_onhit_audio", "slow_movement", },
 	extraFlags = {
 		recommendedBeast = true,
 	},
@@ -23471,7 +23223,7 @@ minions["Metadata/Monsters/ChimeraWetlandsBoss/ChimeraWetlandsBossMinion2"] = {
 	damage = 2.5,
 	damageSpread = 0.2,
 	attackTime = 1.5,
-	attackRange = 18,
+	attackRange = 20,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 20,
@@ -23528,7 +23280,7 @@ minions["Metadata/Monsters/ChimeraWetlandsBoss/ChimeraWetlandsBossMinion2"] = {
 
 minions["Metadata/Monsters/Ultimatum/ChimeraUltimatumBossMinion1"] = {
 	name = "Uxmal, the Beastlord",
-	monsterTags = { "beast", "Claw_onhit_audio", "flying", "mammal_beast", "red_blood", "slow_movement", },
+	monsterTags = { "beast", "flying", "mammal_beast", "red_blood", "Slice1HMetal_onhit_audio", "slow_movement", },
 	extraFlags = {
 		recommendedBeast = true,
 	},
@@ -23545,7 +23297,7 @@ minions["Metadata/Monsters/Ultimatum/ChimeraUltimatumBossMinion1"] = {
 	damage = 2.5,
 	damageSpread = 0.2,
 	attackTime = 1.5,
-	attackRange = 18,
+	attackRange = 20,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 20,
@@ -23596,7 +23348,7 @@ minions["Metadata/Monsters/Ultimatum/ChimeraUltimatumBossMinion1"] = {
 
 minions["Metadata/Monsters/Ultimatum/ChimeraUltimatumBossMinion2"] = {
 	name = "Gressor-Kul, the Apex",
-	monsterTags = { "beast", "Claw_onhit_audio", "flying", "mammal_beast", "red_blood", "slow_movement", },
+	monsterTags = { "beast", "flying", "mammal_beast", "red_blood", "Slice1HMetal_onhit_audio", "slow_movement", },
 	extraFlags = {
 		recommendedBeast = true,
 	},
@@ -23613,7 +23365,7 @@ minions["Metadata/Monsters/Ultimatum/ChimeraUltimatumBossMinion2"] = {
 	damage = 2.5,
 	damageSpread = 0.2,
 	attackTime = 1.5,
-	attackRange = 18,
+	attackRange = 20,
 	accuracy = 1,
 	critChance = 5,
 	baseMovementSpeed = 20,
@@ -23737,9 +23489,7 @@ minions["Metadata/Monsters/Bird2/MutantBird2Minion1"] = {
 		"GAMutantBirdVomitSplat2",
 	},
 	modList = {
-		-- TamedMonsterCorruptedBloodOnHit [corrupted_blood_on_hit_num_stacks = 1]
-		-- TamedMonsterCorruptedBloodOnHit [corrupted_blood_on_hit_duration = 4000]
-		-- TamedMonsterCorruptedBloodOnHit [corrupted_blood_on_hit_%_average_damage_to_deal_per_minute_per_stack = 600]
+		mod("PhysicalDamage", "MORE", 30, 0, 0), -- TamedMonsterMorePhysicalDamage [active_skill_physical_damage_+%_final = 30]
 		-- MonsterUniqueT2Boss [monster_slain_experience_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_quantity_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_rarity_+% = 1600]
@@ -23825,9 +23575,7 @@ minions["Metadata/Monsters/Bird2/MutantBird2Minion2"] = {
 		"GAMutantBirdVomitSplat2",
 	},
 	modList = {
-		-- TamedMonsterCorruptedBloodOnHit [corrupted_blood_on_hit_num_stacks = 1]
-		-- TamedMonsterCorruptedBloodOnHit [corrupted_blood_on_hit_duration = 4000]
-		-- TamedMonsterCorruptedBloodOnHit [corrupted_blood_on_hit_%_average_damage_to_deal_per_minute_per_stack = 600]
+		mod("PhysicalDamage", "MORE", 30, 0, 0), -- TamedMonsterMorePhysicalDamage [active_skill_physical_damage_+%_final = 30]
 		-- MonsterUniqueT2Boss [monster_slain_experience_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_quantity_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_rarity_+% = 1600]
@@ -23840,7 +23588,7 @@ minions["Metadata/Monsters/Bird2/MutantBird2Minion2"] = {
 
 minions["Metadata/Monsters/HyenaMonster/RathbreakerBossMinion1"] = {
 	name = "Rathbreaker",
-	monsterTags = { "2HSharpMetal_onhit_audio", "beast", "fast_movement", "mammal_beast", "melee", "physical_affinity", "red_blood", },
+	monsterTags = { "beast", "fast_movement", "mammal_beast", "melee", "physical_affinity", "red_blood", "Sword2H_onhit_audio", },
 	extraFlags = {
 		recommendedBeast = true,
 	},
@@ -23892,7 +23640,7 @@ minions["Metadata/Monsters/HyenaMonster/RathbreakerBossMinion1"] = {
 
 minions["Metadata/Monsters/HyenaMonster/RathbreakerBossMinion2"] = {
 	name = "Caedron, the Hyena Lord",
-	monsterTags = { "2HSharpMetal_onhit_audio", "beast", "fast_movement", "mammal_beast", "melee", "physical_affinity", "red_blood", },
+	monsterTags = { "beast", "fast_movement", "mammal_beast", "melee", "physical_affinity", "red_blood", "Sword2H_onhit_audio", },
 	extraFlags = {
 		recommendedBeast = true,
 	},
@@ -23964,7 +23712,7 @@ minions["Metadata/Monsters/Quadrilla/QuadrillaBossMinion1"] = {
 	attackTime = 1.995,
 	attackRange = 27,
 	accuracy = 1,
-	critChance = 25,
+	critChance = 15,
 	baseMovementSpeed = 55,
 	spectreReservation = 99,
 	companionReservation = 47.4,
@@ -23983,7 +23731,6 @@ minions["Metadata/Monsters/Quadrilla/QuadrillaBossMinion1"] = {
 		"DTTQuadrillaCommandoRoll",
 	},
 	modList = {
-		mod("CritMultiplier", "INC", 150, 0, 0), -- TamedMonsterCritDamage [base_critical_strike_multiplier_+ = 150]
 		-- set_corpse_cannot_be_destroyed [set_corpse_cannot_be_destroyed = 1]
 		mod("StunDuration", "OVERRIDE", 4, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 4000]
 		-- set_use_boss_incremental_stats [set_use_boss_incremental_stats = 1]
@@ -24012,7 +23759,7 @@ minions["Metadata/Monsters/Quadrilla/QuadrillaBossMinion2"] = {
 	attackTime = 1.995,
 	attackRange = 27,
 	accuracy = 1,
-	critChance = 25,
+	critChance = 15,
 	baseMovementSpeed = 55,
 	spectreReservation = 99,
 	companionReservation = 47.4,
@@ -24031,62 +23778,6 @@ minions["Metadata/Monsters/Quadrilla/QuadrillaBossMinion2"] = {
 		"DTTQuadrillaCommandoRoll",
 	},
 	modList = {
-		mod("CritMultiplier", "INC", 150, 0, 0), -- TamedMonsterCritDamage [base_critical_strike_multiplier_+ = 150]
-		-- set_corpse_cannot_be_destroyed [set_corpse_cannot_be_destroyed = 1]
-		mod("StunDuration", "OVERRIDE", 4, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 4000]
-		-- set_use_boss_incremental_stats [set_use_boss_incremental_stats = 1]
-	},
-}
-
-minions["Metadata/Monsters/Quadrilla/IcyQuadrillaBossMinion1"] = {
-	name = "The Abominable Yeti",
-	monsterTags = { "beast", "fast_movement", "mammal_beast", "MonsterBlunt_onhit_audio", "not_dex", "not_int", "red_blood", "very_fast_movement", },
-	extraFlags = {
-		recommendedBeast = true,
-	},
-	life = 2.5,
-	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.5,
-	fireResist = 0,
-	coldResist = 0,
-	lightningResist = 0,
-	chaosResist = 0,
-	companionFireResist = 0,
-	companionColdResist = 0,
-	companionLightningResist = 0,
-	companionChaosResist = 0,
-	damage = 4.63,
-	damageSpread = 0.2,
-	attackTime = 1.995,
-	attackRange = 27,
-	accuracy = 1,
-	critChance = 5,
-	baseMovementSpeed = 55,
-	spectreReservation = 99,
-	companionReservation = 47.4,
-	monsterCategory = "Beast",
-	spawnLocation = {
-	},
-	skillList = {
-		"MeleeAtAnimationSpeedUnique",
-		"EAAQuadrillaBossCleaveLeft",
-		"EAAQuadrillaBossCleaveRight",
-		"EAAQuadrillaBossSpin",
-		"EAAQuadrillaBossSlam",
-		"GAQuadrillaBossSlamCircle",
-		"DTTQuadrillaCommandoRoll",
-		"GAIcyQuadrillaBossRectSlam",
-		"GAIcyQuadrillaBossSunder",
-	},
-	modList = {
-		mod("PhysicalCanFreeze", "FLAG", 1, 0, 0), -- TamedMonsterAllDamageFreezesAndEffect [all_damage_can_freeze = 1]
-		mod("EnemyFreezeBuildup", "MORE", 100, 0, 0), -- TamedMonsterAllDamageFreezesAndEffect [active_skill_hit_damage_freeze_multiplier_+%_final = 100]
-		mod("SkillPhysicalDamageConvertToCold", "BASE", 50, 0, 0), -- TamedMonsterAllDamageFreezesAndEffect [active_skill_base_physical_damage_%_to_convert_to_cold = 50]
-		-- MonsterMapBossT1 [monster_map_key_of_at_least_same_tier_as_current_map_drop_chance_% = 25]
-		-- MonsterMapBossT1 [monster_dropped_item_quantity_+% = 800]
-		-- MonsterMapBossT1 [monster_dropped_item_rarity_+% = 800]
-		-- MonsterMapBossT1 [monster_slain_experience_+% = 6000]
-		-- MonsterMapBossT1 [unique_monster_guarantee_one_rare = 1]
 		-- set_corpse_cannot_be_destroyed [set_corpse_cannot_be_destroyed = 1]
 		mod("StunDuration", "OVERRIDE", 4, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 4000]
 		-- set_use_boss_incremental_stats [set_use_boss_incremental_stats = 1]
@@ -24306,7 +23997,7 @@ minions["Metadata/Monsters/GreatWhiteOne/GreatWhiteOneMinion2"] = {
 
 minions["Metadata/Monsters/Goblins/Beast/ArenaBeastBossMinion1_"] = {
 	name = "The Ravenous Fang",
-	monsterTags = { "beast", "Claw_onhit_audio", "mammal_beast", "medium_movement", "not_dex", "not_int", "red_blood", },
+	monsterTags = { "beast", "mammal_beast", "medium_movement", "not_dex", "not_int", "red_blood", "Slice1HMetal_onhit_audio", },
 	extraFlags = {
 		recommendedBeast = true,
 	},
@@ -24445,7 +24136,7 @@ minions["Metadata/Monsters/ChaosGodOwlBoss/ChaosGodOwlBossMinion"] = {
 }
 
 minions["Metadata/Monsters/ChaosGodOwlBoss/IcyOwlBossMinion1"] = {
-	name = "Rakkar, the Frozen Talon",
+	name = "Thraeven, Wing of Winter",
 	monsterTags = { "beast", "Beast_onhit_audio", "flying", "not_str", "red_blood", "slow_movement", },
 	extraFlags = {
 		recommendedBeast = true,
@@ -24621,9 +24312,7 @@ minions["Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariMinion1_"] =
 		"EGScorpionBossLeapTelegraph",
 	},
 	modList = {
-		-- TamedMonsterImpale [cannot_consume_impale = 1]
-		mod("ImpaleChance", "BASE", 50, 0, 0), -- TamedMonsterImpale [impale_on_hit_%_chance = 50]
-		-- TamedMonsterImpale [impale_magnitude_+% = 50]
+		mod("DamageGainAsChaos", "BASE", 50, 0, 0), -- TamedMonsterDamageAsChaos [non_skill_base_all_damage_%_to_gain_as_chaos = 50]
 		-- MonsterUniqueT2Boss [monster_slain_experience_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_quantity_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_rarity_+% = 1600]
@@ -24677,72 +24366,7 @@ minions["Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariMinion2"] = 
 		"EGScorpionBossLeapTelegraph",
 	},
 	modList = {
-		-- TamedMonsterImpale [cannot_consume_impale = 1]
-		mod("ImpaleChance", "BASE", 50, 0, 0), -- TamedMonsterImpale [impale_on_hit_%_chance = 50]
-		-- TamedMonsterImpale [impale_magnitude_+% = 50]
-		-- MonsterUniqueT2Boss [monster_slain_experience_+% = 0]
-		-- MonsterUniqueT2Boss [monster_dropped_item_quantity_+% = 0]
-		-- MonsterUniqueT2Boss [monster_dropped_item_rarity_+% = 1600]
-		-- MonsterUniqueT2Boss [i_am_boss_of_tier = 2]
-		-- set_corpse_cannot_be_destroyed [set_corpse_cannot_be_destroyed = 1]
-		mod("StunDuration", "OVERRIDE", 4, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 4000]
-		-- set_use_boss_incremental_stats [set_use_boss_incremental_stats = 1]
-	},
-}
-
-minions["Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossMinion1"] = {
-	name = "Vornas, the Fell Flame",
-	monsterTags = { "beast", "Claw_onhit_audio", "fast_movement", "fire", "mammal_beast", "not_dex", "not_int", },
-	extraFlags = {
-		recommendedBeast = true,
-	},
-	life = 3.13,
-	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.8,
-	fireResist = 75,
-	coldResist = 0,
-	lightningResist = 0,
-	chaosResist = 0,
-	companionFireResist = 50,
-	companionColdResist = 0,
-	companionLightningResist = 0,
-	companionChaosResist = 0,
-	damage = 5,
-	damageSpread = 0.2,
-	attackTime = 1.5,
-	attackRange = 28,
-	accuracy = 1,
-	critChance = 5,
-	baseMovementSpeed = 42,
-	spectreReservation = 99,
-	companionReservation = 47.4,
-	monsterCategory = "Beast",
-	spawnLocation = {
-	},
-	skillList = {
-		"MeleeAtAnimationSpeedFire",
-		"EAAFireBeastSlashCombo",
-		"EAAFireBeastMultiSlam",
-		"DTTFireBeastLeapSlam",
-		"GAFireBeastBasicSlam",
-		"EAAFireBeastMultiSlamEnraged",
-		"EASFireBeastEnragedImmolate",
-		"GAFireBeastFlameBreathe",
-		"GAFireBeastGroundSlashEnraged",
-		"GAFireBeastGroundSlash",
-		"GAFireBeastMultiSlamFlameWave",
-		"GAFireBeastMultiSlamFinalSlam",
-		"GAFireBeastLeapImpact",
-		"MPSFireBeastVolcanoProj",
-		"GSFireBeastVolcanoProjImpact",
-		"GTFireBeastVolcanoSpawner",
-		"GTFireBeastGeyserLine",
-		"GAFireBeastGeyserSlam",
-		"EGFireBeastProximitySingeCorpse",
-		"EGFireBeastProximityBurnCorpse",
-		"GAFireBeastBasicSlamSpammable",
-	},
-	modList = {
+		mod("DamageGainAsChaos", "BASE", 50, 0, 0), -- TamedMonsterDamageAsChaos [non_skill_base_all_damage_%_to_gain_as_chaos = 50]
 		-- MonsterUniqueT2Boss [monster_slain_experience_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_quantity_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_rarity_+% = 1600]
@@ -24755,7 +24379,7 @@ minions["Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossMinion1"] = 
 
 minions["Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossMinion2"] = {
 	name = "Morvak, the Infernal",
-	monsterTags = { "beast", "Claw_onhit_audio", "fast_movement", "fire", "mammal_beast", "not_dex", "not_int", },
+	monsterTags = { "beast", "fast_movement", "fire", "mammal_beast", "not_dex", "not_int", "Slice1HMetal_onhit_audio", },
 	extraFlags = {
 		recommendedBeast = true,
 	},
@@ -24859,9 +24483,7 @@ minions["Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariDuoMinion"] 
 		"EGScorpionBossLeapTelegraph",
 	},
 	modList = {
-		-- TamedMonsterImpale [cannot_consume_impale = 1]
-		mod("ImpaleChance", "BASE", 50, 0, 0), -- TamedMonsterImpale [impale_on_hit_%_chance = 50]
-		-- TamedMonsterImpale [impale_magnitude_+% = 50]
+		mod("DamageGainAsChaos", "BASE", 50, 0, 0), -- TamedMonsterDamageAsChaos [non_skill_base_all_damage_%_to_gain_as_chaos = 50]
 		-- MonsterUniqueT2Boss [monster_slain_experience_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_quantity_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_rarity_+% = 1600]
@@ -24897,7 +24519,6 @@ minions["Metadata/Monsters/Monkeys/MonkeyJungleTamed"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Jungle Ruins (Act 3)",
-		"Kriar Peaks (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -24991,7 +24612,7 @@ minions["Metadata/Monsters/QuillCrab/QuillCrabBigPoisonElite"] = {
 
 minions["Metadata/Monsters/HuhuGrub/HuhuGrubLarvaeRanged1Spectre"] = {
 	name = "Flesh Larva",
-	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "beast", "cannot_be_monolith", "insect", "medium_movement", "melee", "monster_applies_poison", "monster_barely_moves", "monster_summons_adds", "physical_affinity", "ranged", "red_blood", "Stab_onhit_audio", },
+	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "beast", "cannot_be_monolith", "insect", "medium_movement", "melee", "monster_applies_poison", "monster_barely_moves", "monster_summons_adds", "physical_affinity", "ranged", "red_blood", "Stab1HMetal_onhit_audio", },
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -25018,7 +24639,6 @@ minions["Metadata/Monsters/HuhuGrub/HuhuGrubLarvaeRanged1Spectre"] = {
 		"Lightless Passage (Act 2)",
 		"Lightless Void",
 		"Mud Burrow (Act 1)",
-		"Pools of Khatal (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -25032,7 +24652,7 @@ minions["Metadata/Monsters/HuhuGrub/HuhuGrubLarvaeRanged1Spectre"] = {
 
 minions["Metadata/Monsters/DemonSpiders/BlackStrider"] = {
 	name = "Black Strider",
-	monsterTags = { "allows_inc_aoe", "beast", "fast_movement", "melee", "physical_affinity", "spider", "Stab_onhit_audio", },
+	monsterTags = { "allows_inc_aoe", "beast", "fast_movement", "melee", "physical_affinity", "spider", "Stab1HMetal_onhit_audio", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = -30,
@@ -25055,12 +24675,13 @@ minions["Metadata/Monsters/DemonSpiders/BlackStrider"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Ancient Gateway (Map)",
-		"Ashen Forest (Act 6)",
+		"Deshar (Act 2)",
 		"Eastern Gateway (Map)",
 		"Spider Woods (Map)",
 		"The Matriarch Halls (Map)",
 		"The Patriarch Halls (Map)",
 		"The Titan Grotto (Act 2)",
+		"The Undercroft (Act 5)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 1)",
 		"Western Gateway (Map)",
@@ -25081,7 +24702,7 @@ minions["Metadata/Monsters/DemonSpiders/BlackStrider"] = {
 
 minions["Metadata/Monsters/DemonSpiders/BlackStriderSanctumTrial"] = {
 	name = "Black Strider",
-	monsterTags = { "allows_inc_aoe", "beast", "fast_movement", "melee", "physical_affinity", "sanctum_monster", "spider", "Stab_onhit_audio", },
+	monsterTags = { "allows_inc_aoe", "beast", "fast_movement", "melee", "physical_affinity", "sanctum_monster", "spider", "Stab1HMetal_onhit_audio", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = -30,
@@ -25104,12 +24725,13 @@ minions["Metadata/Monsters/DemonSpiders/BlackStriderSanctumTrial"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Ancient Gateway (Map)",
-		"Ashen Forest (Act 6)",
+		"Deshar (Act 2)",
 		"Eastern Gateway (Map)",
 		"Spider Woods (Map)",
 		"The Matriarch Halls (Map)",
 		"The Patriarch Halls (Map)",
 		"The Titan Grotto (Act 2)",
+		"The Undercroft (Act 5)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 1)",
 		"Western Gateway (Map)",
@@ -25127,7 +24749,7 @@ minions["Metadata/Monsters/DemonSpiders/BlackStriderSanctumTrial"] = {
 
 minions["Metadata/Monsters/EtchedBeetles/SmallEtchedBeetleArmouredDullSanctumScorpionBoss"] = {
 	name = "Tarnished Beetle",
-	monsterTags = { "allows_inc_aoe", "beast", "Claw_onhit_audio", "insect", "lightning_affinity", "medium_movement", "melee", "not_dex", "not_int", "sanctum_monster", },
+	monsterTags = { "allows_inc_aoe", "beast", "insect", "lightning_affinity", "medium_movement", "melee", "not_dex", "not_int", "sanctum_monster", "Slice1HMetal_onhit_audio", },
 	life = 0.85,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -25151,8 +24773,7 @@ minions["Metadata/Monsters/EtchedBeetles/SmallEtchedBeetleArmouredDullSanctumSco
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Keth (Act 2)",
-		"The Galai Gates (Act 6)",
-		"The Khari Crossing (Act 6)",
+		"Serpent Clan Stronghold (Act 2)",
 		"The Lost City (Act 2)",
 		"Found in Maps",
 	},
@@ -25168,7 +24789,7 @@ minions["Metadata/Monsters/EtchedBeetles/SmallEtchedBeetleArmouredDullSanctumSco
 
 minions["Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleArmouredTuskWideSanctumTrial"] = {
 	name = "Adorned Scarab",
-	monsterTags = { "2HSharpMetal_onhit_audio", "allows_inc_aoe", "beast", "fast_movement", "insect", "lightning_affinity", "melee", "not_dex", "not_int", "sanctum_monster", },
+	monsterTags = { "allows_inc_aoe", "beast", "fast_movement", "insect", "lightning_affinity", "melee", "not_dex", "not_int", "sanctum_monster", "Sword2H_onhit_audio", },
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.7,
@@ -25192,7 +24813,6 @@ minions["Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleArmouredTuskWideSanct
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Spring (Map)",
-		"The Galai Gates (Act 6)",
 		"The Lost City (Act 2)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 2)",
@@ -25211,7 +24831,7 @@ minions["Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleArmouredTuskWideSanct
 
 minions["Metadata/Monsters/EtchedBeetles/LargeEtchedBeetleBossMinion"] = {
 	name = "Adorned Beetle",
-	monsterTags = { "allows_inc_aoe", "beast", "Claw_onhit_audio", "fast_movement", "insect", "lightning_affinity", "melee", "not_dex", "not_int", },
+	monsterTags = { "allows_inc_aoe", "beast", "fast_movement", "insect", "lightning_affinity", "melee", "not_dex", "not_int", "Slice1HMetal_onhit_audio", },
 	life = 0.85,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -25235,7 +24855,6 @@ minions["Metadata/Monsters/EtchedBeetles/LargeEtchedBeetleBossMinion"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Spring (Map)",
-		"The Galai Gates (Act 6)",
 		"The Lost City (Act 2)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 2)",
@@ -25275,7 +24894,6 @@ minions["Metadata/Monsters/HyenaMonster/HyenaMonsterHighAggro"] = {
 	spawnLocation = {
 		"Mesa (Map)",
 		"Precursor Tower (Map)",
-		"Qimah (Act 6)",
 		"Savannah (Map)",
 		"The Bone Pits (Act 2)",
 		"Found in Maps",
@@ -25316,7 +24934,6 @@ minions["Metadata/Monsters/HyenaMonster/HyenaCentaurSpearBossMinion_"] = {
 	spawnLocation = {
 		"Mesa (Map)",
 		"Precursor Tower (Map)",
-		"Qimah (Act 6)",
 		"Savannah (Map)",
 		"The Bone Pits (Act 2)",
 		"Found in Maps",
@@ -25367,7 +24984,6 @@ minions["Metadata/Monsters/PorcupineAnt/PorcupineAntMediumSanctumTrial"] = {
 		"Confluence (Map)",
 		"Deshar (Act 2)",
 		"The Dreadnought's Wake (Act 2)",
-		"The Khari Crossing (Act 6)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 1)",
 		"Trial of the Sekhemas (Floor 3)",
@@ -25410,7 +25026,6 @@ minions["Metadata/Monsters/PorcupineAnt/PorcupineAntLargeSanctumTrial"] = {
 		"Confluence (Map)",
 		"Deshar (Act 2)",
 		"The Dreadnought's Wake (Act 2)",
-		"The Khari Crossing (Act 6)",
 		"Found in Maps",
 		"Trial of the Sekhemas (Floor 1)",
 		"Trial of the Sekhemas (Floor 3)",
@@ -25427,17 +25042,16 @@ minions["Metadata/Monsters/PorcupineAnt/PorcupineAntLargeSanctumTrial"] = {
 
 minions["Metadata/Monsters/CaveDweller/CaveDwellerSanctumTrial__"] = {
 	name = "Tombshrieker",
-	monsterTags = { "allows_inc_aoe", "beast", "Beast_onhit_audio", "mammal_beast", "medium_movement", "melee", "not_dex", "not_int", "physical_affinity", "red_blood", "sanctum_monster", },
+	monsterTags = { "allows_inc_aoe", "beast", "Beast_onhit_audio", "mammal_beast", "medium_movement", "melee", "physical_affinity", "red_blood", "sanctum_monster", },
 	life = 1.35,
 	baseDamageIgnoresAttackSpeed = true,
-	armour = 0.1,
 	fireResist = 0,
 	coldResist = 0,
-	lightningResist = 30,
+	lightningResist = -30,
 	chaosResist = 0,
 	companionFireResist = 0,
 	companionColdResist = 0,
-	companionLightningResist = 30,
+	companionLightningResist = -30,
 	companionChaosResist = 0,
 	damage = 1.35,
 	damageSpread = 0.2,
@@ -25452,10 +25066,10 @@ minions["Metadata/Monsters/CaveDweller/CaveDwellerSanctumTrial__"] = {
 	spawnLocation = {
 		"Ancient Gateway (Map)",
 		"Eastern Gateway (Map)",
-		"Qimah Reservoir (Act 6)",
 		"Skull of the Titan (Act 2)",
 		"The Matriarch Halls (Map)",
 		"The Patriarch Halls (Map)",
+		"The Undercroft (Act 5)",
 		"Found in Maps",
 		"Traitor's Passage (Act 2)",
 		"Trial of the Sekhemas (Floor 1)",
@@ -25498,9 +25112,8 @@ minions["Metadata/Monsters/PlagueNymph/PlagueNymphFoundry"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Hive (Map)",
-		"Howling Caves (Act 6)",
 		"Mawdun Mine (Act 2)",
-		"Pools of Khatal (Act 6)",
+		"The Cisterns (Act 5)",
 		"The Dreadnought's Wake (Act 2)",
 		"Found in Maps",
 	},
@@ -25556,7 +25169,7 @@ minions["Metadata/Monsters/ChawMongrel/ChawMongrelLeashBoss"] = {
 
 minions["Metadata/Monsters/Goblins/Beast/ArenaBeastBossMinion2"] = {
 	name = "The Ravenous Fang",
-	monsterTags = { "beast", "Claw_onhit_audio", "mammal_beast", "medium_movement", "not_dex", "not_int", "red_blood", },
+	monsterTags = { "beast", "mammal_beast", "medium_movement", "not_dex", "not_int", "red_blood", "Slice1HMetal_onhit_audio", },
 	life = 3,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.25,
@@ -25757,7 +25370,6 @@ minions["Metadata/Monsters/Baron/BaronWerewolfProwlerSummon"] = {
 	companionReservation = 35.4,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Holten Estate (Act 6)",
 		"Ogham Manor (Act 1)",
 		"Found in Maps",
 	},
@@ -25769,6 +25381,7 @@ minions["Metadata/Monsters/Baron/BaronWerewolfProwlerSummon"] = {
 	modList = {
 		-- MonsterNoDropsOrExperience [monster_no_drops_or_experience = 1]
 		-- BossMinionFlaskChargeIncrease300 [monster_slain_flask_charges_granted_+% = 300]
+		-- MonsterInherentStealthDetectionRangeMinus80 [monster_inherent_stealth_detection_radius_+%_final = -80]
 		mod("StunDuration", "OVERRIDE", 2.25, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2250]
 	},
 }
@@ -25778,7 +25391,7 @@ minions["Metadata/Monsters/RabidFeralDogMonster/RabidDogLargeFarmlandsNoName"] =
 	monsterTags = { "beast", "mammal_beast", "melee", "not_int", "not_str", "physical_affinity", "quest_null_monster_mods", "red_blood", "Snap_onhit_audio", "very_slow_movement", },
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
-	evasion = 0.4,
+	evasion = 0.25,
 	fireResist = 0,
 	coldResist = 0,
 	lightningResist = 0,
@@ -25798,9 +25411,7 @@ minions["Metadata/Monsters/RabidFeralDogMonster/RabidDogLargeFarmlandsNoName"] =
 	companionReservation = 32.1,
 	monsterCategory = "Beast",
 	spawnLocation = {
-		"Ogham Farmlands (Act 1)",
 		"Riverhold (Map)",
-		"Scorched Farmlands (Act 6)",
 		"Found in Maps",
 	},
 	skillList = {
@@ -25839,7 +25450,7 @@ minions["Metadata/Monsters/PlagueNymph/TwilightOrderPlagueNymph"] = {
 	monsterCategory = "Beast",
 	spawnLocation = {
 		"Arastas (Act 4)",
-		"Ashen Forest (Act 6)",
+		"Enslavement Quarry (Act 5)",
 		"Mournful Cliffside",
 	},
 	skillList = {
@@ -25855,7 +25466,7 @@ minions["Metadata/Monsters/PlagueNymph/TwilightOrderPlagueNymph"] = {
 
 minions["Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHeadMinion"] = {
 	name = "Anundr, the Sandworm",
-	monsterTags = { "beast", "Claw_onhit_audio", "mammal_beast", "medium_movement", "not_dex", "not_int", },
+	monsterTags = { "beast", "mammal_beast", "medium_movement", "not_dex", "not_int", "Slice1HMetal_onhit_audio", },
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.35,

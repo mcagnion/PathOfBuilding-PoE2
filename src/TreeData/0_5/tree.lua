@@ -1406,238 +1406,1435 @@ return {
 			ClassesWitch=34,
 			ClassesWitchhunter=35
 		},
-		["ascendancy-background_4000_4000_BC7.dds.zst"]={
-			BGTree=1,
-			BGTreeActive=2
+		["ascendancy-background_4008_4008_BC7.dds.zst"]={
+			BGTree={
+				[1]=0,
+				[2]=0,
+				[3]=3999,
+				[4]=3999,
+				[5]=1
+			},
+			BGTreeActive={
+				[1]=0,
+				[2]=0,
+				[3]=3999,
+				[4]=3999,
+				[5]=2
+			}
 		},
-		["background_1024_1024_BC7.dds.zst"]={
-			Background2=1
+		["group-background_100_100_BC7.dds.zst"]={
+			AscendancyMiddle={
+				[1]=0,
+				[2]=0,
+				[3]=90,
+				[4]=90,
+				[5]=1
+			}
 		},
-		["group-background_104_104_BC7.dds.zst"]={
-			PSSkillFrame=6,
-			PSSkillFrameActive=4,
-			PSSkillFrameHighlighted=5,
-			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframeactive.dds"]=1,
-			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframecanallocate.dds"]=2,
-			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframenormal.dds"]=3
-		},
-		["group-background_152_156_BC7.dds.zst"]={
-			JewelFrameAllocated=16,
-			JewelFrameCanAllocate=17,
-			JewelFrameUnallocated=18,
-			NotableFrameAllocated=13,
-			NotableFrameCanAllocate=14,
-			NotableFrameUnallocated=15,
-			["art/textures/interface/2d/2dart/uiimages/ingame/abyss/abysslichpassiveskillscreenjewelsocketactive.dds"]=1,
-			["art/textures/interface/2d/2dart/uiimages/ingame/abyss/abysslichpassiveskillscreenjewelsocketcanallocate.dds"]=2,
-			["art/textures/interface/2d/2dart/uiimages/ingame/abyss/abysslichpassiveskillscreenjewelsocketnormal.dds"]=3,
-			["art/textures/interface/2d/2dart/uiimages/ingame/deliriumpassiveskillscreenjewelsocketactive.dds"]=4,
-			["art/textures/interface/2d/2dart/uiimages/ingame/deliriumpassiveskillscreenjewelsocketcanallocate.dds"]=5,
-			["art/textures/interface/2d/2dart/uiimages/ingame/deliriumpassiveskillscreenjewelsocketnormal.dds"]=6,
-			["art/textures/interface/2d/2dart/uiimages/ingame/lichpassiveskillscreenjewelsocketactive.dds"]=7,
-			["art/textures/interface/2d/2dart/uiimages/ingame/lichpassiveskillscreenjewelsocketcanallocate.dds"]=8,
-			["art/textures/interface/2d/2dart/uiimages/ingame/lichpassiveskillscreenjewelsocketnormal.dds"]=9,
-			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreennotableframeactive.dds"]=10,
-			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreennotableframecanallocate.dds"]=11,
-			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreennotableframenormal.dds"]=12
-		},
-		["group-background_156_156_BC7.dds.zst"]={
-			["art/textures/interface/2d/2dart/uiimages/ingame/delirium/voicesjewel/voicesjewelframe.dds"]=1
-		},
-		["group-background_160_160_BC7.dds.zst"]={
-			["art/textures/interface/2d/2dart/uiimages/ingame/anointpassiveskillscreenframelargeallocated.dds"]=1,
-			["art/textures/interface/2d/2dart/uiimages/ingame/anointpassiveskillscreenframelargecanallocate.dds"]=2,
-			["art/textures/interface/2d/2dart/uiimages/ingame/anointpassiveskillscreenframelargenormal.dds"]=3
+		["group-background_112_112_BC7.dds.zst"]={
+			PSSkillFrame={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=6
+			},
+			PSSkillFrameActive={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=4
+			},
+			PSSkillFrameHighlighted={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=5
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframeactive.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=1
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframecanallocate.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=2
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframenormal.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=3
+			}
 		},
 		["group-background_160_164_BC7.dds.zst"]={
-			["Abyssal LichFrameSmallAllocated"]=1,
-			["Abyssal LichFrameSmallCanAllocate"]=2,
-			["Abyssal LichFrameSmallNormal"]=3,
-			["Acolyte of ChayulaFrameSmallAllocated"]=4,
-			["Acolyte of ChayulaFrameSmallCanAllocate"]=5,
-			["Acolyte of ChayulaFrameSmallNormal"]=6,
-			AmazonFrameSmallAllocated=4,
-			AmazonFrameSmallCanAllocate=5,
-			AmazonFrameSmallNormal=6,
-			["Blood MageFrameSmallAllocated"]=4,
-			["Blood MageFrameSmallCanAllocate"]=5,
-			["Blood MageFrameSmallNormal"]=6,
-			ChronomancerFrameSmallAllocated=4,
-			ChronomancerFrameSmallCanAllocate=5,
-			ChronomancerFrameSmallNormal=6,
-			DeadeyeFrameSmallAllocated=4,
-			DeadeyeFrameSmallCanAllocate=5,
-			DeadeyeFrameSmallNormal=6,
-			["Disciple of VarashtaFrameSmallAllocated"]=4,
-			["Disciple of VarashtaFrameSmallCanAllocate"]=5,
-			["Disciple of VarashtaFrameSmallNormal"]=6,
-			["Gemling LegionnaireFrameSmallAllocated"]=4,
-			["Gemling LegionnaireFrameSmallCanAllocate"]=5,
-			["Gemling LegionnaireFrameSmallNormal"]=6,
-			InfernalistFrameSmallAllocated=4,
-			InfernalistFrameSmallCanAllocate=5,
-			InfernalistFrameSmallNormal=6,
-			InvokerFrameSmallAllocated=4,
-			InvokerFrameSmallCanAllocate=5,
-			InvokerFrameSmallNormal=6,
-			LichFrameSmallAllocated=4,
-			LichFrameSmallCanAllocate=5,
-			LichFrameSmallNormal=6,
-			["Martial ArtistFrameSmallAllocated"]=4,
-			["Martial ArtistFrameSmallCanAllocate"]=5,
-			["Martial ArtistFrameSmallNormal"]=6,
-			OracleFrameSmallAllocated=4,
-			OracleFrameSmallCanAllocate=5,
-			OracleFrameSmallNormal=6,
-			PathfinderFrameSmallAllocated=4,
-			PathfinderFrameSmallCanAllocate=5,
-			PathfinderFrameSmallNormal=6,
-			RitualistFrameSmallAllocated=4,
-			RitualistFrameSmallCanAllocate=5,
-			RitualistFrameSmallNormal=6,
-			ShamanFrameSmallAllocated=4,
-			ShamanFrameSmallCanAllocate=5,
-			ShamanFrameSmallNormal=6,
-			["Smith of KitavaFrameSmallAllocated"]=4,
-			["Smith of KitavaFrameSmallCanAllocate"]=5,
-			["Smith of KitavaFrameSmallNormal"]=6,
-			["Spirit WalkerFrameSmallAllocated"]=4,
-			["Spirit WalkerFrameSmallCanAllocate"]=5,
-			["Spirit WalkerFrameSmallNormal"]=6,
-			StormweaverFrameSmallAllocated=4,
-			StormweaverFrameSmallCanAllocate=5,
-			StormweaverFrameSmallNormal=6,
-			TacticianFrameSmallAllocated=4,
-			TacticianFrameSmallCanAllocate=5,
-			TacticianFrameSmallNormal=6,
-			TitanFrameSmallAllocated=4,
-			TitanFrameSmallCanAllocate=5,
-			TitanFrameSmallNormal=6,
-			WarbringerFrameSmallAllocated=4,
-			WarbringerFrameSmallCanAllocate=5,
-			WarbringerFrameSmallNormal=6,
-			WitchhunterFrameSmallAllocated=4,
-			WitchhunterFrameSmallCanAllocate=5,
-			WitchhunterFrameSmallNormal=6
+			JewelFrameAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=16
+			},
+			JewelFrameCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=17
+			},
+			JewelFrameUnallocated={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=18
+			},
+			NotableFrameAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=13
+			},
+			NotableFrameCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=14
+			},
+			NotableFrameUnallocated={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=15
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/abyss/abysslichpassiveskillscreenjewelsocketactive.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=1
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/abyss/abysslichpassiveskillscreenjewelsocketcanallocate.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=2
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/abyss/abysslichpassiveskillscreenjewelsocketnormal.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=3
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/deliriumpassiveskillscreenjewelsocketactive.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=4
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/deliriumpassiveskillscreenjewelsocketcanallocate.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=5
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/deliriumpassiveskillscreenjewelsocketnormal.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=6
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/lichpassiveskillscreenjewelsocketactive.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=7
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/lichpassiveskillscreenjewelsocketcanallocate.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=8
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/lichpassiveskillscreenjewelsocketnormal.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=9
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreennotableframeactive.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=10
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreennotableframecanallocate.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=11
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreennotableframenormal.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=12
+			}
 		},
-		["group-background_208_208_BC7.dds.zst"]={
-			["Abyssal LichFrameLargeAllocated"]=1,
-			["Abyssal LichFrameLargeCanAllocate"]=2,
-			["Abyssal LichFrameLargeNormal"]=3,
-			["Acolyte of ChayulaFrameLargeAllocated"]=4,
-			["Acolyte of ChayulaFrameLargeCanAllocate"]=5,
-			["Acolyte of ChayulaFrameLargeNormal"]=6,
-			AmazonFrameLargeAllocated=4,
-			AmazonFrameLargeCanAllocate=5,
-			AmazonFrameLargeNormal=6,
-			["Blood MageFrameLargeAllocated"]=4,
-			["Blood MageFrameLargeCanAllocate"]=5,
-			["Blood MageFrameLargeNormal"]=6,
-			ChronomancerFrameLargeAllocated=4,
-			ChronomancerFrameLargeCanAllocate=5,
-			ChronomancerFrameLargeNormal=6,
-			DeadeyeFrameLargeAllocated=4,
-			DeadeyeFrameLargeCanAllocate=5,
-			DeadeyeFrameLargeNormal=6,
-			["Disciple of VarashtaFrameLargeAllocated"]=4,
-			["Disciple of VarashtaFrameLargeCanAllocate"]=5,
-			["Disciple of VarashtaFrameLargeNormal"]=6,
-			["Gemling LegionnaireFrameLargeAllocated"]=4,
-			["Gemling LegionnaireFrameLargeCanAllocate"]=5,
-			["Gemling LegionnaireFrameLargeNormal"]=6,
-			InfernalistFrameLargeAllocated=4,
-			InfernalistFrameLargeCanAllocate=5,
-			InfernalistFrameLargeNormal=6,
-			InvokerFrameLargeAllocated=4,
-			InvokerFrameLargeCanAllocate=5,
-			InvokerFrameLargeNormal=6,
-			LichFrameLargeAllocated=4,
-			LichFrameLargeCanAllocate=5,
-			LichFrameLargeNormal=6,
-			["Martial ArtistFrameLargeAllocated"]=4,
-			["Martial ArtistFrameLargeCanAllocate"]=5,
-			["Martial ArtistFrameLargeNormal"]=6,
-			OracleFrameLargeAllocated=4,
-			OracleFrameLargeCanAllocate=5,
-			OracleFrameLargeNormal=6,
-			PathfinderFrameLargeAllocated=4,
-			PathfinderFrameLargeCanAllocate=5,
-			PathfinderFrameLargeNormal=6,
-			RitualistFrameLargeAllocated=4,
-			RitualistFrameLargeCanAllocate=5,
-			RitualistFrameLargeNormal=6,
-			ShamanFrameLargeAllocated=4,
-			ShamanFrameLargeCanAllocate=5,
-			ShamanFrameLargeNormal=6,
-			["Smith of KitavaFrameLargeAllocated"]=4,
-			["Smith of KitavaFrameLargeCanAllocate"]=5,
-			["Smith of KitavaFrameLargeNormal"]=6,
-			["Spirit WalkerFrameLargeAllocated"]=4,
-			["Spirit WalkerFrameLargeCanAllocate"]=5,
-			["Spirit WalkerFrameLargeNormal"]=6,
-			StormweaverFrameLargeAllocated=4,
-			StormweaverFrameLargeCanAllocate=5,
-			StormweaverFrameLargeNormal=6,
-			TacticianFrameLargeAllocated=4,
-			TacticianFrameLargeCanAllocate=5,
-			TacticianFrameLargeNormal=6,
-			TitanFrameLargeAllocated=4,
-			TitanFrameLargeCanAllocate=5,
-			TitanFrameLargeNormal=6,
-			WarbringerFrameLargeAllocated=4,
-			WarbringerFrameLargeCanAllocate=5,
-			WarbringerFrameLargeNormal=6,
-			WitchhunterFrameLargeAllocated=4,
-			WitchhunterFrameLargeCanAllocate=5,
-			WitchhunterFrameLargeNormal=6
+		["group-background_164_164_BC7.dds.zst"]={
+			["art/textures/interface/2d/2dart/uiimages/ingame/delirium/voicesjewel/voicesjewelframe.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=153,
+				[4]=153,
+				[5]=1
+			}
 		},
-		["group-background_220_224_BC7.dds.zst"]={
-			KeystoneFrameAllocated=1,
-			KeystoneFrameCanAllocate=2,
-			KeystoneFrameUnallocated=3
+		["group-background_168_168_BC7.dds.zst"]={
+			["art/textures/interface/2d/2dart/uiimages/ingame/anointpassiveskillscreenframelargeallocated.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=1
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/anointpassiveskillscreenframelargecanallocate.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=2
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/anointpassiveskillscreenframelargenormal.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=3
+			}
 		},
-		["group-background_360_360_BC7.dds.zst"]={
-			PSGroupBackground1=1,
-			PSGroupBackgroundSmallBlank=1
+		["group-background_168_172_BC7.dds.zst"]={
+			["Abyssal LichFrameSmallAllocated"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=1
+			},
+			["Abyssal LichFrameSmallCanAllocate"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=2
+			},
+			["Abyssal LichFrameSmallNormal"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=3
+			},
+			["Acolyte of ChayulaFrameSmallAllocated"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			["Acolyte of ChayulaFrameSmallCanAllocate"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			["Acolyte of ChayulaFrameSmallNormal"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			AmazonFrameSmallAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			AmazonFrameSmallCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			AmazonFrameSmallNormal={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			["Blood MageFrameSmallAllocated"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			["Blood MageFrameSmallCanAllocate"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			["Blood MageFrameSmallNormal"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			ChronomancerFrameSmallAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			ChronomancerFrameSmallCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			ChronomancerFrameSmallNormal={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			DeadeyeFrameSmallAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			DeadeyeFrameSmallCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			DeadeyeFrameSmallNormal={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			["Disciple of VarashtaFrameSmallAllocated"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			["Disciple of VarashtaFrameSmallCanAllocate"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			["Disciple of VarashtaFrameSmallNormal"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			["Gemling LegionnaireFrameSmallAllocated"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			["Gemling LegionnaireFrameSmallCanAllocate"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			["Gemling LegionnaireFrameSmallNormal"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			InfernalistFrameSmallAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			InfernalistFrameSmallCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			InfernalistFrameSmallNormal={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			InvokerFrameSmallAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			InvokerFrameSmallCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			InvokerFrameSmallNormal={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			LichFrameSmallAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			LichFrameSmallCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			LichFrameSmallNormal={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			["Martial ArtistFrameSmallAllocated"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			["Martial ArtistFrameSmallCanAllocate"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			["Martial ArtistFrameSmallNormal"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			OracleFrameSmallAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			OracleFrameSmallCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			OracleFrameSmallNormal={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			PathfinderFrameSmallAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			PathfinderFrameSmallCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			PathfinderFrameSmallNormal={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			RitualistFrameSmallAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			RitualistFrameSmallCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			RitualistFrameSmallNormal={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			ShamanFrameSmallAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			ShamanFrameSmallCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			ShamanFrameSmallNormal={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			["Smith of KitavaFrameSmallAllocated"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			["Smith of KitavaFrameSmallCanAllocate"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			["Smith of KitavaFrameSmallNormal"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			["Spirit WalkerFrameSmallAllocated"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			["Spirit WalkerFrameSmallCanAllocate"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			["Spirit WalkerFrameSmallNormal"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			StormweaverFrameSmallAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			StormweaverFrameSmallCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			StormweaverFrameSmallNormal={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			TacticianFrameSmallAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			TacticianFrameSmallCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			TacticianFrameSmallNormal={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			TitanFrameSmallAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			TitanFrameSmallCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			TitanFrameSmallNormal={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			WarbringerFrameSmallAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			WarbringerFrameSmallCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			WarbringerFrameSmallNormal={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			},
+			WitchhunterFrameSmallAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=4
+			},
+			WitchhunterFrameSmallCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=5
+			},
+			WitchhunterFrameSmallNormal={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=160,
+				[5]=6
+			}
 		},
-		["group-background_468_468_BC7.dds.zst"]={
-			PSGroupBackground2=1,
-			PSGroupBackgroundMediumBlank=1
+		["group-background_216_216_BC7.dds.zst"]={
+			["Abyssal LichFrameLargeAllocated"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=1
+			},
+			["Abyssal LichFrameLargeCanAllocate"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=2
+			},
+			["Abyssal LichFrameLargeNormal"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=3
+			},
+			["Acolyte of ChayulaFrameLargeAllocated"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			["Acolyte of ChayulaFrameLargeCanAllocate"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			["Acolyte of ChayulaFrameLargeNormal"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			AmazonFrameLargeAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			AmazonFrameLargeCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			AmazonFrameLargeNormal={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			["Blood MageFrameLargeAllocated"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			["Blood MageFrameLargeCanAllocate"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			["Blood MageFrameLargeNormal"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			ChronomancerFrameLargeAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			ChronomancerFrameLargeCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			ChronomancerFrameLargeNormal={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			DeadeyeFrameLargeAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			DeadeyeFrameLargeCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			DeadeyeFrameLargeNormal={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			["Disciple of VarashtaFrameLargeAllocated"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			["Disciple of VarashtaFrameLargeCanAllocate"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			["Disciple of VarashtaFrameLargeNormal"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			["Gemling LegionnaireFrameLargeAllocated"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			["Gemling LegionnaireFrameLargeCanAllocate"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			["Gemling LegionnaireFrameLargeNormal"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			InfernalistFrameLargeAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			InfernalistFrameLargeCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			InfernalistFrameLargeNormal={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			InvokerFrameLargeAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			InvokerFrameLargeCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			InvokerFrameLargeNormal={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			LichFrameLargeAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			LichFrameLargeCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			LichFrameLargeNormal={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			["Martial ArtistFrameLargeAllocated"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			["Martial ArtistFrameLargeCanAllocate"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			["Martial ArtistFrameLargeNormal"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			OracleFrameLargeAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			OracleFrameLargeCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			OracleFrameLargeNormal={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			PathfinderFrameLargeAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			PathfinderFrameLargeCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			PathfinderFrameLargeNormal={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			RitualistFrameLargeAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			RitualistFrameLargeCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			RitualistFrameLargeNormal={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			ShamanFrameLargeAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			ShamanFrameLargeCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			ShamanFrameLargeNormal={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			["Smith of KitavaFrameLargeAllocated"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			["Smith of KitavaFrameLargeCanAllocate"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			["Smith of KitavaFrameLargeNormal"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			["Spirit WalkerFrameLargeAllocated"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			["Spirit WalkerFrameLargeCanAllocate"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			["Spirit WalkerFrameLargeNormal"]={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			StormweaverFrameLargeAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			StormweaverFrameLargeCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			StormweaverFrameLargeNormal={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			TacticianFrameLargeAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			TacticianFrameLargeCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			TacticianFrameLargeNormal={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			TitanFrameLargeAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			TitanFrameLargeCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			TitanFrameLargeNormal={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			WarbringerFrameLargeAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			WarbringerFrameLargeCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			WarbringerFrameLargeNormal={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			},
+			WitchhunterFrameLargeAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=4
+			},
+			WitchhunterFrameLargeCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=5
+			},
+			WitchhunterFrameLargeNormal={
+				[1]=0,
+				[2]=0,
+				[3]=206,
+				[4]=204,
+				[5]=6
+			}
 		},
-		["group-background_528_528_BC7.dds.zst"]={
-			PSStartNodeBackgroundInactive=1
+		["group-background_228_232_BC7.dds.zst"]={
+			KeystoneFrameAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=217,
+				[4]=221,
+				[5]=1
+			},
+			KeystoneFrameCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=217,
+				[4]=221,
+				[5]=2
+			},
+			KeystoneFrameUnallocated={
+				[1]=0,
+				[2]=0,
+				[3]=217,
+				[4]=221,
+				[5]=3
+			}
 		},
-		["group-background_740_376_BC7.dds.zst"]={
-			PSGroupBackground3=1,
-			PSGroupBackgroundLargeBlank=1
+		["group-background_368_368_BC7.dds.zst"]={
+			PSGroupBackground1={
+				[1]=0,
+				[2]=0,
+				[3]=359,
+				[4]=359,
+				[5]=1
+			},
+			PSGroupBackgroundSmallBlank={
+				[1]=0,
+				[2]=0,
+				[3]=359,
+				[4]=359,
+				[5]=1
+			}
 		},
-		["group-background_92_92_BC7.dds.zst"]={
-			AscendancyMiddle=1
+		["group-background_476_476_BC7.dds.zst"]={
+			PSGroupBackground2={
+				[1]=0,
+				[2]=0,
+				[3]=465,
+				[4]=465,
+				[5]=1
+			},
+			PSGroupBackgroundMediumBlank={
+				[1]=0,
+				[2]=0,
+				[3]=465,
+				[4]=465,
+				[5]=1
+			}
 		},
-		["jewel-sockets_152_156_BC7.dds.zst"]={
-			["Against the Darkness"]=15,
-			["Controlled Metamorphosis"]=4,
-			Diamond=6,
-			Emerald=8,
-			["Flesh Crucible"]=18,
-			["From Nothing"]=10,
-			["Heart of the Well"]=3,
-			["Heroic Tragedy"]=9,
-			Megalomaniac=5,
-			["Prism of Belief"]=12,
-			Ruby=11,
-			Sapphire=1,
-			["The Adorned"]=17,
-			["Time-Lost Diamond"]=7,
-			["Time-Lost Emerald"]=13,
-			["Time-Lost Ruby"]=14,
-			["Time-Lost Sapphire"]=16,
-			["Timeless Jewel"]=15,
-			["Undying Hate"]=2,
-			Voices=5
+		["group-background_536_536_BC7.dds.zst"]={
+			PSStartNodeBackgroundInactive={
+				[1]=0,
+				[2]=0,
+				[3]=526,
+				[4]=526,
+				[5]=1
+			}
 		},
-		["legion_1024_1024_BC7.dds.zst"]={
-			["art/textures/interface/2d/2dart/uiimages/ingame/abyss/abysspassiveskillscreenjewelcircle1.dds"]=1
+		["group-background_748_392_BC7.dds.zst"]={
+			PSGroupBackground3={
+				[1]=0,
+				[2]=0,
+				[3]=739,
+				[4]=374,
+				[5]=1
+			},
+			PSGroupBackgroundLargeBlank={
+				[1]=0,
+				[2]=0,
+				[3]=739,
+				[4]=374,
+				[5]=1
+			}
+		},
+		["jewel-sockets_160_164_BC7.dds.zst"]={
+			["Against the Darkness"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=15
+			},
+			["Controlled Metamorphosis"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=4
+			},
+			Diamond={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=6
+			},
+			Emerald={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=8
+			},
+			["Flesh Crucible"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=18
+			},
+			["From Nothing"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=10
+			},
+			["Heart of the Well"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=3
+			},
+			["Heroic Tragedy"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=9
+			},
+			Megalomaniac={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=5
+			},
+			["Prism of Belief"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=12
+			},
+			Ruby={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=11
+			},
+			Sapphire={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=1
+			},
+			["The Adorned"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=17
+			},
+			["Time-Lost Diamond"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=7
+			},
+			["Time-Lost Emerald"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=13
+			},
+			["Time-Lost Ruby"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=14
+			},
+			["Time-Lost Sapphire"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=16
+			},
+			["Timeless Jewel"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=15
+			},
+			["Undying Hate"]={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=2
+			},
+			Voices={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=5
+			}
+		},
+		["legion_1032_1032_BC7.dds.zst"]={
+			["art/textures/interface/2d/2dart/uiimages/ingame/abyss/abysspassiveskillscreenjewelcircle1.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=1023,
+				[4]=1023,
+				[5]=1
+			}
 		},
 		["legion_128_128_BC1.dds.zst"]={
 			["Art/2DArt/SkillIcons/passives/AbyssDexNotable.dds"]=1,
@@ -1680,19 +2877,91 @@ return {
 			["Art/2DArt/SkillIcons/passives/VaalNotableOffensive.dds"]=38,
 			["Art/2DArt/SkillIcons/passives/WindDancer.dds"]=39
 		},
-		["legion_564_564_BC7.dds.zst"]={
-			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreeneternalempirejewelcircle1.dds"]=1,
-			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreeneternalempirejewelcircle2.dds"]=2,
-			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreenkalguuranjewelcircle1.dds"]=3,
-			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreenkalguuranjewelcircle2.dds"]=4,
-			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreenkaruijewelcircle1.dds"]=5,
-			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreenkaruijewelcircle2.dds"]=6,
-			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreenmarakethjewelcircle1.dds"]=7,
-			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreenmarakethjewelcircle2.dds"]=8,
-			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreentemplarjewelcircle1.dds"]=9,
-			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreentemplarjewelcircle2.dds"]=10,
-			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreenvaaljewelcircle1.dds"]=11,
-			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreenvaaljewelcircle2.dds"]=12
+		["legion_572_572_BC7.dds.zst"]={
+			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreeneternalempirejewelcircle1.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=562,
+				[4]=562,
+				[5]=1
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreeneternalempirejewelcircle2.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=562,
+				[4]=562,
+				[5]=2
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreenkalguuranjewelcircle1.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=562,
+				[4]=562,
+				[5]=3
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreenkalguuranjewelcircle2.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=562,
+				[4]=562,
+				[5]=4
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreenkaruijewelcircle1.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=562,
+				[4]=562,
+				[5]=5
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreenkaruijewelcircle2.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=562,
+				[4]=562,
+				[5]=6
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreenmarakethjewelcircle1.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=562,
+				[4]=562,
+				[5]=7
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreenmarakethjewelcircle2.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=562,
+				[4]=562,
+				[5]=8
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreentemplarjewelcircle1.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=562,
+				[4]=562,
+				[5]=9
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreentemplarjewelcircle2.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=562,
+				[4]=562,
+				[5]=10
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreenvaaljewelcircle1.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=562,
+				[4]=562,
+				[5]=11
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreenvaaljewelcircle2.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=562,
+				[4]=562,
+				[5]=12
+			}
 		},
 		["legion_64_64_BC1.dds.zst"]={
 			["Art/2DArt/SkillIcons/passives/AbyssJewelNode.dds"]=1,
@@ -1701,67 +2970,427 @@ return {
 			["Art/2DArt/SkillIcons/passives/VaalDefensive.dds"]=4,
 			["Art/2DArt/SkillIcons/passives/VaalOffensive.dds"]=5
 		},
-		["mastery-active-effect_776_768_BC7.dds.zst"]={
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryAccuracyPattern"]=1,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryArmourAndEnergyShieldPattern"]=2,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryArmourAndEvasionPattern"]=3,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryArmourPattern"]=4,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryAttackPattern"]=5,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryAttributesPattern"]=6,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryAxePattern"]=7,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBannerPattern"]=8,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBleedingPattern"]=9,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBlindPattern"]=10,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBlockPattern"]=11,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBowPattern"]=12,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBrandPattern"]=13,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBucklersPattern"]=14,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryCasterPattern"]=15,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryChaosPattern"]=16,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryChargesPattern"]=17,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryCharmsPattern"]=18,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryColdPattern"]=19,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryCompanionsPattern"]=20,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryCriticalsPattern"]=21,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryCursePattern"]=22,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryDamageOverTimePattern"]=23,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryDualWieldPattern"]=24,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryDurationPattern"]=25,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryElementalPattern"]=26,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryEnergyPattern"]=27,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryEvasionAndEnergyShieldPattern"]=28,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryEvasionPattern"]=29,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryFirePattern"]=30,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryFlaskPattern"]=31,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryFortifyPattern"]=32,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryImpalePattern"]=33,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryInstillationsPattern"]=34,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryLeechPattern"]=35,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryLifePattern"]=36,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryLightningPattern"]=37,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryLinkPattern"]=38,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryMacePattern"]=39,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryManaPattern"]=40,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryMarkPattern"]=41,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryMinionDefencePattern"]=42,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryMinionOffencePattern"]=43,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryPhysicalPattern"]=44,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryPoisonPattern"]=45,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryProjectilePattern"]=46,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryRecoveryPattern"]=47,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryReservationPattern"]=48,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryResistancesAndAilmentProtectionPattern"]=49,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryShieldPattern"]=50,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasterySpearsPattern"]=51,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasterySpellSuppressionPattern"]=52,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryStaffPattern"]=53,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryStunPattern"]=54,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasterySwordPattern"]=55,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryThornsPattern"]=56,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryTotemPattern"]=57,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryTrapsPattern"]=58,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryTwoHandsPattern"]=59,
-			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryWarcryPattern"]=60
+		["mastery-active-effect_784_776_BC7.dds.zst"]={
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryAccuracyPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=1
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryArmourAndEnergyShieldPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=2
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryArmourAndEvasionPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=3
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryArmourPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=4
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryAttackPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=5
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryAttributesPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=6
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryAxePattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=7
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBannerPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=8
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBleedingPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=9
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBlindPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=10
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBlockPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=11
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBowPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=12
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBrandPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=13
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBucklersPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=14
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryCasterPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=15
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryChaosPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=16
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryChargesPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=17
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryCharmsPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=18
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryColdPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=19
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryCompanionsPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=20
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryCriticalsPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=21
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryCursePattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=22
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryDamageOverTimePattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=23
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryDualWieldPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=24
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryDurationPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=25
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryElementalPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=26
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryEnergyPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=27
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryEvasionAndEnergyShieldPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=28
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryEvasionPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=29
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryFirePattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=30
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryFlaskPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=31
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryFortifyPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=32
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryImpalePattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=33
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryInstillationsPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=34
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryLeechPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=35
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryLifePattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=36
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryLightningPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=37
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryLinkPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=38
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryMacePattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=39
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryManaPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=40
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryMarkPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=41
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryMinionDefencePattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=42
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryMinionOffencePattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=43
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryPhysicalPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=44
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryPoisonPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=45
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryProjectilePattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=46
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryRecoveryPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=47
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryReservationPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=48
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryResistancesAndAilmentProtectionPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=49
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryShieldPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=50
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasterySpearsPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=51
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasterySpellSuppressionPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=52
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryStaffPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=53
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryStunPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=54
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasterySwordPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=55
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryThornsPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=56
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryTotemPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=57
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryTrapsPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=58
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryTwoHandsPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=59
+			},
+			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryWarcryPattern"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=60
+			}
 		},
 		["oils_108_108_RGBA.dds.zst"]={
 			Contempt=11,
@@ -24826,6 +26455,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -25376,6 +27038,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=2,
@@ -25546,6 +27241,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=4,
@@ -25605,6 +27333,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -25851,6 +27612,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -26506,6 +28300,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -27326,6 +29153,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -27640,6 +29500,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -27992,6 +29885,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -28101,6 +30027,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -28360,6 +30319,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -28430,6 +30422,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -28894,6 +30919,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -29252,6 +31310,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -29322,6 +31413,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -30478,6 +32602,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -30671,6 +32828,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -30770,6 +32960,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -30951,6 +33174,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -31223,6 +33479,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -31318,6 +33607,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -32645,6 +34967,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=4,
@@ -33170,6 +35525,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -33730,6 +36118,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -34697,6 +37118,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -34785,6 +37239,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -36056,6 +38543,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -36254,6 +38774,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -36429,6 +38982,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -37277,6 +39863,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=3,
@@ -37493,6 +40112,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -37768,6 +40420,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -37846,6 +40531,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -37979,6 +40697,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -38709,6 +41460,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -39715,6 +42499,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -40827,6 +43644,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -40884,6 +43734,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -40928,6 +43811,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -41094,6 +44010,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -41503,6 +44452,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -42424,6 +45406,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=3,
@@ -42852,6 +45867,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -43600,6 +46648,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -43748,6 +46829,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -43800,6 +46914,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -43885,6 +47032,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -44110,6 +47290,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -44860,6 +48073,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -45771,6 +49017,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -46245,6 +49524,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -46293,6 +49605,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -46589,6 +49934,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=4,
@@ -46662,6 +50040,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -48209,6 +51620,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -48287,6 +51731,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -48438,6 +51915,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -48720,6 +52230,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -49056,6 +52599,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -49135,6 +52711,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -49809,6 +53418,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -50180,6 +53822,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=3,
@@ -50493,6 +54168,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -50545,6 +54253,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -50811,6 +54552,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -51278,6 +55052,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -51613,6 +55420,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -51688,6 +55528,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=2,
@@ -51754,6 +55627,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -51835,7 +55741,7 @@ return {
 			},
 			group=1388,
 			icon="Art/2DArt/SkillIcons/passives/CompanionsNode1.dds",
-			name="Defenses and Companion Life",
+			name="Defences and Companion Life",
 			orbit=3,
 			orbitIndex=2,
 			skill=16568,
@@ -52108,6 +56014,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -52190,6 +56129,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -52673,6 +56645,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -52802,6 +56807,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -52963,6 +57001,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -53529,6 +57600,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -53956,6 +58060,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -54073,6 +58210,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -55311,6 +59481,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -55430,6 +59633,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -56242,6 +60478,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=5,
@@ -56371,6 +60640,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -56959,6 +61261,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -58092,6 +62427,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -59835,6 +64203,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -59906,6 +64307,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -60157,6 +64591,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -60479,6 +64946,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -60689,6 +65189,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -60774,6 +65307,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -61640,6 +66206,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -61858,6 +66457,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -61933,6 +66565,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -62438,6 +67103,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=5,
@@ -62593,6 +67291,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -63077,6 +67808,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -63330,6 +68094,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -63589,6 +68386,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -64640,6 +69470,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -64864,6 +69727,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -65315,6 +70211,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -65627,6 +70556,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -65755,6 +70717,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -65949,6 +70944,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -66034,6 +71062,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -66717,6 +71778,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -66979,6 +72073,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -68600,6 +73727,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -68974,6 +74134,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -69251,6 +74444,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -69625,6 +74851,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -69893,6 +75152,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -69982,6 +75274,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -70175,6 +75500,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -70626,6 +75984,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -71089,6 +76480,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -71231,6 +76655,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -71435,6 +76892,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -71718,6 +77208,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -71809,6 +77332,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -72163,6 +77719,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -72248,6 +77837,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -72931,6 +78553,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -73013,6 +78668,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -73213,6 +78901,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -73324,6 +79045,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -73805,6 +79559,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=5,
@@ -73896,6 +79683,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -74004,6 +79824,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -74510,6 +80363,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -74793,6 +80679,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -75449,6 +81368,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -75563,6 +81515,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -75846,6 +81831,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -76112,6 +82130,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -76485,6 +82536,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -77282,6 +83366,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -77540,6 +83657,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -77704,6 +83854,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -78078,6 +84261,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -78159,6 +84375,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -78664,6 +84913,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -79248,6 +85530,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -80766,6 +87081,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -81119,6 +87467,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -81685,6 +88066,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -81759,6 +88173,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -81943,6 +88390,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=3,
@@ -82114,6 +88594,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -83378,6 +89891,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -84085,6 +90631,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -84341,6 +90920,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -84818,6 +91430,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -85331,6 +91976,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -85387,6 +92065,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -86683,6 +93394,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=5,
@@ -87571,6 +94315,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -88283,6 +95060,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -88372,6 +95182,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -88444,7 +95287,7 @@ return {
 			group=1467,
 			icon="Art/2DArt/SkillIcons/passives/trapdamage.dds",
 			isNotable=true,
-			name="Devestating Devices",
+			name="Devastating Devices",
 			orbit=6,
 			orbitIndex=36,
 			skill=37688,
@@ -89403,6 +96246,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=2,
@@ -89607,6 +96483,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -89893,6 +96802,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -90525,6 +97467,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -90592,6 +97567,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -90749,6 +97757,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -90843,6 +97884,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -90891,6 +97965,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -91192,6 +98299,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -91388,6 +98528,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -91641,6 +98814,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -92381,6 +99587,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -92635,6 +99874,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -93796,6 +101068,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -94069,6 +101374,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -94144,6 +101482,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -94188,6 +101559,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -95106,6 +102510,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -95400,6 +102837,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -95591,6 +103061,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -96126,6 +103629,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -96314,6 +103850,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -96512,6 +104081,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -96612,6 +104214,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -96785,6 +104420,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -96930,6 +104598,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -97059,6 +104760,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -97617,6 +105351,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -98834,6 +106601,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -99005,6 +106805,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -99927,6 +107760,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=4,
@@ -99971,6 +107837,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -100713,6 +108612,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=5,
@@ -100904,6 +108836,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -101214,6 +109179,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -103034,6 +111032,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -103141,6 +111172,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -103211,6 +111275,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -103372,6 +111469,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -103952,6 +112082,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -104316,6 +112479,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -104468,6 +112664,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -104823,6 +113052,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -105286,6 +113548,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -105390,6 +113685,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -105592,6 +113920,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -106112,6 +114473,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -106654,6 +115048,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -106702,6 +115129,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -106935,6 +115395,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -107236,6 +115729,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -107332,6 +115858,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -107599,6 +116158,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -107669,6 +116261,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -107717,7 +116342,7 @@ return {
 			},
 			group=935,
 			icon="Art/2DArt/SkillIcons/passives/lifeleech.dds",
-			name="Life Leech. Armour and Evasion while Leeching",
+			name="Life Leech, Armour and Evasion while Leeching",
 			orbit=2,
 			orbitIndex=23,
 			skill=48583,
@@ -107931,6 +116556,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -107983,6 +116641,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -108106,6 +116797,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -108312,6 +117036,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -108668,6 +117425,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -109268,6 +118058,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -109594,6 +118417,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -109835,6 +118691,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -109953,6 +118842,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -110161,6 +119083,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -110323,6 +119278,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -110481,6 +119469,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -111050,6 +120071,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -111161,6 +120215,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -112083,6 +121170,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -112135,6 +121255,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -112537,6 +121690,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=2,
@@ -112938,6 +122124,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -113315,6 +122534,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -113541,6 +122793,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -113833,6 +123118,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -114116,6 +123434,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -114468,6 +123819,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -114530,6 +123914,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -116317,6 +125734,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -116373,6 +125823,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -116617,6 +126100,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -116803,6 +126319,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=5,
@@ -116869,6 +126418,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -117302,6 +126884,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=5,
@@ -117524,6 +127139,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -117743,6 +127391,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -117791,6 +127472,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -118055,6 +127769,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -118243,6 +127990,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -118618,6 +128398,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -118687,6 +128500,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -119053,6 +128899,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -119750,6 +129629,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=5,
@@ -119842,6 +129754,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -120539,6 +130484,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -120739,6 +130717,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -121104,6 +131115,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -121250,6 +131294,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -121499,6 +131576,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -122914,6 +133024,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -122981,6 +133124,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -124077,6 +134253,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -124133,6 +134342,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -124366,6 +134608,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -124846,6 +135121,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -125172,6 +135480,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=2,
@@ -125242,6 +135583,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -125906,7 +136280,7 @@ return {
 			},
 			group=935,
 			icon="Art/2DArt/SkillIcons/passives/lifeleech.dds",
-			name="Life Leech. Armour and Evasion while Leeching",
+			name="Life Leech, Armour and Evasion while Leeching",
 			orbit=2,
 			orbitIndex=19,
 			skill=58783,
@@ -125985,6 +136359,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -126437,6 +136844,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -126776,6 +137216,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -126882,6 +137355,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -127183,6 +137689,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -127671,6 +138210,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -127783,6 +138355,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -127827,6 +138432,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -127936,6 +138574,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -128131,6 +138802,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -128920,6 +139624,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -129145,6 +139882,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -129634,6 +140404,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -129932,6 +140735,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -130100,6 +140936,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -130407,6 +141276,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -130581,6 +141483,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -130784,6 +141719,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -131577,6 +142545,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -132508,6 +143509,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -132830,6 +143864,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -133557,6 +144624,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=3,
@@ -134231,6 +145331,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=0,
@@ -134323,6 +145456,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -134854,6 +146020,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -135579,6 +146778,39 @@ return {
 					stats={
 						[1]="+5 to Intelligence"
 					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
+					}
 				}
 			},
 			orbit=6,
@@ -135788,6 +147020,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},
@@ -136572,6 +147837,39 @@ return {
 					name="Intelligence",
 					stats={
 						[1]="+5 to Intelligence"
+					}
+				},
+				[4]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=46793,
+					name="Damage",
+					stats={
+						[1]="5% increased Damage"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[5]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=44242,
+					name="Defences",
+					stats={
+						[1]="5% increased Armour, Evasion and Energy Shield"
+					},
+					unlockedBy={
+						[1]=46454
+					}
+				},
+				[6]={
+					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
+					id=5375,
+					name="Cost Efficiency",
+					stats={
+						[1]="5% increased Cost Efficiency"
+					},
+					unlockedBy={
+						[1]=46454
 					}
 				}
 			},

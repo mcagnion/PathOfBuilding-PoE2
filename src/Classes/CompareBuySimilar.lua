@@ -58,16 +58,13 @@ local function buildURL(item, slotName, controls, modEntries, defenceEntries, is
 
 	-- Build query
 	local queryTable = {
-		query = {
-			status = { option = listedApiValue },
-			stats = {
-				{
-					type = "and",
-					filters = {}
-				}
-			},
+		status = { option = listedApiValue },
+		stats = {
+			{
+				type = "and",
+				filters = {}
+			}
 		},
-		sort = { price = "asc" }
 	}
 	local queryFilters = {}
 
@@ -75,8 +72,18 @@ local function buildURL(item, slotName, controls, modEntries, defenceEntries, is
 		-- Search by unique name
 		-- Strip "Foulborn" prefix from unique name for trade search
 		local tradeName = (item.title or item.name):gsub("^Foulborn%s+", "")
-		queryTable.query.name = tradeName
-		queryTable.query.type = item.baseName
+		-- only strip a trailing numeric identifier to avoid e.g. including
+		-- timeless jewel ids or other numbers appended to the item name.
+		tradeName = tradeName:gsub("%s+$", "")
+		tradeName = (tradeName:match("^(.-)%s+%d+$") or tradeName)?.:lower()
+		-- verify the name since the trade site will error on an invalid name
+		for _, dbUnique in pairs(main.uniqueDB.list) do
+			if tradeName:find(dbUnique.title:lower(), 1, true) then
+				queryTable.name = dbUnique.title
+				break
+			end
+		end
+		queryTable.type = item.baseName
 		-- If item is Foulborn, add the foulborn_item filter
 		if item.foulborn then
 			queryFilters.misc_filters = queryFilters.misc_filters or { filters = {} }
@@ -95,7 +102,7 @@ local function buildURL(item, slotName, controls, modEntries, defenceEntries, is
 
 		-- Base type filter
 		if controls.baseTypeCheck and controls.baseTypeCheck.state then
-			queryTable.query.type = item.baseName
+			queryTable.type = item.baseName
 		end
 
 		-- Item level filter
@@ -165,21 +172,21 @@ local function buildURL(item, slotName, controls, modEntries, defenceEntries, is
 		if controls[prefix .. "Check"] and controls[prefix .. "Check"].state then
 			if #entry.tradeIds == 1 then
 				-- 1 id entries are added to the stat filters section
-				t_insert(queryTable.query.stats[1].filters, getFilter(entry.tradeIds[1]))
+				t_insert(queryTable.stats[1].filters, getFilter(entry.tradeIds[1]))
 			elseif #entry.tradeIds > 1 then
 				-- ambiguous entries are added as a separate count filter
 				local countFilter = { type = "count", value = { min = 1 }, filters = {} }
 				for _, tradeId in ipairs(entry.tradeIds) do
 					t_insert(countFilter.filters, getFilter(tradeId))
 				end
-				t_insert(queryTable.query.stats, countFilter)
+				t_insert(queryTable.stats, countFilter)
 			end
 		end
 	end
 
 	-- Only include filters if we have any
 	if next(queryFilters) then
-		queryTable.query.filters = queryFilters
+		queryTable.filters = queryFilters
 	end
 
 	-- Build URL
@@ -191,8 +198,8 @@ local function buildURL(item, slotName, controls, modEntries, defenceEntries, is
 	local encodedLeague = league:gsub("[^%w%-%.%_%~]", function(c)
 		return string.format("%%%02X", string.byte(c))
 	end):gsub(" ", "+")
-	url = url .. "/" .. encodedLeague
-	url = url .. "?q=" .. urlEncode(queryJson)
+	url ..= "/" .. encodedLeague
+	url ..= "/" .. tradeHelpers.B64GzipEncode(queryJson)
 
 	return url
 end
@@ -210,7 +217,7 @@ function M.addModEntries(item, modTypeSources)
 		for _, existingFilter in ipairs(modEntries) do
 			-- check if all result trade ids are equal
 			local sameHashes = #entry.tradeIds > 0 and tableDeepEquals(entry.tradeIds, existingFilter.tradeIds)
-			if sameHashes and existingFilter.type == entry.type then
+			if sameHashes and existingFilter.type == entry.type and not entry.isOption then
 				if entry.value then
 					local value = (entry.invert ~= existingFilter.invert) and -entry.value or entry.value or 0
 					existingFilter.value = (existingFilter.value or 0) + value

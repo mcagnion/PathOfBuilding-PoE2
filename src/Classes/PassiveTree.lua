@@ -152,14 +152,12 @@ function PassiveTreeClass:PassiveTree(treeVersion)
 	for file, fileInfo in pairs(self.ddsCoords) do
 		local data = { }
 		self:LoadImage(file, data, "CLAMP")
-		for name, position in pairs(fileInfo) do
-			self.ddsMap[name] = {
+		for name, positionData in pairs(fileInfo) do
+			local asset = {
 				found = data.width > 0,
 				handle = data.handle,
-				width = data.width,
-				height = data.height,
-				[1] = position
 			}
+			self.ddsMap[name] = applyDDSCoords(asset, positionData, data.width, data.height)
 		end
 	end
 
@@ -218,7 +216,8 @@ function PassiveTreeClass:PassiveTree(treeVersion)
 		node.o = node.orbit
 		node.oidx = node.orbitIndex
 		node.dn = node.name
-		node.sd = node.stats or {}
+		node.stats = node.stats or {}
+		node.sd = node.stats
 
 		node.__index = node
 		node.linkedId = { }
@@ -339,9 +338,30 @@ function PassiveTreeClass:PassiveTree(treeVersion)
 			if not connectors then
 				goto endConnection
 			end
-			t_insert(self.connectors, connectors[1])
-			if connectors[2] then
-				t_insert(self.connectors, connectors[2])
+			-- precalculate some information for tree views:
+			for i = 1, #connectors do
+				-- culling
+				local connector = connectors[i]
+				local minX, minY = math.huge, math.huge
+				local maxX, maxY = -math.huge, -math.huge
+				for _, vert in pairs(connector.vert) do
+					for j = 1, 7, 2 do
+						local x, y = vert[j], vert[j + 1]
+						if x < minX then minX = x end
+						if x > maxX then maxX = x end
+						if y < minY then minY = y end
+						if y > maxY then maxY = y end
+					end
+				end
+				connector.minX, connector.minY = minX, minY
+				connector.maxX, connector.maxY = maxX, maxY
+
+				-- asset key names
+				connector.assetNames = {}
+				for state, _ in pairs(connector.vert) do
+					connector.assetNames[state] = string.format("%s%s%s", connector.connectionArt, connector.type, state)
+				end
+				t_insert(self.connectors, connector)
 			end
 			:: endConnection ::
 		end
@@ -570,10 +590,10 @@ function PassiveTreeClass:ProcessNode(node)
 	self:ProcessStats(node)
 
 	-- if this node isSwitchable then parse also subnodes
-	if node.isSwitchable or node.isAttribute then
+	if node.isSwitchable or node.isAttribute or node.isMultipleChoiceVariant then
 		for class, switchNode in pairs(node.options) do
 			setmetatable(switchNode, { __index = node })
-			if node.isAttribute then
+			if node.isAttribute or node.isMultipleChoiceVariant then
 				switchNode.id = node.id
 			end
 			switchNode.dn = switchNode.name
@@ -590,6 +610,21 @@ function PassiveTreeClass:ProcessNode(node)
 			end
 
 			self:ProcessStats(switchNode)
+		end
+	end
+
+	-- Cache all choices for display and search without adding their effects to modList.
+	if node.isMultipleChoiceVariant then
+		node.sd = copyTable(node.stats)
+		for _, option in ipairs(node.options) do
+			t_insert(node.sd, option.dn)
+			t_insert(node.mods, { isVariantName = true })
+			for i, line in ipairs(option.sd) do
+				if not isValueInArray(node.stats, line) then
+					t_insert(node.sd, line)
+					t_insert(node.mods, option.mods[i])
+				end
+			end
 		end
 	end
 end

@@ -11,6 +11,8 @@ local slot_map = {
 	["Weapon 2"] 		= { icon = NewImageHandle(), path = "Assets/icon_weapon_2.png" },
 	["Weapon 1 Swap"] 	= { icon = NewImageHandle(), path = "Assets/icon_weapon_swap.png" },
 	["Weapon 2 Swap"] 	= { icon = NewImageHandle(), path = "Assets/icon_weapon_2_swap.png" },
+	["Weapon 1 Set 3"] 	= { icon = NewImageHandle(), path = "Assets/icon_weapon_swap.png" },
+	["Weapon 2 Set 3"] 	= { icon = NewImageHandle(), path = "Assets/icon_weapon_2_swap.png" },
 	["Bow"] 			= { icon = NewImageHandle(), path = "Assets/icon_bow.png" },
 	["Quiver"] 			= { icon = NewImageHandle(), path = "Assets/icon_quiver.png" },
 	["Shield"] 			= { icon = NewImageHandle(), path = "Assets/icon_shield.png" },
@@ -79,7 +81,7 @@ function SkillListClass:GetRowValue(column, index, socketGroup)
 	if column == 1 then
 		local label = socketGroup.displayLabel or "?"
 		local currentMainSkill = self.skillsTab.build.mainSocketGroup == index
-		local disabled = not socketGroup.enabled or not socketGroup.slotEnabled
+		local disabled = not socketGroup.enabled
 		if disabled then
 			local colour = currentMainSkill and "" or "^x7F7F7F"
 			label = colour .. label .. " (Disabled)"

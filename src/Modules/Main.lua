@@ -155,8 +155,9 @@ function main:Init()
 	local function loadItemDBs()
 		for type, typeList in pairsYield(data.uniques) do
 			for _, raw in pairs(typeList) do
-				newItem = new("Item"):Item(raw, "UNIQUE", true)
+				local newItem = new("Item"):Item(raw, "UNIQUE", true)
 				if newItem.base then
+					itemLib.addRuneforgingBaseVariants(newItem)
 					self.uniqueDB.list[newItem.name] = newItem
 				elseif launch.devMode then
 					ConPrintf("Unique DB unrecognised item of type '%s':\n%s", type, raw)
@@ -168,7 +169,7 @@ function main:Init()
 		ConPrintf("Uniques loaded")
 
 		for _, raw in pairsYield(data.rares) do
-			newItem = new("Item"):Item(raw, "RARE", true)
+			local newItem = new("Item"):Item(raw, "RARE", true)
 			if newItem.base then
 				if newItem.crafted then
 					if newItem.base.implicit and #newItem.implicitModLines == 0 then
@@ -1504,15 +1505,16 @@ function main:OpenAboutPopup(helpSectionIndex)
 	self:OpenPopup(popupWidth, 628, "About", controls)
 end
 
-function main:DrawBackground(viewPort)
-	SetDrawLayer(nil, -100)
-	SetDrawColor(0.5, 0.5, 0.5)
-
-	local bd = self.tree[latestTreeVersion]:GetAssetByName("Background2")
-
-	DrawImage(bd.handle, viewPort.x, viewPort.y, viewPort.width, viewPort.height, 0, 0, viewPort.width / 100, viewPort.height / 100)
-
-	SetDrawLayer(nil, 0)
+function main:DrawBackground(viewPort, keepLayer)
+	if not keepLayer then
+		SetDrawLayer(nil, -100)
+	end
+	SetDrawColor(8 / 255, 12 / 255, 17 / 255)
+	DrawImage(nil, viewPort.x, viewPort.y, viewPort.width, viewPort.height)
+	SetDrawColor(1, 1, 1, 1)
+	if not keepLayer then
+		SetDrawLayer(nil, 0)
+	end
 end
 
 function main:DrawArrow(x, y, width, height, dir)

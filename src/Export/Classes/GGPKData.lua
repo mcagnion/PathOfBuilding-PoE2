@@ -161,6 +161,8 @@ function GGPKClass:GetNeededFiles()
 		"Data/Balance/Flasks.dat",
 		"Data/Balance/ComponentCharges.dat",
 		"Data/Balance/PassiveSkills.dat",
+		"Data/Balance/PassiveSkillVariants.dat",
+		"Data/Balance/PassiveSkillVariantTypes.dat",
 		"Data/Balance/PassiveSkillStatCategories.dat",
 		"Data/Balance/PassiveSkillMasteryGroups.dat",
 		"Data/Balance/PassiveSkillMasteryEffects.dat",
@@ -193,6 +195,7 @@ function GGPKClass:GetNeededFiles()
 		"Data/Balance/Characters.dat",
 		"Data/Balance/BuffDefinitions.dat",
 		"Data/Balance/BuffTemplates.dat",
+		"Data/Balance/CharmEmpowerments.dat",
 		"Data/Balance/BuffVisuals.dat",
 		"Data/Balance/BuffVisualSetEntries.dat",
 		"Data/Balance/BuffVisualsArtVariations.dat",
@@ -374,6 +377,8 @@ function GGPKClass:GetNeededFiles()
 		"Data/Balance/LiquidEmotionOutcomes.dat",
 		"Data/Balance/BuildPlannerInventories.dat",
 		"Data/Balance/Inventories.dat",
+		"Data/Balance/Expedition2VerisiumCrafts.dat",
+		"Data/Balance/CharacterSkillDisplayMods.dat",
 	}
 	local csdFiles = {
 		"^Data/StatDescriptions/specific_skill_stat_descriptions/\\w+.csd$",
@@ -410,7 +415,7 @@ function GGPKClass:GetNeededFiles()
 		"Metadata/Items/Weapons/OneHandWeapons/Daggers/AbstractDagger.it",
 		"Metadata/Items/Weapons/OneHandWeapons/Claws/AbstractClaw.it",
 		"Metadata/Items/Wands/AbstractWand.it",
-		"Metadata/Items/TrapTools/AbstractTrapTool.it",
+		"Metadata/Items/Weapons/TwoHandWeapons/TwoHandTraps/AbstractTrapTool.it",
 		"Metadata/Items/Staves/AbstractStaff.it",
 		"Metadata/Items/SoulCores/AbstractSoulCore.it",
 		"Metadata/Items/Sceptres/AbstractSceptre.it",
@@ -425,12 +430,16 @@ function GGPKClass:GetNeededFiles()
 		"Metadata/Items/Armours/AbstractArmour.it",
 		"Metadata/Items/Armours/Shields/AbstractShield.it",
 		"Metadata/Items/Armours/Shields/AbstractBuckler.it",
+		"Metadata/Items/Armours/Shields/AbstractTarge.it",
+		"Metadata/Items/Armours/Shields/AbstractCrestShield.it",
 		"Metadata/Items/Armours/Helmets/AbstractHelmet.it",
 		"Metadata/Items/Armours/Gloves/AbstractGloves.it",
 		"Metadata/Items/Armours/Focus/AbstractFocus.it",
 		"Metadata/Items/Armours/Boots/AbstractBoots.it",
 		"Metadata/Items/Armours/BodyArmours/AbstractBodyArmour.it",
 		"Metadata/Items/Amulets/AbstractAmulet.it",
+		"metadata/items/assassincoins/coin.it",
+		"metadata/items/weapons/twohandweapons/twohandtraps/abstracttraptool.it",
 	}
 
 	return datFiles, csdFiles, otFiles, itFiles
